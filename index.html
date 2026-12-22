@@ -255,7 +255,7 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 .top-icon-btn.active{background:var(--amber);color:#3A2A02}
 [data-theme="dark"] .top-icon-btn.active{background:var(--amber);color:#3A2A02}
 #installBtnTop{min-height:52px;border-radius:16px;padding:0 14px}
-.topbar:has(#installBtnTop:not([hidden])) .top-brand small,.topbar:has(#installBtnTop:not([hidden])) #themeToggleTop{display:none}
+.topbar:has(#installBtnTop:not([hidden])) .top-brand small{display:none}
 .bottomnav{display:flex;gap:4px;position:fixed;inset:auto 0 0 0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-shadow:0 -8px 28px rgba(0,0,0,.08)}
 .bottomnav button{flex:1;border:0;background:transparent;border-radius:12px;padding:7px 2px;color:var(--muted);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;position:relative}
 .bottomnav button .ic{width:23px;height:23px}
@@ -333,7 +333,7 @@ legend.f{padding:0}
 <header class="topbar"><span data-logo></span><div class="top-brand"><b>AYAT<span>LAKU</span></b><small>Ayat jualan seller</small></div>
 <div class="top-actions"><button class="btn sm amber" id="installBtnTop" type="button" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg>Pasang app</button>
 <button class="top-icon-btn" id="themeToggleTop" type="button" aria-label="Tukar tema"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
-<button class="top-icon-btn" type="button" data-go="tetapan" aria-label="Tetapan"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg></button></div>
+</div>
 </header>
 
 <main>
@@ -554,7 +554,7 @@ legend.f{padding:0}
 
 </div>
 </section>
-<footer class="app-footer"><p>AyatLaku v3.18 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p></footer>
+<footer class="app-footer"><p>AyatLaku v3.19 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p></footer>
 </main>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Navigasi mudah alih"></nav>

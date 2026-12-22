@@ -93,6 +93,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:3px sol
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:9px 15px;font-weight:700;min-height:42px;color:var(--muted)}
 .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip[aria-pressed=true]::before{content:"✓ ";font-weight:900}
 [data-theme="dark"] .chip[aria-pressed=true]{color:#06231F}
 details.adv{border:1px solid var(--line);border-radius:var(--radius-s);padding:4px 16px;margin-bottom:15px;background:var(--bg)}
 details.adv summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px}
@@ -372,7 +373,7 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <button class="btn primary block" type="submit">Simpan Brand Voice</button>
 </form>
 </div>
-<p class="muted small" style="margin-top:20px">AyatLaku v3.4 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
+<p class="muted small" style="margin-top:20px">AyatLaku v3.5 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </section>
 </main>
 
@@ -454,6 +455,7 @@ function go(id,push=true){
  if(push&&location.hash!=="#"+id){try{history.pushState(null,"","#"+id)}catch{location.hash=id}}
  window.scrollTo({top:0});
  if(id==="dashboard")renderDash(); if(id==="draf")renderDrafts();
+ if((id==="tetapan"||id==="dashboard")&&Date.now()-lastAICheck>30000)checkAI();
 }
 window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
 document.addEventListener("click",e=>{
@@ -479,18 +481,22 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(loa
 applyTheme(load(LS.theme,"system"));
 
 /* ================= AI status (simple, no developer JSON) ================= */
+let lastAICheck=0;
+function setAIStatus(on){
+ lastAICheck=Date.now();
+ $$("[data-ai-dot]").forEach(e=>e.className="dot "+(on?"on":"off"));
+ $$("[data-ai-text]").forEach(e=>e.textContent=on?"AI bersedia":"Mod tempatan");
+}
 async function checkAI(){
  $$("[data-ai-text]").forEach(e=>e.textContent="Menyemak AI…");
  try{
   const c=new AbortController();setTimeout(()=>c.abort(),8000);
   const r=await fetch(WORKER+"/",{signal:c.signal}); const j=await r.json().catch(()=>({}));
   const on=r.ok&&j.ok!==false;
-  $$("[data-ai-dot]").forEach(e=>e.className="dot "+(on?"on":"off"));
-  $$("[data-ai-text]").forEach(e=>e.textContent=on?"AI bersedia":"Mod tempatan");
+  setAIStatus(on);
   return on;
  }catch{
-  $$("[data-ai-dot]").forEach(e=>e.className="dot off");
-  $$("[data-ai-text]").forEach(e=>e.textContent="Mod tempatan");
+  setAIStatus(false);
   return false;
  }
 }
@@ -657,6 +663,20 @@ function localText(d,pf,s){
 }
 
 /* ================= generate ================= */
+function trimToLimit(text,pf){
+ const lim=PLATFORMS[pf]?.limit;
+ if(!lim||text.length<=lim)return text;
+ const linkMatch=text.match(/\s(https?:\/\/\S+)\s*$/);
+ const link=linkMatch?linkMatch[1]:"";
+ let body=link?text.slice(0,text.length-linkMatch[0].length).trim():text;
+ const budget=lim-(link?link.length+2:1);
+ if(body.length>budget){
+  body=body.slice(0,budget);
+  const sentence=Math.max(body.lastIndexOf(". "),body.lastIndexOf("! "),body.lastIndexOf("? "));
+  body=(sentence>budget*0.55?body.slice(0,sentence+1):body.replace(/\s+\S*$/,"")+"…").trim();
+ }
+ return link?body+"\n"+link:body;
+}
 function parseWorker(j){
  const src=j.results||j.data||j.posts||j;
  const out={};
@@ -664,7 +684,7 @@ function parseWorker(j){
   let v=src[k]||src[PLATFORMS[k].label]||src[k==="x"?"twitter":k];
   if(Array.isArray(v))v=v[0];
   if(v&&typeof v==="object")v=v.text||v.content||"";
-  if(typeof v==="string"&&v.trim())out[k]=v.trim();
+  if(typeof v==="string"&&v.trim())out[k]=trimToLimit(v.trim(),k);
  }
  return out;
 }
@@ -691,8 +711,8 @@ $("#genForm").addEventListener("submit",async e=>{
  $("#genMsg").textContent="AI tengah susun ayat ikut platform. Selalunya bawah 30 saat.";
  skeleton(d.platforms.length);
  let ai={},source="ai";
- try{ai=await callWorker(d)}
- catch(err){source="local";$("#genMsg").textContent="AI gagal ("+(err.message||"ralat rangkaian")+"). Hasil di bawah guna mod tempatan, masih boleh edit dan guna."}
+ try{ai=await callWorker(d);setAIStatus(true)}
+ catch(err){source="local";setAIStatus(false);$("#genMsg").textContent="AI gagal ("+(err.message||"ralat rangkaian")+"). Hasil di bawah guna mod tempatan, masih boleh edit dan guna."}
  results=[];
  for(const pf of d.platforms){
   for(let v=0;v<d.variations;v++){
@@ -745,8 +765,8 @@ function renderResults(){
     const d=formData();d.platforms=[r.platform];d.nonce=Date.now()+"-"+Math.random().toString(36).slice(2,8);
     d.avoid=[r.text.slice(0,220)];
     d.instruction=(d.instruction+" Tulis versi lain, jangan sama dengan sebelum ini.").trim();
-    try{const out=await callWorker(d);if(out[r.platform]){r.text=out[r.platform];r.source="ai"}}
-    catch{r.text=localText(d,r.platform,++seed*5);r.source="local";toast("AI tak dapat dicapai, versi tempatan digunakan.")}
+    try{const out=await callWorker(d);if(out[r.platform]){r.text=out[r.platform];r.source="ai";setAIStatus(true)}}
+    catch{r.text=localText(d,r.platform,++seed*5);r.source="local";setAIStatus(false);toast("AI tak dapat dicapai, versi tempatan digunakan.")}
     renderResults()}
   });
  });

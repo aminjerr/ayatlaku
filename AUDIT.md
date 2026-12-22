@@ -125,3 +125,18 @@ Pembaikan Worker v2.11:
 - Frontend: satu panggilan 60 saat (Worker ada fallback dalaman),
   mod tempatan potong nama produk panjang dan penerangan kepada 260
   aksara supaya template tidak didominasi teks yang sama.
+
+
+## v3.5 — penanda AI tidak bertukar selepas generate
+
+Penanda Status AI hanya disemak semasa app dibuka. Generate berjaya
+atau gagal tidak mengemas kini penanda, jadi ia boleh terus papar
+"Mod tempatan" walaupun kad hasil bertag AI. Pembaikan frontend:
+
+- `setAIStatus()` dipanggil selepas generate dan jana semula, berjaya
+  atau gagal; status disemak semula bila buka Dashboard/Tetapan
+  (throttle 30 saat).
+- Chip pilihan yang aktif kini ada tanda ✓ supaya penanda pilihan
+  nada/platform jelas bertukar.
+- Ayat AI dipotong ikut had platform (Threads 500, X 280) dengan
+  pautan di hujung dikekalkan; kes screenshot 656/500 aksara.

@@ -220,7 +220,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
   </div>
 </section>
 
-<footer>AyatLaku v2.3. Semak stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
+<footer>AyatLaku v2.5. Semak stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
 </main>
 
 <nav class="mobile" aria-label="Navigasi mudah alih"></nav>
@@ -229,10 +229,11 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const TONES=["Santai","Soft-sell","Hard-sell","Viral","Formal"];
+const TONES=["Santai","Soft-sell","Storytelling","Hard-sell","Viral","Formal"];
 const PLATFORMS=[["facebook","Facebook"],["tiktok","TikTok"],["threads","Threads"],["instagram","Instagram"],["x","X"]];
 const VIEWS=[["jana","✎","Jana"],["idea","◐","Idea"],["draf","▤","Draf"],["editor","▦","Editor"],["tetapan","⚙","Tetapan"]];
 let tone=localStorage.getItem("ayatlaku_tone")||"Soft-sell";
+if(!TONES.includes(tone))tone="Soft-sell";
 let seed=0, lastResults=[], draftFilter="semua";
 let socialParts=Math.min(4,Math.max(1,Number(localStorage.getItem("ayatlaku_social_parts"))||3));
 const settings=()=>({theme:localStorage.getItem("ayatlaku_theme")||"system",worker:localStorage.getItem("ayatlaku_worker")||""});
@@ -323,6 +324,7 @@ function generateLocal(data,platform,n){
   const openers={
     "Santai":["Jujur cakap, benda ni memang memudahkan hidup.","Baru try, terus faham kenapa ramai repeat.","Kecil kecil cili padi, function dia bukan main."],
     "Soft-sell":["Kalau kau tengah cari yang praktikal, yang ni berbaloi tengok.","Tak perlu overclaim, fungsi dia memang kena dengan keperluan harian.","Pilihan simple untuk yang nak hidup lebih senang."],
+    "Storytelling":["Pernah tak, tengah sibuk-sibuk tu lah benda kecil ni buat kita sangkut?","Cerita dia bermula bila rutin yang nampak biasa tiba-tiba jadi leceh.","Bayangkan tengah rushing, tapi satu benda ni pula yang buat semua jadi lambat."],
     "Hard-sell":["Stop scroll dulu. Yang ni memang patut ada.","Jangan tunggu sampai perlu baru nak cari.","Sekali guna, susah nak patah balik."],
     "Viral":["POV: jumpa barang yang patutnya dah lama kau beli.","Yang ni lalu FYP bukan sebab hype kosong.","Racun sikit, tapi racun yang berguna."],
     "Formal":["Pilihan praktikal untuk kegunaan harian.","Direka untuk memudahkan rutin anda.","Satu penyelesaian ringkas untuk keperluan semasa."]
@@ -336,6 +338,28 @@ function generateLocal(data,platform,n){
   const tags=hashtags(category,platform);
   const angle=benefit?"Yang paling terasa, "+benefit.replace(/[.!]+$/,"").toLowerCase()+". Benda macam ni nampak kecil, tapi bila guna hari hari baru faham kenapa orang cari.":"Benda macam ni nampak simple, tapi bila kena dengan rutin harian baru faham kenapa orang cari.";
   const check="Sebelum order, semak dulu pilihan variasi dan detail penuh dalam link supaya yang sampai memang yang kau nak.";
+  if(tone==="Storytelling"){
+    const scene=hookLine+opener;
+    const dekat=target?"Situasi ni memang dekat dengan "+target+". Bukan masalah besar pun, tapi bila berulang setiap hari, dia mula makan masa dan mood.":"Bukan masalah besar pun, tapi bila berulang setiap hari, dia mula makan masa dan mood.";
+    const turn="Sampai lah jumpa "+product+". Bukan sebab nak tambah barang, tapi sebab nak selesaikan benda yang asyik berulang tu.";
+    const kesan=[benefitLine,angle].filter(Boolean).join(" ");
+    const ending="Kadang-kadang yang ubah rutin bukan benda besar. Cukup satu benda yang kena pada tempat dia, lepas tu hari rasa lebih lancar.";
+    if(platform==="facebook")return [scene,"",dekat,"",turn,"",kesan,"",ending,"",check,"",cta,link].filter(x=>x!=="").join("\n");
+    if(platform==="tiktok")return [scene,dekat,turn,kesan,ending,"Link di beg kuning / komen, semak variasi dulu sebelum checkout. "+tags].filter(Boolean).join("\n");
+    if(platform==="threads")return splitLocalSegments([
+      scene+" "+dekat,
+      turn+" "+kesan,
+      ending+" "+check+" "+cta,
+      "Kalau cerita ni rasa macam rutin kau juga, semak detail dan variasi yang ada dulu. Yang penting kena dengan cara kau guna."
+    ],data.socialParts||3,link,500);
+    if(platform==="instagram")return [scene,"",dekat,"",turn,"",kesan,"",ending,"",check,"",cta,"Link di bio.",tags].filter(x=>x!=="").join("\n");
+    return splitLocalSegments([
+      scene,
+      turn+" "+benefitLine,
+      ending,
+      check+" "+cta
+    ],data.socialParts||3,link,280);
+  }
   if(platform==="facebook")return [hookLine+opener,"",product+".","",[benefitLine,targetLine].filter(Boolean).join(" "),angle,"",[priceLine,check].filter(Boolean).join(" "),"",cta,link].filter(x=>x!=="").join("\n");
   if(platform==="tiktok")return [hookLine+opener,product+".",[benefitLine,targetLine,priceLine].filter(Boolean).join(" "),angle,"Link di beg kuning / komen, semak variasi dulu sebelum checkout. "+tags].filter(Boolean).join("\n");
   if(platform==="threads")return splitLocalSegments([
@@ -433,20 +457,20 @@ async function generate(){
   localStorage.setItem("ayatlaku_form",JSON.stringify(data));
   $("#results").innerHTML='<div class="skeleton" aria-label="Sedang jana"></div>';
   $("#genBtn").disabled=true;$("#genBtn").textContent="Sedang jana...";
-  let posts=null,usedAI=false;
+  let posts=null,usedAI=false,engineLabel="";
   const worker=settings().worker;
   if(worker){
     try{
       const r=await fetch(worker,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||!j.posts)throw new Error(j.error||"Worker gagal");
-      posts=j.posts;usedAI=true;
+      posts=j.posts;usedAI=true;engineLabel=j.engine?(j.engine.provider==="gemini"?"Gemini ("+j.engine.model+")":"Workers AI backup"):"Worker AI";
     }catch(e){toast("Worker AI gagal, guna mod asas tempatan")}
   }
   if(!posts){await new Promise(r=>setTimeout(r,550));posts={};chosen.forEach(p=>posts[p]=generateLocal(data,p,seed))}
   else chosen.forEach(p=>{if(!posts[p])posts[p]=generateLocal(data,p,seed)});
   lastResults=chosen.map(p=>({platform:p,text:posts[p]}));
-  renderResults(usedAI);
+  renderResults(usedAI,engineLabel);
   $("#genBtn").disabled=false;$("#genBtn").textContent="Jana posting";
   $("#regenBtn").style.display="block";
 }
@@ -475,10 +499,10 @@ function cleanChainText(text){
 function joinPostParts(parts){
   return parts.map((text,i)=>i===0?text.trim():"--- POST "+(i+1)+"/"+parts.length+" ---\n\n"+text.trim()).join("\n\n");
 }
-function renderResults(usedAI){
+function renderResults(usedAI,engineLabel){
   const box=$("#results");box.innerHTML="";
   const note=document.createElement("p");note.className="hint";
-  note.textContent=usedAI?"Hasil dari Worker AI kau. Semak sebelum post.":"Hasil mod asas tempatan, bukan AI. Edit ikut suara akaun kau sebelum post.";
+  note.textContent=usedAI?"Hasil dari "+(engineLabel||"Worker AI")+". Semak sebelum post.":"Hasil mod asas tempatan, bukan AI. Edit ikut suara akaun kau sebelum post.";
   box.appendChild(note);
   lastResults.forEach((item,idx)=>{
     const label=(PLATFORMS.find(p=>p[0]===item.platform)||[])[1]||item.platform;

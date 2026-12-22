@@ -1,5 +1,5 @@
 {
- "background_color": "#FAF7F2",
+ "background_color": "#F6F4FB",
  "description": "AI copywriting untuk seller dan affiliate Malaysia: Facebook, TikTok, Threads, Instagram dan X.",
  "display": "standalone",
  "icons": [
@@ -18,14 +18,8 @@
   {
    "purpose": "maskable",
    "sizes": "512x512",
-   "src": "icon-512.png",
+   "src": "icon-maskable-512.png",
    "type": "image/png"
-  },
-  {
-   "purpose": "any",
-   "sizes": "any",
-   "src": "icon.svg",
-   "type": "image/svg+xml"
   }
  ],
  "lang": "ms",
@@ -33,7 +27,7 @@
  "scope": "./",
  "short_name": "AyatLaku",
  "start_url": "./index.html#dashboard",
- "theme_color": "#0F766E",
+ "theme_color": "#312E81",
  "id": "./index.html",
  "related_applications": [
   {

@@ -1,27 +1,80 @@
 <!DOCTYPE html>
-<html lang="ms" data-theme="light">
+<html lang="ms" data-theme="light" data-color="signature">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AyatLaku — Jana Posting Jualan dengan AI</title>
 <meta name="description" content="AyatLaku membantu seller dan affiliate Malaysia jana posting Facebook, TikTok, Threads, Instagram dan X dalam Bahasa Melayu.">
-<meta name="theme-color" content="#0F766E">
+<meta name="theme-color" content="#312E81">
+<script>try{var c=JSON.parse(localStorage.getItem("ayatlaku.v3.colorTheme"));if(["signature","rose","lavender","matcha","midnight","carbon","espresso"].includes(c))document.documentElement.dataset.color=c;var t=JSON.parse(localStorage.getItem("ayatlaku.v3.theme"));document.documentElement.dataset.theme=(t==="dark"||((t==="system"||!t)&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
---teal:#0F766E;--teal-dark:#0B5F58;--amber:#FBBF24;--amber-dark:#D97706;
---ink:#17201D;--bg:#FAF7F2;--surface:#FFFDF9;--surface2:#F3EFE7;--muted:#68736E;
---line:#E7E0D2;--danger:#B42318;--ok:#12805C;--radius:16px;--radius-s:11px;
---shadow:0 8px 28px rgba(23,32,29,.07);--sidebar:248px;
+--amber:#FFC400;--amber-dark:#F59E0B;--danger:#B42318;--ok:#12805C;--radius:22px;--radius-s:14px;--sidebar:248px;
+--teal:#5B4BD6;--teal-dark:#4338CA;--teal-deep:#312E81;--ink:#211D33;--bg:#F6F4FB;--surface:#FFFFFF;--surface2:#ECE7F7;--muted:#6E6884;--line:#DED8EE;--input-bg:#FBFAFE;--active-bg:#ECE7F7;--pill-bg:#ECE7F7;--pill-ink:#4338CA;--summary-bg:rgba(109,40,217,.08);--shadow:0 10px 30px rgba(76,29,149,.12);--grad:linear-gradient(120deg,#312E81,#5B21B6 52%,#BE185D 125%);--btn-grad:linear-gradient(135deg,#4F46E5,#7C3AED 60%,#DB2777 130%);--fab-grad:linear-gradient(135deg,#FFD54F,#FFC400);--fab-ink:#3A2A02;--focus:rgba(109,40,217,.18);
 }
 [data-theme="dark"]{
---teal:#2DD4BF;--teal-dark:#2DD4BF;--ink:#EDF3F0;--bg:#101613;--surface:#17201D;
---surface2:#1E2A26;--muted:#9FB0A8;--line:#2A3833;--shadow:0 8px 28px rgba(0,0,0,.28);
+--teal:#A78BFA;--teal-dark:#C4B5FD;--teal-deep:#2C2650;--ink:#F1EEFF;--bg:#161329;--surface:#211C3D;--surface2:#2C2650;--muted:#B3ABD6;--line:#3A3465;--input-bg:#1B1736;--active-bg:#2C2650;--pill-bg:#EDE9FE;--pill-ink:#4338CA;--summary-bg:rgba(167,139,250,.12);--shadow:0 10px 30px rgba(0,0,0,.35);
 }
+[data-color="rose"]{
+--teal:#DB2777;--teal-dark:#BE185D;--teal-deep:#9D174D;--ink:#3D2430;--bg:#FFF6F8;--surface:#FFFFFF;--surface2:#FCE7F0;--muted:#8A6B78;--line:#F3D9E0;--input-bg:#FFF9FA;--active-bg:#FCE7F0;--pill-bg:#FCE7F0;--pill-ink:#BE185D;--summary-bg:rgba(219,39,119,.07);--shadow:0 10px 30px rgba(219,39,119,.13);--grad:linear-gradient(120deg,#BE185D,#EC4899 55%,#FB923C);--btn-grad:linear-gradient(135deg,#DB2777,#FB7185);--fab-grad:linear-gradient(135deg,#FDE68A,#F59E0B);--fab-ink:#3A2A02;--focus:rgba(219,39,119,.16);
+}
+[data-color="rose"][data-theme="dark"]{
+--teal:#F9A8C9;--teal-dark:#FBCFE8;--teal-deep:#40222F;--ink:#FFF0F5;--bg:#221118;--surface:#311A24;--surface2:#40222F;--muted:#D8A7B8;--line:#4E2A3A;--input-bg:#2A151F;--active-bg:#40222F;--pill-bg:#FCE7F0;--pill-ink:#9D174D;--summary-bg:rgba(244,114,182,.12);--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-color="lavender"]{
+--teal:#7C3AED;--teal-dark:#6D28D9;--teal-deep:#4C1D95;--ink:#312244;--bg:#F7F3FF;--surface:#FFFFFF;--surface2:#EDE9FE;--muted:#7C6F96;--line:#E3D8FA;--input-bg:#FBFAFF;--active-bg:#EDE9FE;--pill-bg:#EDE9FE;--pill-ink:#6D28D9;--summary-bg:rgba(124,58,237,.07);--shadow:0 10px 30px rgba(124,58,237,.13);--grad:linear-gradient(120deg,#6D28D9,#A855F7 55%,#EC4899);--btn-grad:linear-gradient(135deg,#7C3AED,#A855F7);--fab-grad:linear-gradient(135deg,#FBCFE8,#F472B6);--fab-ink:#4A1030;--focus:rgba(124,58,237,.16);
+}
+[data-color="lavender"][data-theme="dark"]{
+--teal:#C4B5FD;--teal-dark:#DDD6FE;--teal-deep:#372A5C;--ink:#F3EFFF;--bg:#1D1533;--surface:#2A1F47;--surface2:#372A5C;--muted:#BFA9E0;--line:#46356E;--input-bg:#241A40;--active-bg:#372A5C;--pill-bg:#EDE9FE;--pill-ink:#6D28D9;--summary-bg:rgba(192,132,252,.12);--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-color="matcha"]{
+--teal:#4C7A4F;--teal-dark:#386641;--teal-deep:#24402B;--ink:#263326;--bg:#F6F8F0;--surface:#FFFFFF;--surface2:#E6EFE0;--muted:#6B7D6B;--line:#DCE8D2;--input-bg:#FAFCF7;--active-bg:#E6EFE0;--pill-bg:#E6EFE0;--pill-ink:#386641;--summary-bg:rgba(56,102,65,.08);--shadow:0 10px 30px rgba(56,102,65,.13);--grad:linear-gradient(120deg,#386641,#6A994E 60%,#A7C957);--btn-grad:linear-gradient(135deg,#386641,#6A994E);--fab-grad:linear-gradient(135deg,#FDE68A,#F4A261);--fab-ink:#3A2A02;--focus:rgba(56,102,65,.16);
+}
+[data-color="matcha"][data-theme="dark"]{
+--teal:#95D5B2;--teal-dark:#B7E4C7;--teal-deep:#29402F;--ink:#EEF6EC;--bg:#14201A;--surface:#1E2F24;--surface2:#29402F;--muted:#A9C2AC;--line:#35503C;--input-bg:#18271D;--active-bg:#29402F;--pill-bg:#E6EFE0;--pill-ink:#386641;--summary-bg:rgba(149,213,178,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-color="midnight"]{
+--teal:#123B6D;--teal-dark:#0B2A4F;--teal-deep:#081A33;--ink:#101828;--bg:#EEF2F7;--surface:#FFFFFF;--surface2:#DCE6F2;--muted:#5B6B82;--line:#CBD8E8;--input-bg:#F8FAFC;--active-bg:#DCE6F2;--pill-bg:#DCE6F2;--pill-ink:#0B2A4F;--summary-bg:rgba(18,59,109,.08);--shadow:0 10px 30px rgba(18,59,109,.14);--grad:linear-gradient(120deg,#081A33,#123B6D 58%,#0284C7);--btn-grad:linear-gradient(135deg,#123B6D,#2563EB);--fab-grad:linear-gradient(135deg,#FDE68A,#F59E0B);--fab-ink:#3A2A02;--focus:rgba(18,59,109,.16);
+}
+[data-color="midnight"][data-theme="dark"]{
+--teal:#7DD3FC;--teal-dark:#BAE6FD;--teal-deep:#1B3050;--ink:#EAF2FF;--bg:#0A1626;--surface:#12233C;--surface2:#1B3050;--muted:#9FB6D4;--line:#274263;--input-bg:#0E1C31;--active-bg:#1B3050;--pill-bg:#DCE6F2;--pill-ink:#0B2A4F;--summary-bg:rgba(125,211,252,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-color="carbon"]{
+--teal:#27272A;--teal-dark:#18181B;--teal-deep:#111113;--ink:#18181B;--bg:#F4F4F5;--surface:#FFFFFF;--surface2:#E7E5E4;--muted:#6B6660;--line:#DCD9D6;--input-bg:#FAFAF9;--active-bg:#E7E5E4;--pill-bg:#E7E5E4;--pill-ink:#18181B;--summary-bg:rgba(24,24,27,.06);--shadow:0 10px 30px rgba(24,24,27,.14);--grad:linear-gradient(120deg,#111113,#2E2E33 58%,#9A3412);--btn-grad:linear-gradient(135deg,#27272A,#EA580C);--fab-grad:linear-gradient(135deg,#FDE68A,#F59E0B);--fab-ink:#3A2A02;--focus:rgba(234,88,12,.18);
+}
+[data-color="carbon"][data-theme="dark"]{
+--teal:#FDBA74;--teal-dark:#FED7AA;--teal-deep:#2A2A2E;--ink:#F4F4F5;--bg:#121214;--surface:#1E1E21;--surface2:#2A2A2E;--muted:#A8A29E;--line:#38383D;--input-bg:#17171A;--active-bg:#2A2A2E;--pill-bg:#E7E5E4;--pill-ink:#18181B;--summary-bg:rgba(251,146,60,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-color="espresso"]{
+--teal:#5C3D2E;--teal-dark:#4A2F22;--teal-deep:#241812;--ink:#2E211A;--bg:#FAF6F0;--surface:#FFFFFF;--surface2:#EFE3D3;--muted:#84705F;--line:#E5D5BE;--input-bg:#FDFBF8;--active-bg:#EFE3D3;--pill-bg:#EFE3D3;--pill-ink:#4A2F22;--summary-bg:rgba(92,61,46,.08);--shadow:0 10px 30px rgba(92,61,46,.14);--grad:linear-gradient(120deg,#241812,#5C3D2E 58%,#A67C52);--btn-grad:linear-gradient(135deg,#5C3D2E,#A67C52);--fab-grad:linear-gradient(135deg,#FDE68A,#D97706);--fab-ink:#3A2A02;--focus:rgba(92,61,46,.16);
+}
+[data-color="espresso"][data-theme="dark"]{
+--teal:#E7C08A;--teal-dark:#F3D9AE;--teal-deep:#3A2B20;--ink:#FAF0E6;--bg:#1E150F;--surface:#2C2018;--surface2:#3A2B20;--muted:#CBB29A;--line:#4A3828;--input-bg:#251A13;--active-bg:#3A2B20;--pill-bg:#EFE3D3;--pill-ink:#4A2F22;--summary-bg:rgba(231,192,138,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+#view-tetapan .panel-title{font-size:20px}
+#view-tetapan details.panel>summary{padding:2px 0;min-height:44px}
+#view-tetapan details.panel .panel-body{padding-top:6px}
+.theme-group{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.theme-card{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:10px;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,transform .15s}
+.theme-card:hover{transform:translateY(-1px)}
+.theme-card[aria-pressed="true"]{border-color:var(--teal);box-shadow:var(--shadow)}
+.theme-card .sw{display:block;height:40px;border-radius:12px;margin-bottom:9px;position:relative;overflow:hidden}
+.theme-card .sw::after{content:"";position:absolute;right:8px;bottom:8px;width:14px;height:14px;border-radius:50%;background:#FFC400;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.theme-card[aria-pressed="true"] .sw::before{content:"\2713";position:absolute;left:8px;top:7px;width:22px;height:22px;border-radius:50%;background:#fff;color:#211D33;font-size:14px;font-weight:900;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:1}
+.theme-card b{font-size:13.5px;display:block;line-height:1.3}
+.theme-card small{color:var(--muted);font-size:11.5px;line-height:1.35;display:block;margin-top:2px}
+.theme-card.wide{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:12px}
+.theme-card.wide .sw{width:112px;height:52px;flex:0 0 auto;margin:0}
+.theme-card.wide b{font-size:16px}
+.theme-card.wide small{font-size:12.5px}
+@media(max-width:420px){.theme-card b{font-size:12.5px}.theme-card small{display:none}.theme-card.wide small{display:block}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -29,32 +82,34 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;ba
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--teal-dark);font-weight:600}
-:focus-visible{outline:3px solid rgba(251,191,36,.75);outline-offset:2px}
+:focus-visible{outline:3px solid rgba(255,196,0,.75);outline-offset:2px}
 svg.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .sprite{display:none}
 /* ---------- layout ---------- */
-.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--surface);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:40;transition:width .2s}
-.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;text-decoration:none;color:var(--ink)}
-.logo-mark{width:42px;height:42px;flex:0 0 auto}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--grad);border-right:0;padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:40;transition:width .2s;color:#fff}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;text-decoration:none;color:#fff}
+.brand [data-logo],.topbar [data-logo]{display:grid;place-items:center;width:46px;height:46px;flex:0 0 auto}
+.brand .logo-mark,.topbar .logo-mark{width:46px;height:46px}
+.logo-mark{width:46px;height:46px;flex:0 0 auto;border-radius:13px;object-fit:cover;display:block}
 .brand b{font-size:19px;letter-spacing:-.02em;display:block;line-height:1.1}
-.brand b span{color:var(--teal)}
-.brand small{color:var(--muted);font-size:11.5px;display:block}
-.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-weight:600;text-align:left}
-.nav-item:hover{background:var(--surface2);color:var(--ink)}
-.nav-item.active{background:rgba(15,118,110,.12);color:var(--teal-dark)}
-[data-theme="dark"] .nav-item.active{background:rgba(45,212,191,.14)}
+.brand b span{color:var(--amber)}
+.brand small{color:rgba(255,255,255,.72);font-size:11.5px;display:block}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:12px;border:0;border-radius:14px;background:transparent;color:rgba(255,255,255,.82);font-weight:600;text-align:left}
+.nav-item:hover{background:rgba(255,255,255,.12);color:#fff}
+.nav-item.active{background:var(--pill-bg);color:var(--pill-ink);box-shadow:inset 3px 0 0 var(--amber)}
+[data-theme="dark"] .nav-item.active{background:var(--pill-bg);color:var(--pill-ink)}
 .nav-item .badge{margin-left:auto;background:var(--amber);color:#3A2A02;border-radius:99px;font-size:11px;padding:1px 8px;font-weight:800}
-.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
-.ai-pill{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding:6px 10px}
+.sidebar-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
+.ai-pill{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.78);padding:6px 10px}
 .dot{width:9px;height:9px;border-radius:50%;background:#C6CFC9;flex:0 0 auto}
 .dot.on{background:var(--ok);box-shadow:0 0 0 4px rgba(18,128,92,.15)}
-.dot.off{background:var(--amber-dark);box-shadow:0 0 0 4px rgba(217,119,6,.15)}
-.collapse-btn{width:100%;margin-top:6px}
+.dot.off{background:var(--amber-dark);box-shadow:0 0 0 4px rgba(245,158,11,.15)}
+.collapse-btn{width:100%;margin-top:6px;background:rgba(255,255,255,.12);border-color:transparent;color:#fff}
 body.collapsed{--sidebar:76px}
 body.collapsed .brand div,body.collapsed .nav-item span.lbl,body.collapsed .nav-item .badge,body.collapsed .ai-pill span{display:none}
 body.collapsed .nav-item,body.collapsed .brand{justify-content:center}
 main{margin-left:var(--sidebar);padding:30px clamp(16px,4vw,44px) 56px;max-width:1180px}
-.topbar{display:none}
+.idea-fab{display:none} .topbar{display:none}
 .view{display:none}
 .view.active{display:block;animation:fade .18s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
@@ -65,43 +120,57 @@ h3{font-size:15px;margin:0 0 4px}
 .muted{color:var(--muted)} .small{font-size:12.5px}
 .linkbtn{background:none;border:0;padding:0;color:var(--teal);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 /* ---------- components ---------- */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:16px}
 .g-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .g-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .g-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.stat b{font-size:30px;letter-spacing:-.03em;display:block;line-height:1.1}
-.stat span{color:var(--muted);font-size:13px;font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 16px;font-weight:700;min-height:44px;text-decoration:none;color:var(--ink)}
+.stat b{font-size:32px;letter-spacing:-.03em;display:block;line-height:1.1;color:var(--teal-dark)}
+.stat span{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 16px;font-weight:700;min-height:48px;text-decoration:none;color:var(--ink)}
 .btn:hover{border-color:var(--teal)}
-.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
-[data-theme="dark"] .btn.primary{color:#06231F}
+.btn.primary{background:var(--btn-grad);border-color:transparent;color:#fff}
+
 .btn.primary:hover{background:var(--teal-dark)}
 .btn.amber{background:var(--amber);border-color:var(--amber);color:#3A2A02}
 .btn.danger{color:var(--danger)} .btn.sm{min-height:38px;padding:7px 12px;font-size:13.5px;border-radius:10px}
 .btn:disabled{opacity:.55;cursor:wait}
 .btn.block{width:100%}
-.hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:16px}
+.hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--grad);border:0;border-radius:26px;padding:28px;box-shadow:var(--shadow);margin-bottom:16px;color:#fff;position:relative;overflow:hidden}
+.hero h1{color:#fff;max-width:560px}
+.hero .muted{color:rgba(255,255,255,.88)}
+.hero .btn{border-radius:99px;flex:0 0 auto}
+.hero-eyebrow{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.hero-meta{margin:14px 0 0;font-weight:700;color:#FFE082;font-size:13.5px}
 label.f{display:block;font-weight:700;font-size:13.5px;margin:0 0 6px}
 label.f span{color:var(--muted);font-weight:500}
-input[type=text],input[type=url],input[type=search],input[type=datetime-local],select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-s);padding:11px 13px;min-height:46px}
+input[type=text],input[type=url],input[type=search],input[type=datetime-local],select,textarea{width:100%;background:var(--input-bg);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px 14px;min-height:50px}
+
 textarea{resize:vertical;line-height:1.6}
-input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:3px solid rgba(15,118,110,.16)}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:3px solid var(--focus)}
 .field{margin-bottom:15px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1} .row>.btn{flex:0 0 auto}
+.row>*{flex:1} .row>.btn{flex:0 0 auto} .url-wrap{position:relative;flex:1 1 180px;min-width:0} .url-wrap input{padding-right:54px} .url-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:12px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer} .url-clear .ic{width:18px;height:18px} .url-clear:active{background:var(--amber);color:#3A2A02} .clear-wrap{position:relative} .clear-wrap input,.clear-wrap textarea{padding-right:54px} .field-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:12px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer} .field-clear.top{top:8px;transform:none} .field-clear .ic{width:18px;height:18px} .field-clear:active{background:var(--amber);color:#3A2A02} label.f .stale-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--amber);color:#3A2A02;font-size:11px;font-weight:800;vertical-align:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:9px 15px;font-weight:700;min-height:42px;color:var(--muted)}
-.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip{border:1px solid transparent;background:var(--surface2);border-radius:99px;padding:9px 15px;font-weight:700;min-height:44px;color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--btn-grad);border-color:transparent;color:#fff}
 .chip[aria-pressed=true]::before{content:"✓ ";font-weight:900}
-[data-theme="dark"] .chip[aria-pressed=true]{color:#06231F}
+
 details.adv{border:1px solid var(--line);border-radius:var(--radius-s);padding:4px 16px;margin-bottom:15px;background:var(--bg)}
 details.adv summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px}
 details.adv>div{padding:4px 0 12px}
+details.panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 2px;border-radius:10px}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.panel-title{font-size:18px;font-weight:800;letter-spacing:-.02em;flex:0 0 auto}
+.panel-sub{color:var(--muted);font-size:12.5px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+details.panel>summary .chev{color:var(--muted);transition:transform .2s}
+details.panel[open]>summary .chev{transform:rotate(180deg)}
+.panel-body{padding-top:8px}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.02em;border-radius:99px;padding:3px 10px;background:var(--surface2);color:var(--muted);text-transform:uppercase}
-.tag.ai{background:rgba(15,118,110,.13);color:var(--teal-dark)}
-.tag.local{background:rgba(251,191,36,.28);color:var(--amber-dark)}
-.tag.sched{background:rgba(217,119,6,.16);color:var(--amber-dark)}
+.tag.ai{background:var(--summary-bg);color:var(--teal-dark)}
+.tag.local{background:rgba(255,196,0,.28);color:var(--amber-dark)}
+.tag.sched{background:rgba(245,158,11,.16);color:var(--amber-dark)}
 .tag.pub{background:rgba(18,128,92,.15);color:var(--ok)}
 .result-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .pf-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;flex:0 0 auto}
@@ -126,11 +195,35 @@ details.adv>div{padding:4px 0 12px}
 @keyframes sh{to{background-position:-200% 0}}
 .toast{pointer-events:none;opacity:0;visibility:hidden;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:90;transition:transform .25s;max-width:min(92vw,480px);text-align:center;box-shadow:var(--shadow)}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast.has-action{pointer-events:auto;display:flex;align-items:center;gap:12px;text-align:left;width:min(92vw,480px);font-size:14.5px;line-height:1.35;padding:12px 16px}
+.toast.has-action span{flex:1;min-width:0}
+.toast button{flex:0 0 auto;border:0;border-radius:99px;background:var(--amber);color:#3A2A02;font:inherit;font-weight:800;padding:7px 13px;cursor:pointer}
 dialog{max-height:calc(100dvh - 40px);overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:24px;width:min(94vw,560px);box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(16,22,19,.55)}
 .seg{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px}
 .seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px;font-weight:700;color:var(--muted);min-height:42px}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+/* ---------- tetapan (gaya sheet) ---------- */
+.settings-wrap{max-width:680px;margin:0 auto}
+.settings-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.settings-head h1{margin:0;font-size:30px}
+.settings-close{width:52px;height:52px;border:0;border-radius:16px;background:var(--surface2);color:var(--ink);font-size:28px;line-height:1;display:grid;place-items:center;flex:0 0 auto;cursor:pointer}
+.settings-close:hover{background:var(--line)}
+#view-tetapan .card{border-radius:24px;padding:24px;box-shadow:none;margin-bottom:16px}
+#view-tetapan h2{font-size:20px;margin-bottom:6px}
+#view-tetapan h3{font-size:16px}
+.set-desc{color:var(--muted);margin:0 0 18px;font-size:15px;line-height:1.6}
+.set-summary{background:var(--summary-bg);border-radius:18px;padding:16px 18px;margin-bottom:20px;font-size:16px;line-height:1.55}
+
+#view-tetapan label.f{color:var(--muted);font-size:15px;margin-bottom:8px}
+#view-tetapan input[type=text],#view-tetapan input[type=password],#view-tetapan select{min-height:58px;border-radius:16px;padding:14px 16px;font-size:16.5px;background:var(--surface);width:100%}
+#view-tetapan select{appearance:none;-webkit-appearance:none;padding-right:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2368736E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+#view-tetapan .field{margin-bottom:18px}
+#view-tetapan .btn{min-height:56px;border-radius:16px;font-size:16px}
+.set-divider{border-top:1px solid var(--line);margin:24px 0 18px}
+.set-actions{display:grid;gap:10px}
+.set-actions .btn{width:100%}
+@media(max-width:860px){#view-tetapan .card{padding:20px;border-radius:22px}.settings-head h1{font-size:27px}.settings-close{width:48px;height:48px;border-radius:14px}}
 .bottomnav{display:none}
 .tool-out{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tool-out button{border:1px dashed var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;font-weight:600;text-align:left}
@@ -138,16 +231,27 @@ dialog::backdrop{background:rgba(16,22,19,.55)}
 .due{border-left:6px solid var(--amber-dark)}
 @media(max-width:860px){
 .sidebar{display:none}
-main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
-.topbar{display:flex;position:fixed;inset:0 0 auto 0;z-index:40;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topbar .logo-mark{width:34px;height:34px}
-.topbar b{font-size:17px}.topbar b span{color:var(--teal)}
-.topbar .btn{margin-left:auto}
-.bottomnav{display:flex;position:fixed;inset:auto 0 0 0;z-index:40;background:var(--surface);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.bottomnav button{flex:1;border:0;background:transparent;border-radius:12px;padding:7px 2px;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;position:relative}
-.bottomnav button.active{color:var(--teal-dark)}
+main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+.topbar{display:flex;position:fixed;inset:0 0 auto 0;z-index:40;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:var(--grad);color:#fff;border-bottom:0;box-shadow:var(--shadow)}
+
+.top-brand{min-width:0}
+.top-brand b{font-size:17px;letter-spacing:.02em;display:block;line-height:1.1;color:#fff;white-space:nowrap}
+.top-brand b span{color:var(--amber)}
+.top-brand small{display:block;font-size:11px;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.top-icon-btn{width:52px;height:52px;border:0;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.top-icon-btn .ic{width:24px;height:24px}
+.top-icon-btn.active{background:var(--amber);color:#3A2A02}
+[data-theme="dark"] .top-icon-btn.active{background:var(--amber);color:#3A2A02}
+#installBtnTop{min-height:52px;border-radius:16px;padding:0 14px}
+.topbar:has(#installBtnTop:not([hidden])) .top-brand small,.topbar:has(#installBtnTop:not([hidden])) #themeToggleTop{display:none}
+.bottomnav{display:flex;gap:4px;position:fixed;inset:auto 0 0 0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(0,0,0,.08)} .idea-fab{position:fixed;left:0;top:0;z-index:55;display:flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:13px 19px;background:var(--fab-grad);color:var(--fab-ink);font-family:inherit;font-size:15px;font-weight:800;box-shadow:0 14px 30px rgba(245,158,11,.45);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform;transition:transform .28s cubic-bezier(.2,.9,.25,1.15),opacity .2s,padding .22s} .idea-fab .ic{width:22px;height:22px;flex:0 0 auto} .idea-fab span{display:inline-block;max-width:60px;overflow:hidden;white-space:nowrap;transition:max-width .22s,opacity .18s,margin .22s} .idea-fab.compact{padding:13px} .idea-fab.compact span{max-width:0;opacity:0;margin-left:-8px} .idea-fab.dragging{transition:none;cursor:grabbing;box-shadow:0 20px 38px rgba(245,158,11,.55)} .idea-fab.active{opacity:0;pointer-events:none} .idea-fab:focus-visible{outline:3px solid var(--teal);outline-offset:2px} @media(prefers-reduced-motion:reduce){.idea-fab{transition:none}} 
+.bottomnav button{flex:1;border:0;background:transparent;border-radius:16px;padding:7px 2px;color:var(--muted);font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;position:relative}
+.bottomnav button .ic{width:23px;height:23px}
+.bottomnav button.active{background:var(--active-bg);color:var(--teal-dark);box-shadow:inset 0 3px 0 var(--amber)}
+
 .bottomnav .badge{position:absolute;top:2px;right:calc(50% - 22px);background:var(--amber);color:#3A2A02;border-radius:99px;font-size:10px;padding:0 6px;font-weight:800}
-.card{padding:17px}.hero{padding:19px}
+.card{padding:18px}.hero{padding:22px;border-radius:24px}
 .row>.btn{flex:1 1 auto}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
@@ -160,7 +264,7 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
 <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1-1 2.1h-5c0-1.1-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="5" r="2.6"/><circle cx="17" cy="19" r="2.6"/><path d="M8.3 10.8l6.4-4.4M8.3 13.2l6.4 4.4"/></symbol>
 <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/></symbol>
@@ -172,16 +276,13 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
 <symbol id="i-wand" viewBox="0 0 24 24"><path d="M5 19L16 8M15 3l.7 2L18 5.7 15.7 6.4 15 8.4 14.3 6.4 12 5.7l2.3-.7zM20 11l.5 1.5L22 13l-1.5.5L20 15l-.5-1.5L18 13l1.5-.5z"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol> <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></symbol>
 </svg>
 
-<!-- Logo mark: speech bubble + A + amber hibiscus dot (official geometry, presentation only) -->
-<template id="logoTpl">
-<svg class="logo-mark" viewBox="0 0 64 64" role="img" aria-label="AyatLaku">
-<path d="M10 6h44a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H30L16 60V48h-6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="#0F766E"/>
-<path d="M32 15L45 43h-7.4l-2.5-5.8H28.9L26.4 43H19zm0 11.2l-1.9 4.6h3.8z" fill="#FFFDF9"/>
-<circle cx="49" cy="15" r="5" fill="#FBBF24"/>
-</svg>
-</template>
+<!-- Logo AyatLaku: bubble A biru-ungu + badge pautan kuning -->
+<template id="logoTpl"><img class="logo-mark" src="logo-mark.png" alt="AyatLaku" width="46" height="46"></template>
 
 <aside class="sidebar" aria-label="Navigasi utama">
 <a class="brand" href="#dashboard" data-nav="dashboard"><span data-logo></span><div><b>Ayat<span>Laku</span></b><small>Copywriting seller Malaysia</small></div></a>
@@ -192,24 +293,27 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 </div>
 </aside>
 
-<header class="topbar"><span data-logo></span><b>Ayat<span>Laku</span></b>
-<button class="btn sm amber" id="installBtnTop" type="button" hidden><svg class="ic"><use href="#i-down"/></svg>Pasang app</button>
+<header class="topbar"><span data-logo></span><div class="top-brand"><b>AYAT<span>LAKU</span></b><small>Copywriting seller</small></div>
+<div class="top-actions"><button class="btn sm amber" id="installBtnTop" type="button" hidden><svg class="ic"><use href="#i-down"/></svg>Pasang app</button>
+<button class="top-icon-btn" id="themeToggleTop" type="button" aria-label="Tukar tema"><svg class="ic"><use href="#i-moon"/></svg></button>
+<button class="top-icon-btn" type="button" data-go="tetapan" aria-label="Tetapan"><svg class="ic"><use href="#i-gear"/></svg></button></div>
 </header>
 
 <main>
 <!-- ============ DASHBOARD ============ -->
 <section class="view" id="view-dashboard">
 <div class="hero">
-<div><h1 id="welcomeTitle">Assalamualaikum, jom buat posting hari ini</h1>
-<p class="muted" style="margin:0;max-width:520px">Isi info produk sekali, AyatLaku tuliskan versi untuk setiap platform. Semak, edit, salin, siap.</p></div>
-<button class="btn primary" data-go="jana" type="button" style="padding:14px 22px"><svg class="ic"><use href="#i-spark"/></svg>Jana Posting</button>
+<div><p class="hero-eyebrow">Posting jualan hari ini</p><h1 id="welcomeTitle">Assalamualaikum, jom buat posting hari ini</h1>
+<p class="muted" style="margin:0;max-width:520px">Isi info produk sekali, AyatLaku tuliskan versi untuk setiap platform. Semak, edit, salin, siap.</p>
+<p class="hero-meta">FB · TikTok · Threads · IG · X</p></div>
+<button class="btn amber" data-go="jana" type="button" style="padding:14px 22px"><svg class="ic"><use href="#i-spark"/></svg>Jana Posting</button>
 </div>
 <div id="dueBox"></div>
 <div class="grid g-stats" style="margin-bottom:16px">
 <div class="card stat"><b id="statGen">0</b><span>Posting dijana</span></div>
 <div class="card stat"><b id="statDraft">0</b><span>Draf disimpan</span></div>
 <div class="card stat"><b id="statSched">0</b><span>Draf berjadual</span></div>
-<div class="card stat"><b id="statPub">0</b><span>Ditanda diterbit</span></div>
+<div class="card stat"><b id="statPub">0</b><span>Diterbit</span></div>
 </div>
 <div class="grid g-2">
 <div class="card"><h2>Terbaru</h2><p class="muted small" style="margin-top:0">Draf dan hasil janaan paling baharu dalam peranti ini.</p><div id="recentBox"></div></div>
@@ -233,9 +337,9 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <form class="card" id="genForm">
 <h2>1 · Maklumat produk</h2>
 <div class="field" style="margin-top:14px"><label class="f" for="fUrl">Pautan produk <span>(Shopee, TikTok Shop, website)</span></label>
-<div class="row"><input type="text" id="fUrl" autocomplete="off" placeholder="https://…" inputmode="url">
+<div class="row"><div class="url-wrap"><input type="text" id="fUrl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" inputmode="url"><button class="url-clear" id="clearUrlBtn" type="button" aria-label="Kosongkan pautan" hidden><svg class="ic"><use href="#i-x"/></svg></button></div>
 <button class="btn" id="detectBtn" type="button"><svg class="ic"><use href="#i-search"/></svg>Kesan</button></div>
-<p class="small muted" id="detectMsg" style="margin:6px 0 0"></p></div>
+<p class="small muted" id="detectMsg" style="margin:6px 0 0">Tampal pautan baharu untuk ganti yang lama.</p></div>
 <div class="field"><label class="f" for="fName">Nama produk *</label><input type="text" id="fName" placeholder="Contoh: Sambal Bilis Rangup 200g"></div>
 <div class="field"><label class="f" for="fDesc">Penerangan ringkas</label><textarea id="fDesc" rows="3" placeholder="Apa produk ini, untuk siapa, apa yang istimewa…"></textarea></div>
 <div class="row">
@@ -243,10 +347,10 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <select id="fCat"><option value="">Pilih kategori</option><option>Makanan &amp; Minuman</option><option>Kecantikan &amp; Penjagaan Diri</option><option>Kesihatan</option><option>Fesyen</option><option>Rumah &amp; Dapur</option><option>Bayi &amp; Kanak-kanak</option><option>Elektronik &amp; Gadget</option><option>Servis</option><option>Lain-lain</option></select></div>
 <div class="field"><label class="f" for="fPrice">Harga <span>(jika mahu disebut)</span></label><input type="text" id="fPrice" placeholder="RM29.90"></div>
 </div>
-<div class="field"><label class="f" for="fBenefit">Kelebihan utama</label><textarea id="fBenefit" rows="2" placeholder="Contoh: rangup, tak berminyak, tahan 3 bulan, pos hari sama"></textarea></div>
+<div class="field"><label class="f" for="fBenefit">Kelebihan utama</label><div class="clear-wrap"><textarea id="fBenefit" rows="2" placeholder="Contoh: rangup, tak berminyak, tahan 3 bulan, pos hari sama"></textarea><button class="field-clear top" type="button" data-clear="fBenefit" aria-label="Kosongkan kelebihan utama" hidden><svg class="ic"><use href="#i-x"/></svg></button></div></div>
 <div class="row">
-<div class="field"><label class="f" for="fTarget">Sasaran pembeli</label><input type="text" id="fTarget" placeholder="Mak-mak bekerja, student…"></div>
-<div class="field"><label class="f" for="fHook">Kempen / musim</label><input type="text" id="fHook" placeholder="Gaji masuk, Raya, 11.11…"></div>
+<div class="field"><label class="f" for="fTarget">Sasaran pembeli <span class="stale-chip" id="staleTarget" hidden>data lama · semak</span></label><div class="clear-wrap"><input type="text" id="fTarget" placeholder="Mak-mak bekerja, student…"><button class="field-clear" type="button" data-clear="fTarget" aria-label="Kosongkan sasaran pembeli" hidden><svg class="ic"><use href="#i-x"/></svg></button></div></div>
+<div class="field"><label class="f" for="fHook">Kempen / musim <span class="stale-chip" id="staleHook" hidden>data lama · semak</span></label><div class="clear-wrap"><input type="text" id="fHook" placeholder="Gaji masuk, Raya, 11.11…"><button class="field-clear" type="button" data-clear="fHook" aria-label="Kosongkan kempen atau musim" hidden><svg class="ic"><use href="#i-x"/></svg></button></div></div>
 </div>
 <div class="row">
 <button class="btn sm" id="saveProductBtn" type="button"><svg class="ic"><use href="#i-box"/></svg>Simpan ke Pustaka Produk</button>
@@ -255,8 +359,9 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <div id="libraryBox" style="margin-top:14px"></div>
 <div id="templateBox" style="margin-top:10px"></div>
 
-<h2 style="margin-top:26px">2 · Gaya penulisan</h2>
-<div class="field" style="margin-top:12px"><label class="f">Nada</label><div class="chips" id="toneChips"></div></div>
+<details class="panel" id="panelGaya" open style="margin-top:20px;border-top:1px solid var(--line);padding-top:8px"><summary><span class="panel-title">2 · Gaya penulisan</span><span class="panel-sub" id="gayaSummary"></span><svg class="ic chev"><use href="#i-chev"/></svg></summary>
+<div class="panel-body">
+<div class="field" style="margin-top:6px"><label class="f">Nada</label><div class="chips" id="toneChips"></div></div>
 <div class="field"><label class="f">Platform <span>(boleh pilih banyak)</span></label><div class="chips" id="pfChips"></div></div>
 <div class="row">
 <div class="field"><label class="f" for="fLen">Panjang ayat</label>
@@ -265,12 +370,13 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <select id="fVar"><option value="1">1 versi setiap platform</option><option value="2">2 versi</option><option value="3">3 versi</option></select></div>
 </div>
 <details class="adv"><summary>Arahan tambahan &amp; Brand Voice</summary><div>
-<div class="field"><label class="f" for="fInstr">Arahan khas <span>(pilihan)</span></label>
-<textarea id="fInstr" rows="2" placeholder="Contoh: jangan guna emoji, tekankan COD, sebut stok terhad hanya jika saya tulis"></textarea></div>
+<div class="field"><label class="f" for="fInstr">Arahan khas <span>(pilihan)</span> <span class="stale-chip" id="staleInstr" hidden>data lama · semak</span></label>
+<div class="clear-wrap"><textarea id="fInstr" rows="2" placeholder="Contoh: jangan guna emoji, tekankan COD, sebut stok terhad hanya jika saya tulis"></textarea><button class="field-clear top" type="button" data-clear="fInstr" aria-label="Kosongkan arahan khas" hidden><svg class="ic"><use href="#i-x"/></svg></button></div></div>
 <p class="small muted" id="brandSummary" style="margin:0"></p>
 <button class="btn sm" data-go="tetapan" type="button" style="margin-top:8px">Urus Brand Voice</button>
 </div></details>
-<button class="btn primary block" id="genBtn" type="submit" style="padding:15px"><svg class="ic"><use href="#i-spark"/></svg><span>Jana posting sekarang</span></button>
+</div></details>
+<button class="btn primary block" id="genBtn" type="submit" style="padding:15px;margin-top:14px"><svg class="ic"><use href="#i-spark"/></svg><span>Jana posting sekarang</span></button>
 <p class="small muted" id="genMsg" style="text-align:center;margin:10px 0 0"></p>
 </form>
 
@@ -281,7 +387,9 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 </div>
 
 <div class="card" style="margin-top:16px">
-<h2>Alat bantu ayat</h2>
+<details class="panel" id="panelAlat">
+<summary><span class="panel-title">Alat bantu ayat</span><span class="panel-sub">Hook · CTA · Hashtag · Baiki ayat</span><svg class="ic chev"><use href="#i-chev"/></svg></summary>
+<div class="panel-body">
 <p class="muted small" style="margin-top:0">Tekan hasil untuk salin. Guna nama produk dalam borang di sebelah.</p>
 <div class="actions">
 <button class="btn sm" id="hookBtn" type="button">Hook pembuka</button>
@@ -291,8 +399,9 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <div class="tool-out" id="toolOut"></div>
 <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
 <h3>Baiki ayat sedia ada</h3>
-<textarea id="rewriteIn" rows="4" placeholder="Tampal ayat lama di sini, AyatLaku kemaskan semula ikut nada dan platform yang dipilih."></textarea>
+<div class="clear-wrap"><textarea id="rewriteIn" rows="4" placeholder="Tampal ayat lama di sini, AyatLaku kemaskan semula ikut nada dan platform yang dipilih."></textarea><button class="field-clear top" type="button" data-clear="rewriteIn" aria-label="Kosongkan ayat sedia ada" hidden><svg class="ic"><use href="#i-x"/></svg></button></div>
 <button class="btn block" id="rewriteBtn" type="button" style="margin-top:10px"><svg class="ic"><use href="#i-wand"/></svg>Tulis semula &amp; baiki</button>
+</div></details>
 </div>
 </div>
 </div>
@@ -322,26 +431,25 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 
 <!-- ============ TETAPAN ============ -->
 <section class="view" id="view-tetapan">
-<h1>Tetapan</h1>
-<p class="sub">Tema, Brand Voice, status AI dan data tempatan.</p>
-<div class="grid g-2" style="align-items:start">
-<div class="grid">
-<div class="card"><h2>Tema</h2><p class="muted small">Ikut sistem, atau kunci pada cerah / gelap.</p>
-<div class="seg" id="themeSeg">
-<button type="button" data-theme-pref="system">Sistem</button>
-<button type="button" data-theme-pref="light">Cerah</button>
-<button type="button" data-theme-pref="dark">Gelap</button>
-</div></div>
+<div class="settings-wrap">
+<div class="settings-head"><h1>Tetapan</h1><button class="settings-close" id="settingsClose" type="button" aria-label="Tutup tetapan">×</button></div>
 
-<div class="card"><h2>Status AI</h2>
-<div class="row" style="align-items:center">
-<p style="margin:0;display:flex;gap:9px;align-items:center;font-weight:700"><span class="dot" data-ai-dot></span><span data-ai-text>Menyemak…</span></p>
-<button class="btn sm" id="aiRecheck" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Semak semula</button>
+<div class="card set-card"><details class="panel" id="panelPaparan" open><summary><span class="panel-title">Paparan</span><span class="panel-sub" id="paparanSummary">Seri Indigo · Ikut sistem</span><svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="panel-body"><p class="set-desc">Pilih tema warna ikut selera kau. Pilihan disimpan dalam peranti ini.</p>
+<div id="themeGrid">
+<div class="theme-grid"><button class="theme-card wide" type="button" data-color-pick="signature" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#312E81,#5B21B6 52%,#BE185D 125%)"></span><span><b>Seri Indigo</b><small>Lalai · Unisex, untuk semua seller</small></span></button></div>
+<p class="theme-group">Lembut</p>
+<div class="theme-grid"><button class="theme-card" type="button" data-color-pick="rose" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#BE185D,#EC4899 55%,#FB923C)"></span><span><b>Rose Milk</b><small>Pink lembut</small></span></button><button class="theme-card" type="button" data-color-pick="lavender" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#6D28D9,#A855F7 55%,#EC4899)"></span><span><b>Lavender</b><small>Ungu pastel</small></span></button><button class="theme-card" type="button" data-color-pick="matcha" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#386641,#6A994E 60%,#A7C957)"></span><span><b>Matcha Cream</b><small>Hijau tenang</small></span></button></div>
+<p class="theme-group">Tegas</p>
+<div class="theme-grid"><button class="theme-card" type="button" data-color-pick="midnight" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#081A33,#123B6D 58%,#0284C7)"></span><span><b>Midnight Navy</b><small>Biru profesional</small></span></button><button class="theme-card" type="button" data-color-pick="carbon" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#111113,#2E2E33 58%,#9A3412)"></span><span><b>Carbon Amber</b><small>Hitam tegas</small></span></button><button class="theme-card" type="button" data-color-pick="espresso" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#241812,#5C3D2E 58%,#A67C52)"></span><span><b>Espresso Gold</b><small>Kopi premium</small></span></button></div>
 </div>
-<p class="muted small" style="margin-bottom:0">Kalau AI tidak dapat dicapai, AyatLaku automatik guna mod tempatan supaya kerja tak terhenti.</p></div>
+<div class="field" style="margin:20px 0 0"><label class="f" for="themeSelect">Mod paparan</label>
+<select id="themeSelect"><option value="system">Ikut sistem</option><option value="light">Cerah</option><option value="dark">Gelap</option></select></div>
+</div></details></div>
 
-<div class="card"><h2>Enjin AI</h2>
-<p class="muted small">Llama ialah enjin percuma lalai. Kalau nak ayat lagi kemas, pilih Gemini, Claude atau Grok dan letak API key sendiri. Key disimpan dalam peranti ini sahaja dan hanya dihantar semasa generate, tidak disimpan di server. Kalau enjin pilihan gagal, AyatLaku automatik guna Llama.</p>
+<div class="card set-card"><h2>Enjin AI</h2>
+<p class="set-desc">Llama ialah enjin percuma lalai. Pilih Gemini, Claude atau Grok kalau nak ayat lagi kemas guna API key sendiri. Key disimpan dalam peranti ini sahaja dan hanya dihantar semasa generate. Kalau enjin pilihan gagal, AyatLaku automatik guna Llama.</p>
+<div class="set-summary"><div id="engineSummaryLine"></div>
+<div style="display:flex;gap:9px;align-items:center;margin-top:4px"><span class="dot" data-ai-dot></span><span data-ai-text>Menyemak…</span></div></div>
 <div class="field"><label class="f" for="aiEngine">Enjin utama</label>
 <select id="aiEngine">
 <option value="llama">Llama (percuma, lalai)</option>
@@ -349,63 +457,71 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <option value="claude">Claude (API key sendiri)</option>
 <option value="grok">Grok (API key sendiri)</option>
 </select></div>
+<div data-engine-fields="gemini">
 <div class="field"><label class="f" for="keyGemini">API key Gemini</label>
 <input type="password" id="keyGemini" placeholder="AQ.…" autocomplete="off"><p class="muted small" style="margin:6px 0 0">Key baharu Google AI Studio bermula dengan AQ. Key lama AIza mungkin ditolak Google.</p></div>
 <div class="field"><label class="f" for="modelGemini">Model Gemini</label>
 <input type="text" id="modelGemini" placeholder="gemini-3.8-flash"></div>
+</div>
+<div data-engine-fields="claude">
 <div class="field"><label class="f" for="keyClaude">API key Claude</label>
 <input type="password" id="keyClaude" placeholder="sk-ant-…" autocomplete="off"></div>
 <div class="field"><label class="f" for="modelClaude">Model Claude</label>
 <input type="text" id="modelClaude" placeholder="claude-haiku-4-5"></div>
+</div>
+<div data-engine-fields="grok">
 <div class="field"><label class="f" for="keyGrok">API key Grok</label>
 <input type="password" id="keyGrok" placeholder="xai-…" autocomplete="off"></div>
 <div class="field"><label class="f" for="modelGrok">Model Grok</label>
 <input type="text" id="modelGrok" placeholder="grok-3-mini"></div>
+</div>
 <button class="btn primary block" id="aiSaveBtn" type="button">Simpan tetapan AI</button>
-<h3 style="margin:18px 0 6px">Penggunaan token</h3>
+<button class="btn block" id="aiRecheck" type="button" style="margin-top:10px"><svg class="ic"><use href="#i-refresh"/></svg>Semak semula status AI</button>
+<p class="muted small" style="margin:12px 0 0">Kalau AI tidak dapat dicapai, AyatLaku automatik guna mod tempatan supaya kerja tak terhenti.</p>
+<div class="set-divider"></div>
+<h3>Penggunaan token</h3>
 <p class="muted small">Baki kuota sebenar provider tak boleh disemak guna API key biasa, jadi ini token yang digunakan melalui app ini pada peranti ini. Angka Llama ialah anggaran.</p>
 <div id="tokenUsage" class="small"></div>
-<button class="btn sm" id="tokenResetBtn" type="button" style="margin-top:10px">Reset kiraan token</button>
+<button class="btn block" id="tokenResetBtn" type="button" style="margin-top:14px">Reset kiraan token</button>
 </div>
 
-<div class="card" id="installCard"><h2 id="installHeading">Pasang sebagai app</h2>
-<p class="muted small" id="installText">Pasang AyatLaku di skrin utama untuk buka lebih laju dan guna offline untuk draf.</p>
-<button class="btn amber" id="installBtn" type="button"><svg class="ic"><use href="#i-down"/></svg>Pasang AyatLaku</button>
-<p class="muted small" id="installHint" style="margin-bottom:0">Android Chrome: tekan butang di atas. iPhone Safari: tekan Kongsi, kemudian “Add to Home Screen”.</p></div>
-
-<div class="card"><h2>Data tempatan</h2>
-<p class="muted small">Draf, pustaka produk, templat dan Brand Voice disimpan dalam pelayar peranti ini sahaja.</p>
-<div class="actions">
-<button class="btn sm" id="exportBtn" type="button">Eksport data</button>
-<label class="btn sm" style="cursor:pointer">Import data<input type="file" id="importFile" accept="application/json" hidden></label>
-<button class="btn sm danger" id="clearBtn" type="button"><svg class="ic"><use href="#i-trash"/></svg>Padam semua data</button>
-</div></div>
-</div>
-
-<form class="card" id="brandForm">
+<form class="card set-card" id="brandForm">
 <h2>Brand Voice</h2>
-<p class="muted small">Tetapkan sekali, AyatLaku ikut gaya kedai anda setiap kali jana.</p>
+<p class="set-desc">Tetapkan sekali, AyatLaku ikut gaya kedai anda setiap kali jana.</p>
 <div class="field"><label class="f" for="bName">Nama brand / kedai</label><input type="text" id="bName" placeholder="Contoh: Dapur Mak Long"></div>
 <div class="field"><label class="f" for="bStyle">Gaya bahasa</label>
 <select id="bStyle"><option value="">Ikut nada yang dipilih</option>
 <option>Mesra macam kawan, guna “korang”</option><option>Sopan dan kemas, guna “anda”</option>
 <option>Kelakar santai, bahasa pasar ringan</option><option>Premium dan minimal, ayat pendek</option>
 <option>Keibuan dan penyayang, fokus keluarga</option></select></div>
-<div class="row">
 <div class="field"><label class="f" for="bEmoji">Emoji</label>
 <select id="bEmoji"><option value="">Biasa</option><option>Sedikit sahaja</option><option>Banyak, meriah</option><option>Tanpa emoji</option></select></div>
 <div class="field"><label class="f" for="bCta">CTA kegemaran</label><input type="text" id="bCta" placeholder="Tekan beg kuning…"></div>
-</div>
 <div class="field"><label class="f" for="bUse">Perkataan yang suka guna</label><input type="text" id="bUse" placeholder="Contoh: homemade, fresh, COD"></div>
 <div class="field"><label class="f" for="bAvoid">Perkataan yang elakkan</label><input type="text" id="bAvoid" placeholder="Contoh: murah gila, viral"></div>
 <button class="btn primary block" type="submit">Simpan Brand Voice</button>
 </form>
+
+<div class="card set-card" id="installCard"><h2 id="installHeading">Pasang sebagai app</h2>
+<p class="set-desc" id="installText">Pasang AyatLaku di skrin utama untuk buka lebih laju dan guna offline untuk draf.</p>
+<button class="btn amber block" id="installBtn" type="button"><svg class="ic"><use href="#i-down"/></svg>Pasang AyatLaku</button>
+<p class="muted small" id="installHint" style="margin:12px 0 0">Android Chrome: tekan butang di atas. iPhone Safari: tekan Kongsi, kemudian “Add to Home Screen”.</p></div>
+
+<div class="card set-card"><h2>Data tempatan</h2>
+<p class="set-desc">Draf, pustaka produk, templat dan Brand Voice disimpan dalam pelayar peranti ini sahaja.</p>
+<div class="set-actions">
+<button class="btn" id="exportBtn" type="button">Eksport data</button>
+<label class="btn" style="cursor:pointer">Import data<input type="file" id="importFile" accept="application/json" hidden></label>
+<button class="btn danger" id="clearBtn" type="button"><svg class="ic"><use href="#i-trash"/></svg>Padam semua data</button>
+</div></div>
+
+<p class="muted small" style="margin-top:20px;text-align:center">AyatLaku v3.15 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </div>
-<p class="muted small" style="margin-top:20px">AyatLaku v3.12 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </section>
 </main>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Navigasi mudah alih"></nav>
+ <button class="idea-fab" id="ideaFab" type="button" aria-label="Idea Kandungan. Tekan untuk buka, heret untuk alih kedudukan"><svg class="ic"><use href="#i-bulb"/></svg><span>Idea</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog id="modal"><div id="modalBody"></div></dialog>
@@ -424,7 +540,7 @@ const PLATFORMS = {
 const TONES = ["Santai","Soft-sell","Storytelling","Hard-sell","Viral","Formal"];
 const NAV = [["dashboard","Dashboard","i-home"],["jana","Jana Posting","i-spark"],["idea","Idea Kandungan","i-bulb"],["draf","Draf","i-folder"],["tetapan","Tetapan","i-gear"]];
 const LS = {drafts:"ayatlaku.v3.drafts",products:"ayatlaku.v3.products",templates:"ayatlaku.v3.templates",
- brand:"ayatlaku.v3.brand",stats:"ayatlaku.v3.stats",activity:"ayatlaku.v3.activity",theme:"ayatlaku.v3.theme",collapsed:"ayatlaku.v3.collapsed",form:"ayatlaku.v3.form",results:"ayatlaku.v3.results",installed:"ayatlaku.v3.installed",ai:"ayatlaku.v3.ai",tokens:"ayatlaku.v3.tokens"};
+ brand:"ayatlaku.v3.brand",stats:"ayatlaku.v3.stats",activity:"ayatlaku.v3.activity",theme:"ayatlaku.v3.theme",color:"ayatlaku.v3.colorTheme",collapsed:"ayatlaku.v3.collapsed",form:"ayatlaku.v3.form",results:"ayatlaku.v3.results",installed:"ayatlaku.v3.installed",ai:"ayatlaku.v3.ai",tokens:"ayatlaku.v3.tokens",panels:"ayatlaku.v3.panels",ideaFab:"ayatlaku.v3.ideaFab",ideaFabHint:"ayatlaku.v3.ideaFabHint"};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -454,7 +570,17 @@ let installPrompt=null;
 document.querySelectorAll("[data-logo]").forEach(el=>el.appendChild($("#logoTpl").content.cloneNode(true)));
 
 /* ================= toast & modal ================= */
-let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200)}
+let toastT;
+function toast(m,actionLabel,actionFn){
+ const t=$("#toast");clearTimeout(toastT);
+ t.classList.toggle("has-action",!!actionLabel);
+ if(actionLabel){
+  t.innerHTML=`<span>${esc(m)}</span><button type="button">${esc(actionLabel)}</button>`;
+  t.querySelector("button").onclick=()=>{t.classList.remove("show");if(actionFn)actionFn()};
+ }else t.textContent=m;
+ t.classList.add("show");
+ toastT=setTimeout(()=>t.classList.remove("show"),actionLabel?7000:3200);
+}
 function modal(html){$("#modalBody").innerHTML=html;const d=$("#modal");if(!d.open)d.showModal();return d}
 function confirmBox(title,body,okLabel="Ya, teruskan"){return new Promise(res=>{
  const d=modal(`<h2>${esc(title)}</h2><p class="muted">${esc(body)}</p>
@@ -472,20 +598,24 @@ async function copyText(t,msg="Disalin. Tinggal tampal di platform pilihan."){
 function logAct(text){activity.unshift({text,at:Date.now()});activity=activity.slice(0,30);save(LS.activity,activity)}
 
 /* ================= navigation ================= */
-function navHTML(mobile){return NAV.map(([id,label,ic])=>
+function navHTML(mobile){const items=mobile?NAV.filter(([id])=>["dashboard","jana","draf"].includes(id)):NAV;return items.map(([id,label,ic])=>
  `<button type="button" class="${mobile?"":"nav-item"}" data-nav="${id}"><svg class="ic"><use href="#${ic}"/></svg><span class="lbl">${mobile?label.split(" ")[0]:label}</span>${id==="draf"?'<span class="badge" data-draft-badge hidden></span>':""}</button>`).join("")}
 $("#sideNav").innerHTML=navHTML(false); $("#bottomNav").innerHTML=navHTML(true);
 const VIEW_IDS=["dashboard","jana","idea","draf","tetapan"];
+let curView="dashboard",prevView="dashboard";
 function go(id,push=true){
  if(!VIEW_IDS.includes(id))id="dashboard";
+ if(id!==curView){if(curView!=="tetapan")prevView=curView;curView=id}
  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
  $$("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===id));
+ $$(".top-icon-btn").forEach(b=>b.classList.toggle("active",b.dataset.go===id));const fabBtn=$("#ideaFab");if(fabBtn)fabBtn.classList.toggle("active",id==="idea");
  if(push&&location.hash!=="#"+id){try{history.pushState(null,"","#"+id)}catch{location.hash=id}}
  window.scrollTo({top:0});
  if(id==="dashboard")renderDash(); if(id==="draf")renderDrafts();
  if((id==="tetapan"||id==="dashboard")&&Date.now()-lastAICheck>30000)checkAI();
 }
 window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
+$("#settingsClose").onclick=()=>go(prevView==="tetapan"?"dashboard":prevView);
 document.addEventListener("click",e=>{
  const n=e.target.closest("[data-nav]"); if(n){e.preventDefault();go(n.dataset.nav);return}
  const g=e.target.closest("[data-go]"); if(g)go(g.dataset.go);
@@ -496,16 +626,107 @@ $("#collapseBtn").onclick=()=>{document.body.classList.toggle("collapsed");
 if(load(LS.collapsed,false))document.body.classList.add("collapsed");
 $("#collapseBtn").textContent=document.body.classList.contains("collapsed")?"Besarkan menu":"Kecilkan menu";
 
+
+/* ================= butang Idea terapung (telefon) ================= */
+(function initIdeaFab(){
+ const fab=$("#ideaFab"); if(!fab)return;
+ const mq=window.matchMedia("(max-width:860px)");
+ const saved=load(LS.ideaFab,null);
+ let side=saved&&saved.side==="left"?"left":"right";
+ let curX=0,curY=0,drag=null,suppressClick=false,scrollT=null,dockT=null;
+ function bounds(){
+  const nav=$("#bottomNav"),top=$(".topbar");
+  const navH=nav?nav.getBoundingClientRect().height:0;
+  const topH=top&&mq.matches?top.getBoundingClientRect().height:0;
+  return{minX:12,maxX:Math.max(12,window.innerWidth-fab.offsetWidth-12),
+   minY:topH+12,maxY:Math.max(topH+12,window.innerHeight-navH-fab.offsetHeight-14)};
+ }
+ function place(x,y){
+  const b=bounds();
+  curX=Math.min(Math.max(x,b.minX),b.maxX);
+  curY=Math.min(Math.max(y,b.minY),b.maxY);
+  fab.style.transform=`translate3d(${curX}px,${curY}px,0)`;
+ }
+ function dock(y){const b=bounds();place(side==="left"?b.minX:b.maxX,typeof y==="number"?y:curY)}
+ function dockSoon(){clearTimeout(dockT);dockT=setTimeout(()=>{if(!drag)dock(curY)},240)}
+ function persist(){save(LS.ideaFab,{side:side,yRatio:window.innerHeight?curY/window.innerHeight:0.7})}
+ fab.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  drag={id:e.pointerId,sx:e.clientX,sy:e.clientY,ox:curX,oy:curY,moved:false};
+  try{fab.setPointerCapture(e.pointerId)}catch(err){}
+ });
+ fab.addEventListener("pointermove",e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(!drag.moved&&Math.hypot(dx,dy)<8)return;
+  drag.moved=true;fab.classList.add("dragging");fab.classList.remove("compact");
+  place(drag.ox+dx,drag.oy+dy);e.preventDefault();
+ });
+ function endDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const moved=drag.moved;drag=null;fab.classList.remove("dragging");
+  if(moved){
+   suppressClick=true;
+   side=(curX+fab.offsetWidth/2)<window.innerWidth/2?"left":"right";
+   dock(curY);persist();
+   setTimeout(()=>{suppressClick=false},350);
+  }
+ }
+ fab.addEventListener("pointerup",endDrag);
+ fab.addEventListener("pointercancel",endDrag);
+ fab.addEventListener("click",()=>{if(suppressClick)return;go("idea")});
+ fab.addEventListener("contextmenu",e=>e.preventDefault());
+ window.addEventListener("scroll",()=>{
+  if(!mq.matches||drag)return;
+  if(!fab.classList.contains("compact")){fab.classList.add("compact");dock(curY);dockSoon()}
+  clearTimeout(scrollT);
+  scrollT=setTimeout(()=>{fab.classList.remove("compact");dock(curY);dockSoon()},650);
+ },{passive:true});
+ window.addEventListener("resize",()=>dock(curY));
+ requestAnimationFrame(()=>{
+  dock(saved&&typeof saved.yRatio==="number"?saved.yRatio*window.innerHeight:window.innerHeight);
+  if(mq.matches&&!load(LS.ideaFabHint,false)){
+   save(LS.ideaFabHint,true);
+   setTimeout(()=>toast("Butang Idea tu boleh heret ke tepi yang kau suka."),900);
+  }
+ });
+})();
+
 /* ================= theme ================= */
+const COLOR_META={"signature": {"light": "#312E81", "dark": "#161329"}, "rose": {"light": "#BE185D", "dark": "#221118"}, "lavender": {"light": "#6D28D9", "dark": "#1D1533"}, "matcha": {"light": "#386641", "dark": "#14201A"}, "midnight": {"light": "#081A33", "dark": "#0A1626"}, "carbon": {"light": "#111113", "dark": "#121214"}, "espresso": {"light": "#241812", "dark": "#1E150F"}};
+const COLOR_NAMES={signature:"Seri Indigo",rose:"Rose Milk",lavender:"Lavender",matcha:"Matcha Cream",midnight:"Midnight Navy",carbon:"Carbon Amber",espresso:"Espresso Gold"};
+function updatePaparanSummary(){
+ const el=$("#paparanSummary"); if(!el)return;
+ const mode={system:"Ikut sistem",light:"Cerah",dark:"Gelap"}[($("#themeSelect")||{}).value]||"Ikut sistem";
+ el.textContent=(COLOR_NAMES[document.documentElement.dataset.color]||"Seri Indigo")+" · "+mode;
+}
+function updateMetaTheme(){
+ const dark=document.documentElement.dataset.theme==="dark";
+ const c=COLOR_META[document.documentElement.dataset.color]||COLOR_META.signature;
+ document.querySelector('meta[name="theme-color"]').content=dark?c.dark:c.light;
+}
+function applyColor(name){
+ if(!COLOR_META[name])name="signature";
+ document.documentElement.dataset.color=name;
+ save(LS.color,name);
+ $$("[data-color-pick]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.colorPick===name)));
+ updateMetaTheme();
+ updatePaparanSummary();
+}
 function applyTheme(pref){
  const dark=pref==="dark"||(pref==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
  document.documentElement.dataset.theme=dark?"dark":"light";
- document.querySelector('meta[name="theme-color"]').content=dark?"#101613":"#0F766E";
- $$("#themeSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.themePref===pref));
+ updateMetaTheme();
+ const tt=$("#themeToggleTop use"); if(tt)tt.setAttribute("href",dark?"#i-sun":"#i-moon");
+ const ts=$("#themeSelect"); if(ts)ts.value=pref;
+ updatePaparanSummary();
  save(LS.theme,pref);
 }
-$$("#themeSeg button").forEach(b=>b.onclick=()=>applyTheme(b.dataset.themePref));
+$("#themeGrid").onclick=e=>{const b=e.target.closest("[data-color-pick]");if(b)applyColor(b.dataset.colorPick)};
+$("#themeSelect").onchange=e=>applyTheme(e.target.value);
+$("#themeToggleTop").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(load(LS.theme,"system")==="system")applyTheme("system")});
+applyColor(load(LS.color,"signature"));
 applyTheme(load(LS.theme,"system"));
 
 /* ================= AI status (simple, no developer JSON) ================= */
@@ -539,6 +760,18 @@ function renderTokenUsage(){
    <span class="muted">terakhir ${u.last.toLocaleString("ms-MY")}</span></span></div>`;
  }).join("");
 }
+function updateEngineUI(){
+ const eng=$("#aiEngine").value;
+ $$("[data-engine-fields]").forEach(el=>el.hidden=el.dataset.engineFields!==eng);
+ const names={llama:"Llama",gemini:"Gemini",claude:"Claude",grok:"Grok"};
+ const modelEl={gemini:"#modelGemini",claude:"#modelClaude",grok:"#modelGrok"}[eng];
+ const keyEl={gemini:"#keyGemini",claude:"#keyClaude",grok:"#keyGrok"}[eng];
+ let detail=eng==="llama"?"percuma, enjin lalai":($(modelEl).value.trim()||"model lalai");
+ if(keyEl&&!$(keyEl).value.trim())detail+=" · API key belum diisi";
+ $("#engineSummaryLine").innerHTML="<b>"+names[eng]+"</b> · "+esc(detail);
+}
+$("#aiEngine").addEventListener("change",updateEngineUI);
+["#keyGemini","#modelGemini","#keyClaude","#modelClaude","#keyGrok","#modelGrok"].forEach(s=>$(s).addEventListener("input",updateEngineUI));
 function fillAISettings(){
  $("#aiEngine").value=aiSettings.engine;
  $("#keyGemini").value=aiSettings.keys.gemini||"";
@@ -547,6 +780,7 @@ function fillAISettings(){
  $("#modelGemini").value=aiSettings.models.gemini||"";
  $("#modelClaude").value=aiSettings.models.claude||"";
  $("#modelGrok").value=aiSettings.models.grok||"";
+ updateEngineUI();
  renderTokenUsage();
 }
 $("#aiSaveBtn").onclick=()=>{
@@ -555,7 +789,7 @@ $("#aiSaveBtn").onclick=()=>{
   keys:{gemini:$("#keyGemini").value.trim(),claude:$("#keyClaude").value.trim(),grok:$("#keyGrok").value.trim()},
   models:{gemini:$("#modelGemini").value.trim(),claude:$("#modelClaude").value.trim(),grok:$("#modelGrok").value.trim()}
  };
- save(LS.ai,aiSettings);
+ save(LS.ai,aiSettings); updateEngineUI();
  toast("Tetapan AI disimpan. Enjin utama: "+$("#aiEngine").selectedOptions[0].textContent);
 };
 $("#tokenResetBtn").onclick=()=>{tokenUsage={};save(LS.tokens,tokenUsage);renderTokenUsage();toast("Kiraan token direset.")};
@@ -583,19 +817,33 @@ $("#aiRecheck").onclick=async()=>toast(await checkAI()?"AI bersedia. Boleh jana 
 /* ================= form helpers ================= */
 $("#toneChips").innerHTML=TONES.map(t=>`<button type="button" class="chip" data-tone="${t}" aria-pressed="${t===selTone}">${t}</button>`).join("");
 $("#pfChips").innerHTML=Object.entries(PLATFORMS).map(([k,p])=>`<button type="button" class="chip" data-pf="${k}" aria-pressed="${selPf.has(k)}">${p.label}</button>`).join("");
-function markStale(){
+const panelState=load(LS.panels,null);
+function initPanel(id,key,defOpen){const p=$(id);if(!p)return;
+ p.open=panelState&&typeof panelState[key]==="boolean"?panelState[key]:defOpen;
+ p.querySelector(":scope > summary").addEventListener("click",()=>{
+  const s=load(LS.panels,{})||{};s[key]=!p.open;save(LS.panels,s)})}
+initPanel("#panelGaya","gaya",window.innerWidth>860);
+initPanel("#panelAlat","alat",false);
+initPanel("#panelPaparan","paparan",true);
+function updateGayaSummary(){
+ const len={pendek:"Pendek",sederhana:"Sederhana",panjang:"Panjang"}[$("#fLen").value]||"Sederhana";
+ const pf=[...selPf].map(k=>PLATFORMS[k].label).join(", ");
+ $("#gayaSummary").textContent=selTone+" · "+pf+" · "+len}
+function markStale(reason){
  if(!results.length)return;
  $("#resultsBox").classList.add("stale");
- $("#genMsg").textContent="Pilihan dah berubah. Ayat di bawah masih ikut pilihan lama — tekan Jana semula untuk ayat baharu.";
+ $("#genMsg").textContent=reason==="product"
+  ?"Produk dah berubah. Ayat di bawah masih produk lama — tekan Jana semula untuk ayat baharu."
+  :"Pilihan dah berubah. Ayat di bawah masih ikut pilihan lama — tekan Jana semula untuk ayat baharu.";
  $("#genBtn").querySelector("span").textContent="Jana semula dengan pilihan baharu";
  $("#genBtn").classList.add("attn");
 }
 $("#toneChips").onclick=e=>{const b=e.target.closest("[data-tone]");if(!b)return;selTone=b.dataset.tone;
- $$("#toneChips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.tone===selTone));saveForm();markStale()};
+ $$("#toneChips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.tone===selTone));saveForm();markStale();updateGayaSummary()};
 $("#pfChips").onclick=e=>{const b=e.target.closest("[data-pf]");if(!b)return;const k=b.dataset.pf;
  selPf.has(k)?selPf.delete(k):selPf.add(k); if(!selPf.size)selPf.add(k);
- $$("#pfChips .chip").forEach(c=>c.setAttribute("aria-pressed",selPf.has(c.dataset.pf)));saveForm();markStale()};
-$("#fLen").addEventListener("change",markStale);
+ $$("#pfChips .chip").forEach(c=>c.setAttribute("aria-pressed",selPf.has(c.dataset.pf)));saveForm();markStale();updateGayaSummary()};
+$("#fLen").addEventListener("change",()=>{markStale();updateGayaSummary()});
 $("#fVar").addEventListener("change",markStale);
 $("#draftPf").innerHTML='<option value="">Semua platform</option>'+Object.entries(PLATFORMS).map(([k,p])=>`<option value="${k}">${p.label}</option>`).join("");
 
@@ -632,7 +880,7 @@ function formData(){const link=extractUrl($("#fUrl").value);return{
  apiKey:aiSettings.engine==="llama"?"":(aiSettings.keys[aiSettings.engine]||""),
  model:aiSettings.engine==="llama"?"":(aiSettings.models[aiSettings.engine]||"")
 }}
-function fillForm(d={}){$("#fUrl").value=d.url||d.link||"";$("#fName").value=d.name||d.product||"";
+function fillForm(d={}){$("#fUrl").value=d.url||d.link||"";lastDetectedUrl=extractUrl(d.url||d.link||"");syncClearUrl();$("#fName").value=d.name||d.product||"";
  $("#fDesc").value=d.description||"";$("#fCat").value=d.category||"";$("#fPrice").value=d.price||"";
  $("#fBenefit").value=d.benefit||d.benefits||"";$("#fTarget").value=d.target||"";$("#fHook").value=d.hook||"";
  if(d.instruction!==undefined)$("#fInstr").value=d.instruction||"";
@@ -641,6 +889,8 @@ function fillForm(d={}){$("#fUrl").value=d.url||d.link||"";$("#fName").value=d.n
   $$("#pfChips .chip").forEach(c=>c.setAttribute("aria-pressed",selPf.has(c.dataset.pf)))}
  if(d.length)$("#fLen").value=d.length;
  if(d.variations)$("#fVar").value=String(d.variations);
+ clearStaleFlags();syncFieldClears();handledProductKey="";editedAfterChange=new Set();
+ updateGayaSummary();
 }
 
 function shareInfo(raw){
@@ -658,16 +908,147 @@ function shareInfo(raw){
   return{name:leftover.slice(0,200),price};
  return{name:"",price};
 }
+
+/* medan pautan: tekan pilih semua, tampal ganti terus, butang X kosongkan */
+let lastDetectedUrl="";
+/* produk baharu: medan produk lama dibersihkan, medan yang boleh guna semula ditanda */
+let handledProductKey="",editedAfterChange=new Set();
+const STALE_FIELDS=[["fTarget","staleTarget"],["fHook","staleHook"],["fInstr","staleInstr"]];
+function urlKey(u){
+ try{const x=new URL(u);return (x.origin+x.pathname).replace(/\/+$/,"").toLowerCase()}
+ catch(err){return String(u||"").trim().toLowerCase()}
+}
+function syncFieldClears(){
+ $$("[data-clear]").forEach(b=>{
+  const f=document.getElementById(b.dataset.clear);
+  if(f)b.hidden=!f.value;
+ });
+}
+function clearStaleFlags(){
+ STALE_FIELDS.forEach(([,chip])=>{
+  const c=document.getElementById(chip);if(c)c.hidden=true;
+ });
+}
+function handleProductChange(newUrl){
+ const key=urlKey(newUrl);
+ if(!key||!lastDetectedUrl||key===urlKey(lastDetectedUrl)||key===handledProductKey)return false;
+ handledProductKey=key;editedAfterChange=new Set();
+ const snap={
+  benefit:$("#fBenefit").value,rewrite:$("#rewriteIn").value,toolOut:$("#toolOut").innerHTML,
+  name:$("#fName").value,desc:$("#fDesc").value,cat:$("#fCat").value,price:$("#fPrice").value
+ };
+ const cleared=[];
+ if(snap.benefit.trim()){$("#fBenefit").value="";cleared.push("kelebihan utama")}
+ if(snap.rewrite.trim()||snap.toolOut.trim()){
+  $("#rewriteIn").value="";$("#toolOut").innerHTML="";cleared.push("ayat lama");
+ }
+ STALE_FIELDS.forEach(([f,chip])=>{
+  document.getElementById(chip).hidden=!$("#"+f).value.trim();
+ });
+ syncFieldClears();markStale("product");saveForm();
+ const kept=STALE_FIELDS.some(([f])=>$("#"+f).value.trim());
+ if(cleared.length||kept){
+  let m="";
+  if(cleared.length){
+   const list=cleared.join(" dan ");
+   m=list.charAt(0).toUpperCase()+list.slice(1)+" dikosongkan.";
+  }
+  if(kept)m+=(m?" ":"")+"Sasaran/kempen ditanda semak.";
+  toast(m,"Buat asal",()=>{
+   $("#fBenefit").value=snap.benefit;
+   $("#rewriteIn").value=snap.rewrite;
+   $("#toolOut").innerHTML=snap.toolOut;
+   if(!$("#fName").value&&snap.name)$("#fName").value=snap.name;
+   if(!$("#fDesc").value&&snap.desc)$("#fDesc").value=snap.desc;
+   if(!$("#fCat").value&&snap.cat)$("#fCat").value=snap.cat;
+   if(!$("#fPrice").value&&snap.price)$("#fPrice").value=snap.price;
+   clearStaleFlags();handledProductKey="";
+   syncFieldClears();saveForm();
+   toast("Data lama dipulihkan.");
+  });
+ }
+ return true;
+}
+(function initSmartFields(){
+ $$("[data-clear]").forEach(b=>{
+  const f=document.getElementById(b.dataset.clear);if(!f)return;
+  b.addEventListener("click",()=>{
+   f.value="";syncFieldClears();
+   const pair=STALE_FIELDS.find(([id])=>id===f.id);
+   if(pair)document.getElementById(pair[1]).hidden=true;
+   f.dispatchEvent(new Event("input",{bubbles:true}));
+   f.focus();
+  });
+ });
+ ["fBenefit","fTarget","fHook","fInstr","rewriteIn"].forEach(id=>{
+  const f=document.getElementById(id);
+  if(f)f.addEventListener("input",syncFieldClears);
+ });
+ STALE_FIELDS.forEach(([id,chip])=>{
+  $("#"+id).addEventListener("input",()=>{
+   document.getElementById(chip).hidden=true;
+  });
+ });
+ ["fName","fDesc","fCat","fPrice","fBenefit"].forEach(id=>{
+  const f=document.getElementById(id);if(!f)return;
+  const mark=()=>{if(handledProductKey)editedAfterChange.add(id)};
+  f.addEventListener("input",mark);
+  f.addEventListener("change",mark);
+ });
+ syncFieldClears();
+})();
+function syncClearUrl(){const b=$("#clearUrlBtn");if(b)b.hidden=!$("#fUrl").value}
+(function initUrlField(){
+ const input=$("#fUrl"),clearBtn=$("#clearUrlBtn");if(!input||!clearBtn)return;
+ let selectOnFocus=false;
+ input.addEventListener("pointerdown",()=>{selectOnFocus=document.activeElement!==input});
+ input.addEventListener("focus",()=>{
+  if(selectOnFocus&&input.value)requestAnimationFrame(()=>{try{input.select()}catch(err){}});
+  selectOnFocus=false;
+ });
+ input.addEventListener("input",syncClearUrl);
+ input.addEventListener("change",()=>{
+  const u=extractUrl(input.value);
+  if(u)handleProductChange(u);
+ });
+ input.addEventListener("paste",e=>{
+  const text=e.clipboardData?e.clipboardData.getData("text"):"";
+  if(!text)return;
+  e.preventDefault();
+  const oldUrl=extractUrl(input.value),newUrl=extractUrl(text);
+  input.value=text.trim();syncClearUrl();
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+  if(newUrl&&urlKey(newUrl)!==urlKey(oldUrl)){
+   handleProductChange(newUrl);
+   $("#detectMsg").textContent="Pautan baharu ditampal, sedang kesan…";
+   setTimeout(()=>$("#detectBtn").click(),60);
+  }else if(newUrl){
+   $("#detectMsg").textContent="Pautan sama ditampal semula. Tekan Kesan kalau nak kesan lagi.";
+  }
+ });
+ clearBtn.addEventListener("click",()=>{
+  input.value="";syncClearUrl();
+  $("#detectMsg").textContent="Pautan dikosongkan. Tampal pautan baharu.";
+  input.dispatchEvent(new Event("input",{bubbles:true}));
+  input.focus();
+ });
+ syncClearUrl();
+})();
+
 /* product detect — Shopee/Lazada/TikTok often block bots, so slug from the
    link itself is a first-class fallback, never thrown away */
 $("#detectBtn").onclick=async()=>{
  const msg=$("#detectMsg"),rawInput=$("#fUrl").value,url=extractUrl(rawInput);
  if(!url){msg.textContent="Tampal pautan produk dulu. Ayat share Shopee pun boleh, AyatLaku ambil pautan dalamnya.";return}
- $("#fUrl").value=url;
+ $("#fUrl").value=url;syncClearUrl();
+ const changedLink=!!lastDetectedUrl&&urlKey(url)!==urlKey(lastDetectedUrl);
+ if(changedLink)handleProductChange(url);
+ lastDetectedUrl=url;
  const fromSlug=slugName(url),share=shareInfo(rawInput);
- if(fromSlug&&!$("#fName").value.trim())$("#fName").value=fromSlug;
- if(share.name&&!$("#fName").value.trim())$("#fName").value=share.name;
- if(share.price&&!$("#fPrice").value.trim())$("#fPrice").value="RM"+share.price;
+ let detectedName=false,detectedDesc=false,detectedCat=false,detectedPrice=!!share.price;
+ if(fromSlug&&(changedLink||!$("#fName").value.trim())){$("#fName").value=fromSlug;detectedName=true}
+ if(share.name&&(changedLink||!$("#fName").value.trim())){$("#fName").value=share.name;detectedName=true}
+ if(share.price&&(changedLink||!$("#fPrice").value.trim()))$("#fPrice").value="RM"+share.price;
  const btn=$("#detectBtn");btn.disabled=true;msg.textContent="Sedang kesan maklumat produk…";
  let filled=false,partial=false;
  try{
@@ -678,16 +1059,28 @@ $("#detectBtn").onclick=async()=>{
   const p=j.product||j.data||{};
   const finalSlug=slugName(j.finalUrl||p.finalUrl||"");
   const nm=(p.name||p.title||"").trim();
-  if(nm&&!GENERIC_NAME.test(nm)){$("#fName").value=nm;filled=true}
-  else if(finalSlug){$("#fName").value=finalSlug;partial=true}
-  if(p.description&&!GENERIC_NAME.test(p.description)){$("#fDesc").value=p.description;filled=true}
-  if(p.price){const pr=String(p.price).replace(/^RM\s*/i,"");$("#fPrice").value="RM"+pr;filled=true}
-  if(p.category&&[...$("#fCat").options].some(o=>o.value===p.category))$("#fCat").value=p.category;
+  if(nm&&!GENERIC_NAME.test(nm)){$("#fName").value=nm;filled=true;detectedName=true}
+  else if(finalSlug){$("#fName").value=finalSlug;partial=true;detectedName=true}
+  if(p.description&&!GENERIC_NAME.test(p.description)){$("#fDesc").value=p.description;filled=true;detectedDesc=true}
+  if(p.price){const pr=String(p.price).replace(/^RM\s*/i,"");$("#fPrice").value="RM"+pr;filled=true;detectedPrice=true}
+  if(p.category&&[...$("#fCat").options].some(o=>o.value===p.category)){$("#fCat").value=p.category;detectedCat=true}
   partial=partial||j.partial===true;
  }catch{/* network/worker down: slug fallback below still applies */}
+ if(changedLink){
+  if(!detectedName&&!editedAfterChange.has("fName"))$("#fName").value="";
+  if(!detectedDesc&&!editedAfterChange.has("fDesc"))$("#fDesc").value="";
+  if(!detectedCat&&!editedAfterChange.has("fCat"))$("#fCat").value="";
+  if(!detectedPrice&&!editedAfterChange.has("fPrice"))$("#fPrice").value="";
+  syncFieldClears();
+ }
  btn.disabled=false;saveForm();
+ const currentUrl=extractUrl($("#fUrl").value);
+ if(currentUrl&&urlKey(currentUrl)!==urlKey(url)){$("#detectBtn").click();return}
  const isShort=/^https:\/\/(s\.shopee|shope\.ee|vt\.tiktok|vm\.tiktok)/i.test(url);
- if(filled&&!partial)msg.textContent="Siap dikesan. Semak nama dan harga sebelum jana.";
+ if(changedLink&&!detectedName)msg.textContent=editedAfterChange.has("fName")&&$("#fName").value.trim()
+  ?"Pautan dah tukar, tapi kesan automatik tak dapat nama produk baharu. Nama yang kau isi dikekalkan, semak sebelum jana."
+  :"Pautan dah tukar, tapi kesan automatik tak dapat nama produk baharu. Nama lama dikosongkan, isi nama produk baharu sebelum jana.";
+ else if(filled&&!partial)msg.textContent="Siap dikesan. Semak nama dan harga sebelum jana.";
  else if(share.name)msg.textContent="Nama dan harga diambil dari ayat share Shopee. Semak, tambah kelebihan produk, kemudian terus jana.";
  else if($("#fName").value.trim())msg.textContent="Shopee sekat kesan automatik, jadi nama diambil dari pautan. Semak nama, isi harga dan kelebihan sendiri, kemudian terus jana.";
  else if(isShort)msg.textContent="Shopee masih sekat pautan pendek ni. Cara paling laju: dalam Shopee tekan Share, pilih Copy, tampal ayat penuh dia di sini — nama dan harga akan diambil dari ayat tu. Atau isi nama produk manual.";
@@ -811,7 +1204,7 @@ $("#genForm").addEventListener("submit",async e=>{
  if(source==="ai")$("#genMsg").textContent="Siap. Semak harga dan dakwaan sebelum pos, kemudian salin atau simpan draf."+
   (lastUsage&&lastUsage.total?" Token guna: "+lastUsage.total.toLocaleString("ms-MY")+(lastUsage.estimated?" (anggaran)":"")+".":"")+
   (lastNotes.length?" Nota: "+lastNotes.map(n=>String(n).replace(/\.+$/,"")).join("; ")+", jadi ayat ini dari enjin sandaran.":"");
- renderResults();saveResults();updateBadges();
+ renderResults();saveResults();updateBadges();clearStaleFlags();
  btn.disabled=false;btn.querySelector("span").textContent="Jana posting sekarang";
  $("#resultsBox").scrollIntoView({behavior:"smooth",block:"start"});
 });
@@ -1044,7 +1437,7 @@ document.addEventListener("click",e=>{
  if(lp){fillForm(products.find(p=>p.id===lp.dataset.loadProduct));toast("Produk dimuatkan ke borang.")}
  if(dp){products=products.filter(p=>p.id!==dp.dataset.delProduct);save(LS.products,products);renderLibrary()}
  if(lt){const t=templates.find(x=>x.id===lt.dataset.loadTemplate);fillForm(t);
-  if(t.tone){selTone=t.tone;$$("#toneChips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.tone===selTone))}
+  if(t.tone){selTone=t.tone;$$("#toneChips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.tone===selTone));updateGayaSummary()}
   toast("Templat dimuatkan.")}
  if(dt){templates=templates.filter(x=>x.id!==dt.dataset.delTemplate);save(LS.templates,templates);renderLibrary()}
 });
@@ -1120,7 +1513,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 
 /* ================= init ================= */
 renderIdeas();renderLibrary();fillBrand();fillAISettings();
-const savedForm=load(LS.form,null); if(savedForm)fillForm(savedForm);
+const savedForm=load(LS.form,null); if(savedForm)fillForm(savedForm); updateGayaSummary();
 const savedResults=load(LS.results,[]);
 if(Array.isArray(savedResults)&&savedResults.length){results=savedResults;renderResults()}
 renderDash();checkAI();

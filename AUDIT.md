@@ -1,5 +1,29 @@
 # AUDIT — AyatLaku Redesign v3.0 (22 Dis 2026)
 
+## v3.15 — Tema warna + Paparan boleh minimize (frontend sahaja, Worker 2.18 kekal)
+
+- 7 tema warna dalam kad Paparan: lalai **Seri Indigo** (unisex, indigo-violet dengan sentuhan rose dan aksen amber), Lembut (Rose Milk, Lavender, Matcha Cream), Tegas (Midnight Navy, Carbon Amber, Espresso Gold). Peach Sorbet dan Racing Emerald dibuang.
+- Setiap tema ada token warna penuh untuk mod Cerah dan Gelap (latar, permukaan, teks, gradient header/hero/butang, chip, nav, input, butang Idea). Warna biru-ungu hardcoded lama diganti pemboleh ubah CSS. Pilihan disimpan di `ayatlaku.v3.colorTheme`, dipakai awal dalam head elak flash, dan `theme-color` bar telefon ikut tema + mod.
+- Kad Paparan jadi panel boleh minimize ikut corak panel Gaya/Alat: chevron, ringkasan tema + mod semasa di sebelah tajuk bila tertutup, keadaan diingat dalam `ayatlaku.v3.panels` (kunci `paparan`), lalai terbuka.
+- Manifest `theme_color`/`background_color` ikut Seri Indigo. Cache service worker `ayatlaku-v3.15`.
+
+## v3.14 — Tetapan gaya sheet (frontend sahaja, Worker 2.18 kekal)
+
+- Tetapan satu lajur gaya sheet: header dengan butang X (balik ke paparan sebelum), kad besar bucu 24px, kotak ringkasan enjin berwarna lembut, medan input besar 58px.
+- Tema jadi dropdown dalam kad Paparan. Medan API key/model hanya tunjuk ikut enjin dipilih.
+- Susunan kad: Paparan, Enjin AI, Brand Voice, Pasang sebagai app, Data tempatan.
+- Bar atas telefon: logo + nama di kiri, tema + **Tetapan** di kanan. **Idea** jadi butang terapung kuning boleh heret: lepas jari dia melekat tepi kiri/kanan, kedudukan diingat dalam localStorage (`ayatlaku.v3.ideaFab`), masa scroll dia kecut jadi ikon sahaja, dan dia sorok bila paparan Idea dibuka. Tekan sekali buka Idea, heret tak terbuka (ambang 8px). Petunjuk sekali sahaja melalui toast.
+- Konsep paparan baharu ikut gaya Kalendar Malaysia, versi lebih terang: header/sidebar teal pekat dengan butang kotak (Idea kiri, tema + Tetapan kanan), hero Dashboard gradient teal ke hijau dengan aksen amber, kad putih bucu 22px atas latar putih kehijauan, bar bawah pill aktif dengan garis amber. Logo belum ditukar.
+- Medan pautan produk: butang X dalam medan untuk kosongkan sekali tekan, tekan medan pilih semua pautan lama, dan tampal pautan baharu terus ganti yang lama (bukan selit di tengah) siap kesan automatik bila pautan berbeza. Bila pautan tukar, nama/harga dari slug atau ayat share ganti maklumat produk lama; kalau kesan gagal dapat nama baharu, mesej ingatkan maklumat lama masih kekal.
+- Tukar pautan ke produk lain (cara smart): kelebihan utama dan ayat Baiki ayat sedia ada (sekali hasil alat bantu) dikosongkan automatik; penerangan/kategori/harga/nama diganti bila kesan dapat data baharu dan dikosongkan bila tak dapat, kecuali medan yang user baru edit sendiri lepas tukar pautan. Sasaran pembeli, kempen/musim dan arahan khas kekal tapi bertanda chip kuning "data lama · semak" sampai diedit, dikosongkan atau lepas jana sekali. Toast "Buat asal" 7 saat pulihkan data yang dikosongkan. Butang X kecil dalam medan kelebihan/sasaran/kempen/arahan/baiki ayat. Hasil janaan lama ditanda stale dengan mesej produk dah berubah. Pautan sama (termasuk beza parameter tracking saja) tak kosongkan apa-apa.
+- Bar bawah telefon kini 3 tab sahaja: Dashboard, Jana, Draf. Tetapan dari bar atas, Idea dari butang terapung; sidebar desktop kekal 5 menu (butang terapung hanya telefon).
+- Logo baharu dipakai (bubble A biru-ungu + badge pautan kuning): `logo-mark.png`, ikon PWA 192/512 + maskable. Warna UI disesuaikan ikut logo: header/sidebar/hero gradient cyan-biru-ungu, latar `#EEF3FF`, aksen kuning `#FFC400`, mod gelap biru pekat. Ikon Tetapan ditukar kepada slider supaya tak keliru dengan butang tema.
+
+## v3.13 — Panel boleh lipat (frontend sahaja, Worker 2.18 kekal)
+
+- **2 · Gaya penulisan** dan **Alat bantu ayat** kini panel boleh lipat/buka dengan chevron; keadaan buka/lipat diingat dalam localStorage.
+- Lalai: Gaya penulisan terbuka di desktop, tertutup di telefon; Alat bantu ayat tertutup. Tajuk Gaya penulisan papar ringkasan nada · platform · panjang semasa dilipat.
+
 ## v3.12 / Worker v2.18 — Gemini 503 cuba model sandaran
 
 - Ralat sementara Gemini (429, 500, 502, 503 high demand, 504) dan kegagalan sambungan kini cuba model sandaran `gemini-3.5-flash-lite` dulu sebelum jatuh ke Llama.

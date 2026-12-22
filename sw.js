@@ -1,5 +1,5 @@
-const CACHE = "ayatlaku-v3.12.0";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const CACHE = "ayatlaku-v3.15";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./logo-mark.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

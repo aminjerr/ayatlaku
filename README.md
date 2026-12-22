@@ -24,8 +24,10 @@ Live: https://aminjerr.github.io/ayatlaku/ · Worker: https://ayatlaku.mynjer.wo
   perkataan digalakkan/dielakkan. Dipakai setiap janaan.
 - **Alat bantu** — Hook Generator, CTA Generator, Hashtag Assistant,
   tulis semula ayat sedia ada, Pustaka Produk, templat penulisan.
-- **Tetapan** — tema Sistem/Cerah/Gelap, status AI ringkas, pasang PWA,
-  eksport/import/padam data tempatan.
+- **Tetapan** — 7 tema warna (lalai Seri Indigo unisex; Lembut: Rose Milk,
+  Lavender, Matcha Cream; Tegas: Midnight Navy, Carbon Amber, Espresso Gold),
+  setiap satu ada mod Cerah/Gelap/Ikut sistem, kad Paparan boleh minimize,
+  status AI ringkas, pasang PWA, eksport/import/padam data tempatan.
 
 ## Arkitektur
 
@@ -45,8 +47,8 @@ Kalau Worker gagal: retry sekali → mod tempatan (templat dalam app)
 ## Deploy
 
 **Frontend (GitHub Pages):** upload semua fail root repo ini
-(`index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`,
-`icon-192.png`, `icon-512.png`) ke branch yang serve GitHub Pages.
+(`index.html`, `manifest.webmanifest`, `sw.js`, `logo-mark.png`,
+`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`) ke branch yang serve GitHub Pages.
 
 **Worker (Cloudflare):** paste `worker/index.js` ke Worker `ayatlaku`,
 pastikan binding `AI` dan secret `GEMINI_API_KEY` kekal, kemudian Deploy.

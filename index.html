@@ -233,6 +233,7 @@ dialog::backdrop{background:rgba(16,22,19,.55)}
 .set-actions{display:grid;gap:10px}
 .set-actions .btn{width:100%}
 @media(max-width:860px){#view-tetapan .card{padding:20px;border-radius:22px}.settings-head h1{font-size:27px}.settings-close{width:48px;height:48px;border-radius:14px}}
+.topbar{display:none}
 .bottomnav{display:none}
 .tool-out{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tool-out button{border:1px dashed var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;font-weight:600;text-align:left}
@@ -254,6 +255,7 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 [data-theme="dark"] .top-icon-btn.active{background:var(--amber);color:#3A2A02}
 #installBtnTop{min-height:52px;border-radius:16px;padding:0 14px}
 .topbar:has(#installBtnTop:not([hidden])) .top-brand small,.topbar:has(#installBtnTop:not([hidden])) #themeToggleTop{display:none}
+.bottomnav{display:flex;gap:4px;position:fixed;inset:auto 0 0 0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-shadow:0 -8px 28px rgba(0,0,0,.08)}
 .bottomnav button{flex:1;border:0;background:transparent;border-radius:16px;padding:7px 2px;color:var(--muted);font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;position:relative}
 .bottomnav button .ic{width:23px;height:23px}
 .bottomnav button.active{background:var(--active-bg);color:var(--teal-dark);box-shadow:inset 0 3px 0 var(--amber)}
@@ -523,7 +525,7 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 <button class="btn danger" id="clearBtn" type="button"><svg class="ic"><use href="#i-trash"/></svg>Padam semua data</button>
 </div></div>
 
-<p class="muted small" style="margin-top:20px;text-align:center">AyatLaku v3.16 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
+<p class="muted small" style="margin-top:20px;text-align:center">AyatLaku v3.17 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </div>
 </section>
 </main>

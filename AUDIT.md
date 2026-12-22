@@ -1,5 +1,10 @@
 # AUDIT — AyatLaku Redesign v3.0 (22 Dis 2026)
 
+## v3.17 — Baiki tab bawah hilang (frontend sahaja, Worker 2.18 kekal)
+
+- Rule bekas `.bottomnav` telefon dan `.topbar{display:none}` desktop terbuang sekali masa buang CSS butang Idea dalam v3.16 (kongsi baris yang sama), menyebabkan tab bawah Dashboard/Jana/Draf hilang. Kedua-duanya dipulihkan, tab bawah kekal safe-area kiri/kanan/bawah.
+- Cache service worker `ayatlaku-v3.17`.
+
 ## v3.16 — Warna atas sewarna, buang butang Idea, notch iPhone (frontend sahaja, Worker 2.18 kekal)
 
 - Header telefon (topbar) jadi warna solid `--top` ikut tema, sama tepat dengan `theme-color` bar status untuk mod Cerah dan Gelap. Gradient kekal pada hero dan sidebar desktop sahaja. Meta awal dalam head ikut tema tersimpan elak flash.

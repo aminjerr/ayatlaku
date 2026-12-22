@@ -80,23 +80,19 @@ status installed, overflow 320px/mobile/desktop) — semua lulus selepas
 pembaikan `[hidden]`.
 
 
-## v3.2 / Worker v2.9 — pautan pendek Shopee
+## v3.3 / Worker v2.10 — ayat tak refresh bila tukar pilihan
 
-Kes sebenar: `s.shopee.com.my/...` masih gagal. Pautan pendek Shopee
-redirect ke `universal-link/product/<shop>/<item>` (tiada nama produk)
-dan/atau halaman login, jadi slug dari URL akhir kosong dan Shopee API
-disekat. Pembaikan Worker v2.9:
+Punca: frontend memang hantar pilihan baharu, tetapi prompt Worker cuma
+sebut nama nada sepatah ("Nada: Formal") tanpa takrif gaya, tiada arahan
+elak ayat sebelum ini, dan tukar pilihan tiada isyarat visual bahawa
+hasil lama sudah tidak ikut pilihan baharu. Pembaikan:
 
-- Ikut redirect langkah demi langkah, simpan semua hop; ambil slug dan
-  shop/item id dari mana-mana hop, bukan URL akhir sahaja.
-- Cuba User-Agent crawler preview link (facebookexternalhit, WhatsApp,
-  Twitterbot) yang biasanya masih diberi og tags oleh Shopee.
-- Parse canonical link dan JSON-LD selain og tags.
-- Cuba varian halaman produk `/product/<shop>/<item>` dan `/-i.<shop>.<item>`.
-- Ambil nama dan harga dari ayat share Shopee itu sendiri
-  ("Check out ... for RM...") di frontend dan Worker, jadi tampal ayat
-  penuh Share > Copy tetap berjaya walaupun Shopee sekat semuanya.
-
-Disahkan dengan simulasi redirect Shopee (short link -> universal-link
--> login, crawler og; slug hop -> captcha; ayat share; semua disekat)
-dan test frontend Chromium.
+- Worker: takrif gaya penuh setiap nada, sasaran panjang yang jelas,
+  peraturan format setiap platform, sudut kreatif bergilir ikut nonce,
+  senarai ayat lama yang wajib dielak, temperature dinaikkan.
+- Frontend: hantar `nonce` dan `avoid` (ayat hasil sebelum ini) setiap
+  generate dan jana semula; tukar nada/platform/panjang/variasi tanda
+  hasil lama sebagai stale dan butang bertukar "Jana semula dengan
+  pilihan baharu".
+- Mod tempatan: panjang pendek benar-benar lebih pendek, ayat sudut
+  bergilir ikut seed.

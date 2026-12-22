@@ -117,6 +117,9 @@ details.adv>div{padding:4px 0 12px}
 .list-item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
 .list-item:last-child{border-bottom:0}
 .list-item p{margin:2px 0 0;color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#resultsBox{transition:opacity .25s}
+#resultsBox.stale{opacity:.45;filter:saturate(.55)}
+.btn.attn{outline:3px solid var(--amber);outline-offset:2px}
 .skel{border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);padding:20px}
 .skel div{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--surface2),var(--line),var(--surface2));background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:10px}
 @keyframes sh{to{background-position:-200% 0}}
@@ -369,7 +372,7 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <button class="btn primary block" type="submit">Simpan Brand Voice</button>
 </form>
 </div>
-<p class="muted small" style="margin-top:20px">AyatLaku v3.2 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
+<p class="muted small" style="margin-top:20px">AyatLaku v3.3 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </section>
 </main>
 
@@ -496,11 +499,20 @@ $("#aiRecheck").onclick=async()=>toast(await checkAI()?"AI bersedia. Boleh jana 
 /* ================= form helpers ================= */
 $("#toneChips").innerHTML=TONES.map(t=>`<button type="button" class="chip" data-tone="${t}" aria-pressed="${t===selTone}">${t}</button>`).join("");
 $("#pfChips").innerHTML=Object.entries(PLATFORMS).map(([k,p])=>`<button type="button" class="chip" data-pf="${k}" aria-pressed="${selPf.has(k)}">${p.label}</button>`).join("");
+function markStale(){
+ if(!results.length)return;
+ $("#resultsBox").classList.add("stale");
+ $("#genMsg").textContent="Pilihan dah berubah. Ayat di bawah masih ikut pilihan lama — tekan Jana semula untuk ayat baharu.";
+ $("#genBtn").querySelector("span").textContent="Jana semula dengan pilihan baharu";
+ $("#genBtn").classList.add("attn");
+}
 $("#toneChips").onclick=e=>{const b=e.target.closest("[data-tone]");if(!b)return;selTone=b.dataset.tone;
- $$("#toneChips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.tone===selTone))};
+ $$("#toneChips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.tone===selTone));saveForm();markStale()};
 $("#pfChips").onclick=e=>{const b=e.target.closest("[data-pf]");if(!b)return;const k=b.dataset.pf;
  selPf.has(k)?selPf.delete(k):selPf.add(k); if(!selPf.size)selPf.add(k);
- $$("#pfChips .chip").forEach(c=>c.setAttribute("aria-pressed",selPf.has(c.dataset.pf)))};
+ $$("#pfChips .chip").forEach(c=>c.setAttribute("aria-pressed",selPf.has(c.dataset.pf)));saveForm();markStale()};
+$("#fLen").addEventListener("change",markStale);
+$("#fVar").addEventListener("change",markStale);
 $("#draftPf").innerHTML='<option value="">Semua platform</option>'+Object.entries(PLATFORMS).map(([k,p])=>`<option value="${k}">${p.label}</option>`).join("");
 
 function extractUrl(raw){
@@ -617,8 +629,14 @@ function localText(d,pf,s){
   "Formal":[`Memperkenalkan ${name}, pilihan praktikal untuk ${target}.`,`${name} kini tersedia untuk tempahan.`]
  };
  let body=pick(openers[d.tone]||openers["Soft-sell"],s);
- if(d.description)body+=" "+d.description.replace(/\s+/g," ");
- if(ben.length)body+="\n\n"+ben.map(b=>"✓ "+b[0].toUpperCase()+b.slice(1)).join("\n");
+ const angles=[`Untuk ${target} yang selalu kejar masa, benda ni memang mudahkan kerja.`,
+  `Yang buat aku tertarik, dia selesaikan masalah kecil yang selalu buat kita leceh.`,
+  `Kadang kita tak perlukan benda mahal, kita perlukan benda yang betul-betul berguna.`,
+  `Kalau korang jenis suka barang praktikal, yang ni memang kena dengan gaya korang.`];
+ if(d.length!=="pendek")body+=" "+pick(angles,s+1);
+ if(d.description&&d.length!=="pendek")body+=" "+d.description.replace(/\s+/g," ");
+ const shownBen=d.length==="pendek"?ben.slice(0,1):ben;
+ if(shownBen.length)body+="\n\n"+shownBen.map(b=>"✓ "+b[0].toUpperCase()+b.slice(1)).join("\n");
  body+=hook+price;
  if(d.length==="panjang")body+=`\n\nYang paling aku suka, dia senang guna dan tak renyah. Untuk ${target}, benda macam ni memang jimat masa dan tak buat kepala serabut. Kalau korang jenis suka semak dulu sebelum beli, tengok detail penuh dekat link, baca review, baru buat keputusan.`;
  if(pf==="x"||pf==="threads"){
@@ -667,6 +685,9 @@ $("#genForm").addEventListener("submit",async e=>{
  e.preventDefault();
  const d=formData();
  if(d.name.length<3){toast("Isi nama produk dulu, baru AyatLaku boleh tuliskan.");$("#fName").focus();return}
+ d.nonce=Date.now()+"-"+Math.random().toString(36).slice(2,8);
+ d.avoid=[...new Set(results.map(r=>r.text.slice(0,160)))].slice(0,6);
+ $("#resultsBox").classList.remove("stale");$("#genBtn").classList.remove("attn");
  const btn=$("#genBtn");btn.disabled=true;btn.querySelector("span").textContent="Sedang menulis…";
  $("#genMsg").textContent="AI tengah susun ayat ikut platform. Selalunya bawah 30 saat.";
  skeleton(d.platforms.length);
@@ -722,7 +743,9 @@ function renderResults(){
    if(act==="save")saveDraft(r);
    if(act==="share")shareText(r.platform,ta.value);
    if(act==="regen"){b.disabled=true;b.textContent="Menulis…";
-    const d=formData();d.platforms=[r.platform];d.instruction=(d.instruction+" Tulis versi lain, jangan sama dengan sebelum ini.").trim();
+    const d=formData();d.platforms=[r.platform];d.nonce=Date.now()+"-"+Math.random().toString(36).slice(2,8);
+    d.avoid=[r.text.slice(0,220)];
+    d.instruction=(d.instruction+" Tulis versi lain, jangan sama dengan sebelum ini.").trim();
     try{const out=await callWorker(d);if(out[r.platform]){r.text=out[r.platform];r.source="ai"}}
     catch{r.text=localText(d,r.platform,++seed*5);r.source="local";toast("AI tak dapat dicapai, versi tempatan digunakan.")}
     renderResults()}

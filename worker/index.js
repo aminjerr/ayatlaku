@@ -1,4 +1,4 @@
-// AyatLaku Worker v2.15 — AI gateway. Auto deploy via Cloudflare Workers Builds. Secrets stay here, never in frontend.
+// AyatLaku Worker v2.16 — AI gateway. Auto deploy via Cloudflare Workers Builds. Secrets stay here, never in frontend.
 // Bindings/secrets expected (already configured): AI (Workers AI), GEMINI_API_KEY (secret)
 // Optional var: ALLOWED_ORIGINS="https://aminjerr.github.io,http://localhost:5173"
 const PLATFORMS = ["facebook", "tiktok", "threads", "instagram", "x"];
@@ -217,8 +217,15 @@ function addUsage(ctx, promptTokens, completionTokens, estimated) {
   ctx.prompt += p; ctx.completion += c; ctx.total += p + c;
   if (estimated) ctx.estimated = true;
 }
+async function providerError(name, r) {
+  let msg = "";
+  try { const j = await r.json(); msg = j?.error?.message || j?.message || ""; } catch {}
+  msg = clean(msg, 180).replace(/(AIza|AQ\.|sk-ant-|xai-)[A-Za-z0-9._-]+/g, "$1…");
+  const e = new Error(name + " " + r.status + (msg ? ": " + msg : ""));
+  e.status = r.status; e.providerMessage = msg; return e;
+}
 async function viaGemini(env, prompt, d = {}, ctx) {
-  const models = d.model ? [d.model] : ["gemini-2.5-flash", "gemini-2.0-flash"];
+  const models = [...new Set([d.model, "gemini-2.5-flash", "gemini-2.0-flash"].filter(Boolean))];
   let lastErr;
   for (const model of models) {
     const generationConfig = {
@@ -241,7 +248,11 @@ async function viaGemini(env, prompt, d = {}, ctx) {
       const parts = j.candidates?.[0]?.content?.parts || [];
       return parts.filter(p => p.text && !p.thought).map(p => p.text).join("");
     }
-    lastErr = new Error("Gemini " + r.status); lastErr.status = r.status;
+    lastErr = await providerError("Gemini", r);
+    if (/API key not valid|API_KEY_INVALID/i.test(lastErr.providerMessage || "")) {
+      lastErr.message += " — semak API key dalam Tetapan, guna key baharu dari Google AI Studio";
+      throw lastErr;
+    }
     // Only a bad model/request shape is worth retrying on another model.
     if (![400, 404].includes(r.status)) throw lastErr;
   }
@@ -260,7 +271,7 @@ async function viaClaude(env, prompt, d = {}, ctx) {
       system: prompt.system,
       messages: [{ role: "user", content: prompt.user }]
     }) });
-  if (!r.ok) { const e = new Error("Claude " + r.status); e.status = r.status; throw e; }
+  if (!r.ok) throw await providerError("Claude", r);
   const j = await r.json();
   addUsage(ctx, j.usage?.input_tokens, j.usage?.output_tokens);
   return (j.content || []).filter(b => b.type === "text").map(b => b.text).join("");
@@ -277,7 +288,7 @@ async function viaGrok(env, prompt, d = {}, ctx) {
     method: "POST",
     headers: { "Content-Type": "application/json", "Authorization": "Bearer " + d.apiKey },
     body: JSON.stringify(body) });
-  if (!r.ok) { const e = new Error("Grok " + r.status); e.status = r.status; throw e; }
+  if (!r.ok) throw await providerError("Grok", r);
   const j = await r.json();
   addUsage(ctx, j.usage?.prompt_tokens, j.usage?.completion_tokens);
   return j.choices?.[0]?.message?.content || "";
@@ -638,7 +649,7 @@ export default {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin, env) });
     if (url.pathname === "/" && req.method === "GET")
-      return json({ ok: true, service: "AyatLaku Worker", version: "2.15.0",
+      return json({ ok: true, service: "AyatLaku Worker", version: "2.16.0",
         aiBinding: !!env.AI, geminiKey: !!env.GEMINI_API_KEY, allowedOrigins: origins(env) }, 200, origin, env);
     if (!origins(env).includes(origin))
       return json({ ok: false, error: "Origin tidak dibenarkan." }, 403, origin, env);

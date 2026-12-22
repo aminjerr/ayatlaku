@@ -21,7 +21,7 @@
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:2px}
-header{position:sticky;top:0;z-index:20;background:#15355f;border-bottom:1px solid rgba(255,255,255,.08);padding-top:env(safe-area-inset-top);color:#fff}
+header{position:sticky;top:0;z-index:20;background:#0b5a54;border-bottom:1px solid rgba(255,255,255,.12);padding-top:env(safe-area-inset-top);color:#fff}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;min-width:0}.logo a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
@@ -29,15 +29,15 @@ header{position:sticky;top:0;z-index:20;background:#15355f;border-bottom:1px sol
 .logo .compact{width:42px;height:42px;display:none}
 .logo .tagline{display:none}
 nav.desktop{display:none;gap:6px}
-nav.desktop button,.iconbtn{border:1px solid transparent;background:transparent;padding:9px 13px;border-radius:999px;font-weight:700;color:#b9c9df}
+nav.desktop button,.iconbtn{border:1px solid transparent;background:transparent;padding:9px 13px;border-radius:999px;font-weight:700;color:#d6f1ec}
 nav.desktop button.active{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.12)}
 .iconbtn{color:#fff}
 main{padding:26px 0 10px}
 .hero{padding:18px 0 8px;max-width:1120px}
-.date-card{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,#173b70,#1d4f95);padding:26px 54px 26px 26px;color:#fff;box-shadow:0 14px 34px rgba(23,59,112,.18)}
+.date-card{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,#0b5a54,#0f766e);padding:26px 54px 26px 26px;color:#fff;box-shadow:0 14px 34px rgba(11,90,84,.2)}
 .date-card h1{font-size:clamp(27px,6vw,42px);margin:0 0 4px;letter-spacing:-.035em}
 .date-card .date-sub{color:#ffd166;font-size:clamp(18px,4vw,26px);font-weight:850;margin:0 0 12px}
-.date-card .location{color:#cfe0f6;font-size:15px;margin:0;max-width:620px}
+.date-card .location{color:#d6f1ec;font-size:15px;margin:0;max-width:620px}
 .today-pill{position:absolute;right:18px;top:18px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.08);color:#fff;font-weight:800}
 .eyebrow{color:var(--teal);font-weight:850;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
 h1{font-size:clamp(34px,7vw,58px);line-height:1.02;letter-spacing:-.045em;margin:8px 0 10px}
@@ -48,11 +48,14 @@ h2{letter-spacing:-.03em;margin:0 0 6px}h3{margin:0 0 6px;letter-spacing:-.02em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .grid{display:grid;gap:16px;margin-top:20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
-.result-panel{min-height:190px;border-radius:26px;padding:22px;background:linear-gradient(145deg,#087d72,#0e9c87);color:#fff;box-shadow:0 16px 34px rgba(8,125,114,.18)}
+.result-panel{min-height:190px;border-radius:26px;padding:22px;background:linear-gradient(145deg,#0b5a54,#0f766e);color:#fff;box-shadow:0 16px 34px rgba(11,90,84,.2)}
 .result-panel .empty{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#dff6ef}
 .result-panel .empty h3{color:#fff}
 .result-panel .hint{color:#dff6ef}
 .result-panel .part,.result-panel .card{background:var(--surface);color:var(--ink)}
+.install-card{display:flex;align-items:center;gap:16px;margin-top:24px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.install-card img{width:64px;height:64px;flex:0 0 auto;border-radius:16px}
+.install-copy{min-width:0}.install-copy h3{margin:0 0 4px}.install-copy p{margin:0}
 label{display:block;font-weight:750;font-size:14px;margin:16px 0 7px}label:first-child{margin-top:0}
 .hint{font-weight:500;color:var(--muted);font-size:13px}
 input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:12px 13px;min-height:48px}
@@ -82,18 +85,14 @@ textarea{resize:vertical}
 .count{color:var(--muted);font-size:13px;font-weight:700}
 .skeleton{height:190px;border-radius:var(--radius);background:linear-gradient(100deg,var(--surface2) 40%,var(--surface) 50%,var(--surface2) 60%);background-size:200% 100%;animation:shimmer 1.1s infinite}
 @keyframes shimmer{to{background-position:-200% 0}}
-.ideas{display:grid;gap:12px;margin-top:18px}
-.idea{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
-.idea p{margin:4px 0 0;color:var(--muted)}
-table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted)}
 .toolbar{display:grid;gap:10px;margin:16px 0}
 .draft p{white-space:pre-wrap;color:var(--muted);margin:8px 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 17px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-nav.mobile{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav.mobile{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 nav.mobile button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;padding:8px 2px;border-radius:12px;min-height:52px}
 nav.mobile button span{display:block;font-size:19px;line-height:1.1}
-nav.mobile button.active{color:#2a66a8;background:linear-gradient(145deg,rgba(42,102,168,.12),rgba(42,102,168,.04));box-shadow:inset 0 0 0 1px rgba(42,102,168,.08)}
+nav.mobile button.active{color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--teal) 8%,transparent)}
 .error{color:var(--danger);font-weight:700;font-size:14px;margin-top:10px;display:none}
 .schedule{display:none;gap:8px;margin-top:10px}.schedule.open{display:grid;grid-template-columns:1fr auto}
 .detectrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
@@ -107,7 +106,7 @@ nav.mobile button.active{color:#2a66a8;background:linear-gradient(145deg,rgba(42
 footer{color:var(--muted);font-size:13px;padding:28px 0 8px}.footer-brand{width:170px;height:40px;object-fit:contain;object-position:left center;margin-bottom:8px;display:none}
 [data-theme="light"] .footer-light,[data-theme="dark"] .footer-dark{display:block}
 @media(max-width:520px){.logo .wordmark{display:none!important}.logo .compact{display:block}.bar{min-height:58px}}
-@media(min-width:820px){body{padding-bottom:0}nav.mobile{display:none}nav.desktop{display:flex}.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.two{grid-template-columns:1fr 1fr}.checks{grid-template-columns:repeat(3,1fr)}.ideas{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr auto;align-items:center}main{padding-top:38px}}
+@media(min-width:820px){body{padding-bottom:0}nav.mobile{display:none}nav.desktop{display:flex}.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.two{grid-template-columns:1fr 1fr}.checks{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr auto;align-items:center}main{padding-top:38px}}
 </style>
 </head>
 <body>
@@ -178,23 +177,6 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}.footer-brand{width:
  </div>
 </section>
 
-<!-- IDEA -->
-<section class="view" id="view-idea">
-  <h2>Idea ikut musim</h2><p class="lead">Tekan satu idea, hook dia masuk terus dalam borang Jana.</p>
-  <div class="ideas" id="ideas"></div>
-  <div class="card" style="margin-top:16px">
-    <h3>Waktu post terbaik</h3>
-    <p class="hint">Panduan umum waktu Malaysia. Uji dengan audience sendiri, data akaun kau lebih tepat dari jadual umum.</p>
-    <table><thead><tr><th>Platform</th><th>Waktu dicadang</th><th>Nota</th></tr></thead><tbody>
-      <tr><td>Facebook</td><td>12.30 tengah hari, 8.30 malam</td><td>Rehat tengah hari dan lepas Isyak</td></tr>
-      <tr><td>TikTok</td><td>12 tengah hari, 7 hingga 10 malam</td><td>Video pendek, hook 3 saat pertama</td></tr>
-      <tr><td>Threads</td><td>8 pagi, 12.30 tengah hari, 9 malam</td><td>Ayat santai, balas komen awal</td></tr>
-      <tr><td>Instagram</td><td>12 tengah hari, 8 hingga 9 malam</td><td>Reels dan carousel lebih tahan lama</td></tr>
-      <tr><td>X</td><td>8 pagi, 1 tengah hari, 9 malam</td><td>Pendek, jelas, satu mesej saja</td></tr>
-    </tbody></table>
-  </div>
-</section>
-
 <!-- DRAF -->
 <section class="view" id="view-draf">
   <h2>Draf dan jadual</h2><p class="lead">Post berjadual duduk di sini dulu. Bila sampai masa, buka dan post secara manual supaya akaun kau kekal selamat.</p>
@@ -207,17 +189,20 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}.footer-brand{width:
 
 <!-- TETAPAN -->
 <section class="view" id="view-tetapan">
-  <h2>Tetapan</h2><p class="lead">Sesuaikan tema dan nada asal.</p>
+  <h2>Tetapan</h2><p class="lead">Sesuaikan paparan AyatLaku.</p>
   <div class="card" style="margin-top:18px;max-width:760px">
     <label for="themeSel">Tema</label>
     <select id="themeSel"><option value="system">Ikut sistem</option><option value="light">Cerah</option><option value="dark">Gelap</option></select>
-    <label for="defaultTone">Nada asal</label><select id="defaultTone"></select>
     <button class="btn" id="saveSettings" type="button">Simpan tetapan</button>
-    <button class="btn danger" id="clearData" type="button">Padam semua draf dan tetapan</button>
-    <h3 style="margin-top:26px">Pasang sebagai app</h3>
-    <button class="btn secondary" id="installBtn" type="button" hidden>Pasang AyatLaku</button>
-    <p class="hint" id="installHint">Icon logo AyatLaku akan muncul di home screen. <strong>Android Chrome:</strong> menu tiga titik, pilih Install app atau Add to Home screen.<br>
-    <strong>iPhone Safari:</strong> butang Share, pilih Add to Home Screen.</p>
+    <div class="install-card">
+      <img src="logo-icon.svg" alt="Ikon AyatLaku">
+      <div class="install-copy">
+        <h3>Pasang sebagai app</h3>
+        <p class="hint" id="installHint">Tambah AyatLaku ke skrin utama untuk akses lebih pantas.</p>
+        <button class="btn secondary small" id="installBtn" type="button" hidden>Pasang AyatLaku</button>
+      </div>
+    </div>
+    <p class="hint" style="margin:12px 0 0"><strong>iPhone:</strong> buka menu Share dan pilih Add to Home Screen.</p>
   </div>
 </section>
 
@@ -236,7 +221,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}.footer-brand{width:
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const TONES=["Santai","Soft-sell","Storytelling","Hard-sell","Viral","Formal"];
 const PLATFORMS=[["facebook","Facebook"],["tiktok","TikTok"],["threads","Threads"],["instagram","Instagram"],["x","X"]];
-const VIEWS=[["jana","✎","Jana"],["idea","◐","Idea"],["draf","▤","Draf"],["tetapan","⚙","Tetapan"]];
+const VIEWS=[["jana","✎","Jana"],["draf","▤","Draf"],["tetapan","⚙","Tetapan"]];
 const WORKER_BASE="https://ayatlaku.mynjer.workers.dev";
 const WORKER_GENERATE=WORKER_BASE+"/generate";
 const WORKER_DETECT=WORKER_BASE+"/detect";
@@ -282,7 +267,7 @@ function buildControls(){
   const t=$("#tones");t.innerHTML="";
   TONES.forEach(name=>{
     const b=document.createElement("button");b.type="button";b.className="chip"+(name===tone?" active":"");b.textContent=name;
-    b.onclick=()=>{tone=name;buildControls()};t.appendChild(b);
+    b.onclick=()=>{tone=name;localStorage.setItem("ayatlaku_tone",tone);buildControls()};t.appendChild(b);
   });
   const chosenBefore=$$("#platforms input").length?$$("#platforms input:checked").map(i=>i.value):PLATFORMS.map(x=>x[0]);
   const p=$("#platforms");p.innerHTML="";
@@ -297,7 +282,6 @@ function buildControls(){
     b.onclick=()=>{socialParts=n;localStorage.setItem("ayatlaku_social_parts",String(n));buildControls()};
     sp.appendChild(b);
   });
-  $("#defaultTone").innerHTML=TONES.map(x=>'<option'+(x===tone?" selected":"")+'>'+x+"</option>").join("");
   $("#engineNote").textContent="";
 }
 
@@ -745,38 +729,10 @@ function renderDrafts(){
 }
 $("#draftSearch").addEventListener("input",renderDrafts);
 
-/* ideas */
-const IDEAS=[
-["Gaji masuk","Orang tengah ada bajet, tekankan nilai dan kegunaan harian.","Sempena gaji masuk ni"],
-["Sale berganda 1.1 hingga 12.12","Hook tarikh sale, tapi jangan reka diskaun yang tiada.","Sempena sale berganda ni"],
-["Ramadan","Fokus persiapan sahur, berbuka dan rutin yang lebih senang.","Persiapan Ramadan ni"],
-["Raya","Rumah, dapur, penampilan dan hadiah untuk keluarga.","Nak dekat Raya ni"],
-["Kembali ke sekolah","Barang student, beg, alat tulis dan rutin pagi.","Musim kembali ke sekolah ni"],
-["Musim hujan","Masalah basah, lembap, jemuran dan perjalanan harian.","Musim hujan sekarang ni"],
-["Hujung bulan","Ayat jujur, harga jelas, elak overclaim.","Hujung bulan pun masih boleh jimat"],
-["Travel dan cuti","Ringan, jimat ruang, senang bawa dalam beg.","Yang suka travel tu, tengok ni"],
-["Payday Shopee / TikTok","Ingatkan semak baucar dalam app, jangan janji baucar tertentu.","Payday sale dah dekat"]
-];
-function buildIdeas(){
-  const box=$("#ideas");box.innerHTML="";
-  IDEAS.forEach(([title,desc,hook])=>{
-    const b=document.createElement("button");b.type="button";b.className="idea";
-    b.innerHTML="<h3>"+esc(title)+"</h3><p>"+esc(desc)+"</p><p><strong>Hook:</strong> "+esc(hook)+"</p>";
-    b.onclick=()=>{$("#hook").value=hook;show("jana");$("#product").focus();toast("Hook idea dimasukkan")};
-    box.appendChild(b);
-  });
-}
-
 /* settings */
 $("#saveSettings").onclick=()=>{
   localStorage.setItem("ayatlaku_theme",$("#themeSel").value);
-  tone=$("#defaultTone").value;localStorage.setItem("ayatlaku_tone",tone);
-  applyTheme();buildControls();toast("Tetapan disimpan");
-};
-$("#clearData").onclick=()=>{
-  if(!confirm("Padam semua draf dan tetapan AyatLaku dalam browser ini?"))return;
-  Object.keys(localStorage).filter(k=>k.startsWith("ayatlaku_")).forEach(k=>localStorage.removeItem(k));
-  location.reload();
+  applyTheme();toast("Tetapan disimpan");
 };
 
 /* pasang PWA */
@@ -805,7 +761,7 @@ function setDashboardDate(){
   $("#dateSub").textContent="Ayat posting untuk hari ini";
 }
 setDashboardDate();
-buildNav();buildControls();buildIdeas();buildFilters();applyTheme();show("jana");
+buildNav();buildControls();buildFilters();applyTheme();show("jana");
 try{
   const saved=JSON.parse(localStorage.getItem("ayatlaku_form")||"null");
   if(saved){["product","link","benefit","target","hook"].forEach(k=>{$("#"+k).value=saved[k]||""});$("#price").value="";if(saved.category)$("#category").value=saved.category;if(saved.socialParts){socialParts=Math.min(4,Math.max(1,Number(saved.socialParts)||3));buildControls()}}

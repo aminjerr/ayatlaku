@@ -140,3 +140,24 @@ atau gagal tidak mengemas kini penanda, jadi ia boleh terus papar
   nada/platform jelas bertukar.
 - Ayat AI dipotong ikut had platform (Threads 500, X 280) dengan
   pautan di hujung dikekalkan; kes screenshot 656/500 aksara.
+
+
+## v3.6 / Worker v2.12 — output tak logik, bahasa Indonesia
+
+Contoh pengguna: tisu muka ditulis tentang gaji dan cucian baju,
+perkataan "uang", "biaya", "bakal". Punca: arahan sampingan (gaji)
+dipaksa jadi teras posting, suhu model tinggi (0.95/0.9), dan model
+fallback Llama 8B lemah Bahasa Melayu.
+
+Pembaikan:
+
+- Prompt: Bahasa Melayu Malaysia wajib dengan senarai perkataan
+  Indonesia dilarang dan penggantinya; struktur logik wajib
+  (masalah berkaitan produk, nama produk, manfaat dari data, CTA);
+  jangan tukar kegunaan produk; contoh ayat Threads yang betul;
+  sudut kreatif dan arahan sampingan hanya jika relevan, topik
+  sampingan maksimum satu ayat; semakan sendiri sebelum pulangkan.
+- Suhu Gemini 0.75, Workers AI 0.6.
+- Fallback Workers AI naik ke Llama 3.3 70B, 8B jadi sandaran.
+- Pembersih perkataan Indonesia sebagai jaring keselamatan.
+- Frontend: tag kad tunjuk enjin, "AI · Gemini" atau "AI · Llama".

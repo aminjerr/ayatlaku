@@ -373,7 +373,7 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <button class="btn primary block" type="submit">Simpan Brand Voice</button>
 </form>
 </div>
-<p class="muted small" style="margin-top:20px">AyatLaku v3.5 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
+<p class="muted small" style="margin-top:20px">AyatLaku v3.6 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </section>
 </main>
 
@@ -688,12 +688,14 @@ function parseWorker(j){
  }
  return out;
 }
+let lastEngine="";
 async function callWorker(d){
  const c=new AbortController();setTimeout(()=>c.abort(),60000);
  const r=await fetch(WORKER+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},
   body:JSON.stringify(d),signal:c.signal});
  const j=await r.json().catch(()=>({}));
  if(!r.ok||j.ok===false)throw new Error(j.error||("AI balas "+r.status));
+ lastEngine=j.source||"";
  const out=parseWorker(j);
  if(!Object.keys(out).length)throw new Error("Respons AI kosong");
  return out;
@@ -717,7 +719,7 @@ $("#genForm").addEventListener("submit",async e=>{
  for(const pf of d.platforms){
   for(let v=0;v<d.variations;v++){
    const fromAI=v===0&&ai[pf];
-   results.push({id:uid(),platform:pf,variant:v+1,source:fromAI?"ai":"local",
+   results.push({id:uid(),platform:pf,variant:v+1,source:fromAI?"ai":"local",engine:fromAI?lastEngine:"",
     title:d.name,text:fromAI?ai[pf]:localText(d,pf,seed+v*3+pf.length),createdAt:Date.now()});
   }
  }
@@ -736,7 +738,7 @@ function resultCard(r){
  <div class="result-head"><span class="pf-ic">${p.short}</span>
  <div style="flex:1;min-width:140px"><h3>${p.label}${r.variant>1?" · Variasi "+r.variant:""}</h3>
  <span class="small muted">${p.hint}</span></div>
- <span class="tag ${r.source}">${r.source==="ai"?"AI":"Tempatan"}</span></div>
+ <span class="tag ${r.source}">${r.source==="ai"?"AI"+(r.engine?" · "+(r.engine.startsWith("gemini")?"Gemini":"Llama"):""):"Tempatan"}</span></div>
  <textarea data-text aria-label="Ayat ${p.label}">${esc(r.text)}</textarea>
  <div class="row" style="margin-top:6px"><span class="counter" data-counter></span>
  <span class="small muted" style="text-align:right">Had ${p.limit.toLocaleString()} aksara</span></div>
@@ -765,7 +767,7 @@ function renderResults(){
     const d=formData();d.platforms=[r.platform];d.nonce=Date.now()+"-"+Math.random().toString(36).slice(2,8);
     d.avoid=[r.text.slice(0,220)];
     d.instruction=(d.instruction+" Tulis versi lain, jangan sama dengan sebelum ini.").trim();
-    try{const out=await callWorker(d);if(out[r.platform]){r.text=out[r.platform];r.source="ai";setAIStatus(true)}}
+    try{const out=await callWorker(d);if(out[r.platform]){r.text=out[r.platform];r.source="ai";r.engine=lastEngine;setAIStatus(true)}}
     catch{r.text=localText(d,r.platform,++seed*5);r.source="local";setAIStatus(false);toast("AI tak dapat dicapai, versi tempatan digunakan.")}
     renderResults()}
   });

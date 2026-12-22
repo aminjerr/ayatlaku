@@ -2,7 +2,7 @@
 
 Info produk masuk, ayat posting keluar.
 
-Penjana posting produk untuk seller dan affiliate Malaysia. Jana versi berbeza untuk Facebook, TikTok, Threads, Instagram dan X, simpan draf, jadualkan dalam draf, guna idea ikut musim, dan edit gambar produk jadi PNG.
+Penjana posting produk untuk seller dan affiliate Malaysia. Paste link Shopee, Lazada atau TikTok Shop untuk cuba auto isi borang, jana versi berbeza untuk Facebook, TikTok, Threads, Instagram dan X, simpan draf, jadualkan dalam draf, guna idea ikut musim, dan edit gambar produk jadi PNG.
 
 ## Fail dalam pakej ini
 
@@ -10,8 +10,8 @@ Penjana posting produk untuk seller dan affiliate Malaysia. Jana versi berbeza u
 - `manifest.webmanifest` - PWA manifest
 - `sw.js` - service worker, cache app shell sahaja, tidak cache respons AI
 - `icon.svg`, `icon-192.png`, `icon-512.png` - ikon app
-- `worker/index.js` - Cloudflare Worker untuk enjin AI
-- `worker/wrangler.toml` - konfigurasi Worker
+- `worker/index.js` - Cloudflare Worker v2 untuk Workers AI, endpoint `/generate` dan `/detect`
+- `worker/wrangler.toml` - konfigurasi Worker dengan binding Workers AI
 - `AUDIT.md` - laporan audit dan redesign
 
 ## Deploy ke GitHub Pages
@@ -20,16 +20,24 @@ Penjana posting produk untuk seller dan affiliate Malaysia. Jana versi berbeza u
 2. GitHub repo, Settings, Pages, deploy dari branch `main`, folder `/ (root)`.
 3. Buka `https://aminjerr.github.io/ayatlaku/`.
 
-## Sambung enjin AI
+## Sambung enjin AI free
 
-Tanpa Worker, app berjalan dalam mod asas tempatan dan dilabel dengan jelas.
+AyatLaku v2 guna Cloudflare Workers AI. Tiada API key luar, kad atau top-up diperlukan untuk setup asas ini, tertakluk pada kuota free Cloudflare.
 
-1. Deploy folder `worker` ke Cloudflare Workers.
-2. Set secret `AI_API_KEY`, var `AI_MODEL`, dan `ALLOWED_ORIGINS` kepada origin GitHub Pages kau.
-3. Dalam AyatLaku, pergi Tetapan, tampal URL penuh endpoint, contoh `https://ayatlaku-api.subdomain.workers.dev/generate`.
-4. Set had kredit rendah pada API key. Tambah rate limit dan Turnstile sebelum buka kepada orang awam.
+1. Buka Worker `ayatlaku` dalam Cloudflare.
+2. Settings, Bindings, pastikan ada Workers AI binding dengan variable name `AI`.
+3. Settings, Variables and Secrets, pastikan `ALLOWED_ORIGINS` ialah `https://aminjerr.github.io`.
+4. Paste kandungan `worker/index.js` dalam editor Worker dan Deploy.
+5. Dalam AyatLaku, pergi Tetapan, tampal URL endpoint generate, contoh `https://ayatlaku.mynjer.workers.dev/generate`.
+6. Fungsi Kesan produk akan guna endpoint `/detect` pada Worker yang sama secara automatik.
 
-Jangan sesekali letak API key dalam `index.html`.
+Secret lama OpenRouter seperti `AI_API_KEY` dan var `AI_MODEL` tidak diperlukan lagi untuk v2 dan boleh dipadam. Jangan padam `ALLOWED_ORIGINS` atau binding `AI`.
+
+## Auto detect link produk
+
+Paste link produk dalam borang Jana. App akan cuba kesan nama produk, harga, kategori, kelebihan, target pembeli dan cadangan hook, kemudian auto isi borang untuk disemak sebelum Jana.
+
+Marketplace kadang-kadang block bacaan automatik, terutama link pendek dan page yang perlukan login atau captcha. Jika itu berlaku, app akan beritahu dengan jelas dan borang masih boleh diisi manual. Harga hanya diisi jika page bagi harga yang boleh dibaca; AI tidak dibenarkan teka harga.
 
 ## Nota jadual post
 

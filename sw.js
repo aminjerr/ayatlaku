@@ -1,4 +1,4 @@
-const CACHE = "ayatlaku-v1";
+const CACHE = "ayatlaku-v2";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -8,7 +8,7 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== self.location.origin) return; // never cache AI /generate
+  if (e.request.method !== "GET" || url.origin !== self.location.origin) return; // never cache AI /generate or /detect
   e.respondWith(
     fetch(e.request).then(res => {
       const copy = res.clone();

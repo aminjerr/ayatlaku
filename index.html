@@ -81,6 +81,14 @@ nav.mobile button span{display:block;font-size:19px;line-height:1.1}
 nav.mobile button.active{color:var(--teal);background:var(--surface2)}
 .error{color:var(--danger);font-weight:700;font-size:14px;margin-top:10px;display:none}
 .schedule{display:none;gap:8px;margin-top:10px}.schedule.open{display:grid;grid-template-columns:1fr auto}
+.detectrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.detectrow .btn{width:auto;margin:0;padding:12px 16px;white-space:nowrap}
+.detectstatus{display:none;gap:12px;align-items:center;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--bg);font-size:14px}
+.detectstatus.show{display:flex}
+.detectstatus img{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:none}
+.detectstatus p{margin:0;color:var(--muted)}
+.detectstatus strong{color:var(--ink)}
+@media(max-width:520px){.detectrow{grid-template-columns:1fr}.detectrow .btn{width:100%}}
 footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
 @media(min-width:820px){body{padding-bottom:0}nav.mobile{display:none}nav.desktop{display:flex}.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.two{grid-template-columns:1fr 1fr}.checks{grid-template-columns:repeat(3,1fr)}.ideas{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr auto;align-items:center}main{padding-top:38px}}
 </style>
@@ -96,7 +104,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
 <section class="hero">
   <div class="eyebrow">Untuk seller dan affiliate Malaysia</div>
   <h1>Tukar info produk jadi ayat yang orang nak klik.</h1>
-  <p class="lead">Isi produk, pilih nada, jana versi berbeza untuk setiap platform. Simpan sebagai draf atau jadualkan dulu, post bila masa sesuai.</p>
+  <p class="lead">Paste link produk untuk auto isi borang, atau isi sendiri. Pilih nada, jana versi berbeza untuk setiap platform, simpan sebagai draf atau jadualkan dulu.</p>
 </section>
 
 <!-- JANA -->
@@ -104,6 +112,15 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
  <div class="grid">
   <form class="card" id="genForm">
     <h2>Info produk</h2>
+    <label for="link">Link produk <span class="hint">(paste untuk auto isi)</span></label>
+    <div class="detectrow">
+      <input id="link" type="url" inputmode="url" autocomplete="off" placeholder="https://s.shopee.com.my/...">
+      <button class="btn secondary" type="button" id="detectBtn">Kesan produk</button>
+    </div>
+    <div class="detectstatus" id="detectStatus" aria-live="polite">
+      <img id="detectImg" alt="Gambar produk yang dikesan">
+      <p id="detectText"></p>
+    </div>
     <label for="product">Nama dan info produk *</label>
     <textarea id="product" rows="3" placeholder="Contoh: Kipas mini USB, 3 kelajuan, bateri tahan 6 jam, boleh lipat masuk beg" required></textarea>
     <div class="two">
@@ -111,7 +128,6 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
       <div><label for="category">Kategori</label>
         <select id="category"><option>Umum</option><option>Rumah dan dapur</option><option>Kecantikan</option><option>Fesyen</option><option>Gajet</option><option>Ibu dan anak</option><option>Kesihatan</option><option>Makanan</option></select></div>
     </div>
-    <label for="link">Link produk</label><input id="link" type="url" inputmode="url" placeholder="https://shopee.com.my/...">
     <div class="two">
       <div><label for="benefit">Kelebihan utama</label><input id="benefit" placeholder="Senang bawa, tak makan ruang"></div>
       <div><label for="target">Target pembeli</label><input id="target" placeholder="Student, ibu bekerja, kaki travel"></div>
@@ -190,7 +206,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
     <label for="defaultTone">Nada asal</label><select id="defaultTone"></select>
     <label for="workerUrl">URL Worker AI <span class="hint">(pilihan)</span></label>
     <input id="workerUrl" type="url" placeholder="https://ayatlaku-api.subdomain.workers.dev/generate">
-    <p class="hint">Jangan letak API key dalam app ini. Key duduk dalam Worker sahaja. Jika URL kosong, AyatLaku guna mod asas tempatan dan label dia dengan jelas.</p>
+    <p class="hint">Jangan letak API key dalam app ini. Key duduk dalam Worker sahaja. URL mesti berakhir dengan /generate, fungsi Kesan produk guna endpoint /detect pada Worker yang sama. Jika URL kosong, AyatLaku guna mod asas tempatan dan auto detect tidak berjalan.</p>
     <button class="btn" id="saveSettings" type="button">Simpan tetapan</button>
     <button class="btn danger" id="clearData" type="button">Padam semua draf dan tetapan</button>
     <h3 style="margin-top:26px">Pasang sebagai app</h3>
@@ -199,7 +215,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
   </div>
 </section>
 
-<footer>AyatLaku. Semak harga, stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
+<footer>AyatLaku v2. Semak harga, stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
 </main>
 
 <nav class="mobile" aria-label="Navigasi mudah alih"></nav>
@@ -285,16 +301,84 @@ function generateLocal(data,platform,n){
   const targetLine=target?"Sesuai untuk "+target+".":"";
   const cta=pick(["Link ada di bawah, tengok dulu pun tak apa.","Tekan link untuk semak detail dan pilihan yang ada.","Simpan post ni, nanti senang nak cari balik."],n+2);
   const tags=hashtags(category,platform);
-  if(platform==="facebook")return [hookLine+opener,"",product+".",[benefitLine,targetLine,priceLine].filter(Boolean).join(" "),"",cta,link].filter(x=>x!=="").join("\n");
-  if(platform==="tiktok")return [hookLine+opener,product+".",[benefitLine,priceLine].filter(Boolean).join(" "),"Link di beg kuning / komen. "+tags].filter(Boolean).join("\n");
-  if(platform==="threads")return [hookLine+opener.toLowerCase(),product+". "+[benefitLine,priceLine].filter(Boolean).join(" "),link?"Link: "+link:""].filter(Boolean).join("\n\n");
-  if(platform==="instagram")return [hookLine+opener,"",product+".",[benefitLine,targetLine,priceLine].filter(Boolean).join(" "),"",cta,"Link di bio.",tags].filter(x=>x!=="").join("\n");
+  const angle=benefit?"Yang paling terasa, "+benefit.replace(/[.!]+$/,"").toLowerCase()+". Benda macam ni nampak kecil, tapi bila guna hari hari baru faham kenapa orang cari.":"Benda macam ni nampak simple, tapi bila kena dengan rutin harian baru faham kenapa orang cari.";
+  const check="Sebelum order, semak dulu pilihan variasi dan detail penuh dalam link supaya yang sampai memang yang kau nak.";
+  if(platform==="facebook")return [hookLine+opener,"",product+".","",[benefitLine,targetLine].filter(Boolean).join(" "),angle,"",[priceLine,check].filter(Boolean).join(" "),"",cta,link].filter(x=>x!=="").join("\n");
+  if(platform==="tiktok")return [hookLine+opener,product+".",[benefitLine,targetLine,priceLine].filter(Boolean).join(" "),angle,"Link di beg kuning / komen, semak variasi dulu sebelum checkout. "+tags].filter(Boolean).join("\n");
+  if(platform==="threads")return [hookLine+opener.toLowerCase(),product+". "+[benefitLine,targetLine,priceLine].filter(Boolean).join(" "),angle,link?"Link: "+link:""].filter(Boolean).join("\n\n");
+  if(platform==="instagram")return [hookLine+opener,"",product+".","",[benefitLine,targetLine].filter(Boolean).join(" "),angle,"",[priceLine,check].filter(Boolean).join(" "),"",cta,"Link di bio.",tags].filter(x=>x!=="").join("\n");
   let x=hookLine+product+". "+[benefitLine,priceLine].filter(Boolean).join(" ")+" "+(link||"")+" "+tags;
   return x.length>280?x.slice(0,277).trim()+"...":x;
 }
 function formData(){
   return{product:$("#product").value.trim(),price:$("#price").value.trim(),link:$("#link").value.trim(),
   benefit:$("#benefit").value.trim(),target:$("#target").value.trim(),category:$("#category").value,hook:$("#hook").value.trim(),tone};
+}
+
+/* auto detect produk dari link */
+let detectTimer=null,lastDetectedLink="",detecting=false;
+function detectEndpoint(){
+  const worker=settings().worker.trim();
+  if(!worker)return "";
+  if(/\/generate\/?$/.test(worker))return worker.replace(/\/generate\/?$/,"/detect");
+  return worker.replace(/\/$/,"")+"/detect";
+}
+function setDetectStatus(html,image){
+  const box=$("#detectStatus"),img=$("#detectImg");
+  $("#detectText").innerHTML=html;
+  if(image){img.src=image;img.style.display="block";img.onerror=()=>{img.style.display="none"}}
+  else{img.removeAttribute("src");img.style.display="none"}
+  box.classList.add("show");
+}
+async function detectProduct(force){
+  const link=$("#link").value.trim();
+  if(!link||detecting)return;
+  if(!force&&link===lastDetectedLink)return;
+  let url;
+  try{url=new URL(link)}catch{
+    if(force)setDetectStatus("<strong>Link tidak sah.</strong> Paste link produk penuh bermula https://");
+    return;
+  }
+  if(url.protocol!=="https:"){
+    if(force)setDetectStatus("<strong>Link mesti bermula https://</strong>");
+    return;
+  }
+  const endpoint=detectEndpoint();
+  if(!endpoint){
+    setDetectStatus("<strong>Worker AI belum disambung.</strong> Pergi Tetapan dan simpan URL Worker yang berakhir dengan /generate dulu, baru auto detect boleh jalan.");
+    return;
+  }
+  detecting=true;
+  const btn=$("#detectBtn");
+  btn.disabled=true;btn.textContent="Mengesan...";
+  setDetectStatus("<strong>Sedang baca link produk...</strong> Sekejap, tengah ambil nama, harga dan info produk.");
+  try{
+    const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({link})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.detected)throw new Error(j.error||"Auto detect gagal.");
+    const d=j.detected;
+    lastDetectedLink=link;
+    if(d.product)$("#product").value=d.product;
+    $("#price").value=d.price||"";
+    if(d.category)$("#category").value=d.category;
+    $("#benefit").value=d.benefit||"";
+    $("#target").value=d.target||"";
+    if(d.hook&&!$("#hook").value.trim())$("#hook").value=d.hook;
+    localStorage.setItem("ayatlaku_form",JSON.stringify(formData()));
+    const priceNote=d.price?"Harga dikesan <strong>"+esc(d.price)+"</strong>.":"Harga tidak dikesan, isi harga sendiri kalau nak sebut dalam ayat.";
+    setDetectStatus("<strong>Produk dikesan dari "+esc(d.source||"link")+".</strong> Borang dah auto isi. "+priceNote+" Semak nama, kelebihan dan target sebelum Jana.",d.image||"");
+    toast("Produk dikesan, borang auto isi");
+  }catch(e){
+    lastDetectedLink="";
+    setDetectStatus("<strong>Tak dapat kesan produk dari link ini.</strong> "+esc(e.message||"Cuba lagi atau isi nama produk manual. Link tetap boleh guna dalam posting."));
+  }finally{
+    detecting=false;
+    btn.disabled=false;btn.textContent="Kesan produk";
+  }
+}
+function queueDetect(){
+  clearTimeout(detectTimer);
+  detectTimer=setTimeout(()=>detectProduct(false),700);
 }
 async function generate(){
   const data=formData(),err=$("#formError");
@@ -366,6 +450,9 @@ function renderResults(usedAI){
   });
 }
 $("#genForm").addEventListener("submit",e=>{e.preventDefault();seed++;generate()});
+$("#detectBtn").onclick=()=>detectProduct(true);
+$("#link").addEventListener("paste",()=>setTimeout(queueDetect,50));
+$("#link").addEventListener("change",queueDetect);
 $("#regenBtn").onclick=()=>{seed+=3;generate()};
 $("#exampleBtn").onclick=()=>{
   $("#product").value="Kipas mini USB, 3 kelajuan, bateri tahan 6 jam, boleh lipat masuk beg";

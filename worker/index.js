@@ -1,4 +1,4 @@
-// AyatLaku Worker v2.16 — AI gateway. Auto deploy via Cloudflare Workers Builds. Secrets stay here, never in frontend.
+// AyatLaku Worker v2.17 — AI gateway. Auto deploy via Cloudflare Workers Builds. Secrets stay here, never in frontend.
 // Bindings/secrets expected (already configured): AI (Workers AI), GEMINI_API_KEY (secret)
 // Optional var: ALLOWED_ORIGINS="https://aminjerr.github.io,http://localhost:5173"
 const PLATFORMS = ["facebook", "tiktok", "threads", "instagram", "x"];
@@ -225,7 +225,9 @@ async function providerError(name, r) {
   e.status = r.status; e.providerMessage = msg; return e;
 }
 async function viaGemini(env, prompt, d = {}, ctx) {
-  const models = [...new Set([d.model, "gemini-2.5-flash", "gemini-2.0-flash"].filter(Boolean))];
+  const retired = { "gemini-2.0-flash": "gemini-3.8-flash", "gemini-2.5-flash": "gemini-3.8-flash", "gemini-2.5-pro": "gemini-3.8-flash" };
+  const requested = retired[d.model] || d.model;
+  const models = [...new Set([requested, "gemini-3.8-flash", "gemini-3.5-flash-lite"].filter(Boolean))];
   let lastErr;
   for (const model of models) {
     const generationConfig = {
@@ -233,6 +235,7 @@ async function viaGemini(env, prompt, d = {}, ctx) {
       maxOutputTokens: prompt.plain ? 1536 : 8192
     };
     if (model.startsWith("gemini-2.5")) generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    else if (model.startsWith("gemini-3")) generationConfig.thinkingConfig = { thinkingLevel: "low" };
     if (!prompt.plain) generationConfig.responseMimeType = "application/json";
     const r = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -649,7 +652,7 @@ export default {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin, env) });
     if (url.pathname === "/" && req.method === "GET")
-      return json({ ok: true, service: "AyatLaku Worker", version: "2.16.0",
+      return json({ ok: true, service: "AyatLaku Worker", version: "2.17.0",
         aiBinding: !!env.AI, geminiKey: !!env.GEMINI_API_KEY, allowedOrigins: origins(env) }, 200, origin, env);
     if (!origins(env).includes(origin))
       return json({ ok: false, error: "Origin tidak dibenarkan." }, 403, origin, env);

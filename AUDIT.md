@@ -1,5 +1,11 @@
 # AUDIT — AyatLaku Redesign v3.0 (22 Dis 2026)
 
+## v3.12 / Worker v2.18 — Gemini 503 cuba model sandaran
+
+- Ralat sementara Gemini (429, 500, 502, 503 high demand, 504) dan kegagalan sambungan kini cuba model sandaran `gemini-3.5-flash-lite` dulu sebelum jatuh ke Llama.
+- Bila semua model Gemini sesak, terus ke Llama tanpa retry plain satu-satu platform.
+- Nota 503/429 dipendekkan dalam Bahasa Melayu; tanda `.,` pada nota dibuang.
+
 ## v3.11 / Worker v2.17 — Model Gemini 3.8
 
 - Model Gemini lalai ditukar ke `gemini-3.8-flash`; model bersara (2.0-flash, 2.5-flash, 2.5-pro) yang tersimpan dalam Tetapan ditukar automatik.

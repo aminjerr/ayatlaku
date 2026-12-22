@@ -401,7 +401,7 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <button class="btn primary block" type="submit">Simpan Brand Voice</button>
 </form>
 </div>
-<p class="muted small" style="margin-top:20px">AyatLaku v3.11 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
+<p class="muted small" style="margin-top:20px">AyatLaku v3.12 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </section>
 </main>
 
@@ -810,7 +810,7 @@ $("#genForm").addEventListener("submit",async e=>{
  logAct(`Jana ${results.length} posting untuk ${d.name} (${source==="ai"?"AI":"mod tempatan"})`);
  if(source==="ai")$("#genMsg").textContent="Siap. Semak harga dan dakwaan sebelum pos, kemudian salin atau simpan draf."+
   (lastUsage&&lastUsage.total?" Token guna: "+lastUsage.total.toLocaleString("ms-MY")+(lastUsage.estimated?" (anggaran)":"")+".":"")+
-  (lastNotes.length?" Nota: "+lastNotes.join("; ")+", jadi ayat ini dari enjin sandaran.":"");
+  (lastNotes.length?" Nota: "+lastNotes.map(n=>String(n).replace(/\.+$/,"")).join("; ")+", jadi ayat ini dari enjin sandaran.":"");
  renderResults();saveResults();updateBadges();
  btn.disabled=false;btn.querySelector("span").textContent="Jana posting sekarang";
  $("#resultsBox").scrollIntoView({behavior:"smooth",block:"start"});

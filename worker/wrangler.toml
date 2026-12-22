@@ -1,0 +1,14 @@
+name = "ayatlaku"
+main = "index.js"
+compatibility_date = "2026-01-01"
+keep_vars = true
+
+# Workers AI binding (already configured in dashboard — keep name "AI")
+[ai]
+binding = "AI"
+
+# Secret (set in dashboard / wrangler secret, never commit):
+#   GEMINI_API_KEY
+# Optional var:
+# [vars]
+# ALLOWED_ORIGINS = "https://aminjerr.github.io,http://localhost:5173,http://127.0.0.1:5173"

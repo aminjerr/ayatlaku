@@ -352,7 +352,7 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <div class="field"><label class="f" for="keyGemini">API key Gemini</label>
 <input type="password" id="keyGemini" placeholder="AQ.…" autocomplete="off"><p class="muted small" style="margin:6px 0 0">Key baharu Google AI Studio bermula dengan AQ. Key lama AIza mungkin ditolak Google.</p></div>
 <div class="field"><label class="f" for="modelGemini">Model Gemini</label>
-<input type="text" id="modelGemini" placeholder="gemini-2.5-flash"></div>
+<input type="text" id="modelGemini" placeholder="gemini-3.8-flash"></div>
 <div class="field"><label class="f" for="keyClaude">API key Claude</label>
 <input type="password" id="keyClaude" placeholder="sk-ant-…" autocomplete="off"></div>
 <div class="field"><label class="f" for="modelClaude">Model Claude</label>
@@ -401,7 +401,7 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <button class="btn primary block" type="submit">Simpan Brand Voice</button>
 </form>
 </div>
-<p class="muted small" style="margin-top:20px">AyatLaku v3.10 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
+<p class="muted small" style="margin-top:20px">AyatLaku v3.11 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </section>
 </main>
 
@@ -511,7 +511,8 @@ applyTheme(load(LS.theme,"system"));
 /* ================= AI status (simple, no developer JSON) ================= */
 let aiSettings=load(LS.ai,null)||{engine:"llama",keys:{},models:{}};
 aiSettings.keys=aiSettings.keys||{};aiSettings.models=aiSettings.models||{};
-aiSettings.models={gemini:"gemini-2.5-flash",claude:"claude-haiku-4-5",grok:"grok-3-mini",...aiSettings.models};
+aiSettings.models={gemini:"gemini-3.8-flash",claude:"claude-haiku-4-5",grok:"grok-3-mini",...aiSettings.models};
+if(["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-pro"].includes(aiSettings.models.gemini))aiSettings.models.gemini="gemini-3.8-flash";
 let tokenUsage=load(LS.tokens,{});
 function engineKey(source){
  if(!source)return "";

@@ -1,5 +1,11 @@
 # AUDIT — AyatLaku Redesign v3.0 (22 Dis 2026)
 
+## v3.11 / Worker v2.17 — Model Gemini 3.8
+
+- Model Gemini lalai ditukar ke `gemini-3.8-flash`; model bersara (2.0-flash, 2.5-flash, 2.5-pro) yang tersimpan dalam Tetapan ditukar automatik.
+- `thinkingConfig` ikut generasi model: 2.5 guna `thinkingBudget`, 3.x guna `thinkingLevel: "low"`.
+- Model sandaran: `gemini-3.5-flash-lite`.
+
 ## v3.10 / Worker v2.16 — Ralat Gemini jelas
 
 - Nota fallback kini papar mesej sebenar provider (cth. API key not valid), bukan kod status sahaja.

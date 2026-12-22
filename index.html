@@ -372,7 +372,7 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <button class="btn primary block" type="submit">Simpan Brand Voice</button>
 </form>
 </div>
-<p class="muted small" style="margin-top:20px">AyatLaku v3.3 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
+<p class="muted small" style="margin-top:20px">AyatLaku v3.4 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </section>
 </main>
 
@@ -616,7 +616,8 @@ function hashtags(d,n=6){
  return [...own,...base].slice(0,n).join(" ");
 }
 function localText(d,pf,s){
- const name=d.name||"produk ini", price=d.price?` Harga ${d.price}.`:"", link=d.link?`\n${d.link}`:"",
+ const fullName=(d.name||"produk ini").replace(/^\[[^\]]+\]\s*/,"");
+ const name=fullName.length>64?fullName.slice(0,64).replace(/\s+\S*$/,"")+"…":fullName, price=d.price?` Harga ${d.price}.`:"", link=d.link?`\n${d.link}`:"",
   ben=d.benefit?d.benefit.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean):[],
   target=d.target||"korang", hook=d.hook?` Sempena ${d.hook}, ini masa yang sesuai.`:"",
   cta=brand.cta||pick(["Tekan link untuk tengok sendiri, jangan tunggu lama-lama.","Klik link di bawah, semak detail dan terus checkout kalau berkenan.","Nak cuba? Link ada di bawah, pos laju insya-Allah."],s);
@@ -634,7 +635,11 @@ function localText(d,pf,s){
   `Kadang kita tak perlukan benda mahal, kita perlukan benda yang betul-betul berguna.`,
   `Kalau korang jenis suka barang praktikal, yang ni memang kena dengan gaya korang.`];
  if(d.length!=="pendek")body+=" "+pick(angles,s+1);
- if(d.description&&d.length!=="pendek")body+=" "+d.description.replace(/\s+/g," ");
+ if(d.description&&d.length!=="pendek"){
+  let desc=d.description.replace(/\s+/g," ").trim();
+  if(desc.length>260)desc=desc.slice(0,260).replace(/\s+\S*$/,"")+"…";
+  body+=" "+desc;
+ }
  const shownBen=d.length==="pendek"?ben.slice(0,1):ben;
  if(shownBen.length)body+="\n\n"+shownBen.map(b=>"✓ "+b[0].toUpperCase()+b.slice(1)).join("\n");
  body+=hook+price;
@@ -664,20 +669,14 @@ function parseWorker(j){
  return out;
 }
 async function callWorker(d){
- let lastErr;
- for(let attempt=0;attempt<2;attempt++){ /* retry once, then local */
-  try{
-   const c=new AbortController();setTimeout(()=>c.abort(),50000);
-   const r=await fetch(WORKER+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(d),signal:c.signal});
-   const j=await r.json().catch(()=>({}));
-   if(!r.ok||j.ok===false)throw new Error(j.error||("AI balas "+r.status));
-   const out=parseWorker(j);
-   if(!Object.keys(out).length)throw new Error("Respons AI kosong");
-   return out;
-  }catch(e){lastErr=e;if(attempt===0)await new Promise(r=>setTimeout(r,900))}
- }
- throw lastErr;
+ const c=new AbortController();setTimeout(()=>c.abort(),60000);
+ const r=await fetch(WORKER+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(d),signal:c.signal});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok||j.ok===false)throw new Error(j.error||("AI balas "+r.status));
+ const out=parseWorker(j);
+ if(!Object.keys(out).length)throw new Error("Respons AI kosong");
+ return out;
 }
 function skeleton(n){$("#resultsBox").innerHTML=Array.from({length:n},()=>'<div class="skel" style="margin-bottom:14px"><div style="width:38%"></div><div></div><div></div><div style="width:64%"></div></div>').join("")}
 
@@ -693,7 +692,7 @@ $("#genForm").addEventListener("submit",async e=>{
  skeleton(d.platforms.length);
  let ai={},source="ai";
  try{ai=await callWorker(d)}
- catch(err){source="local";$("#genMsg").textContent="AI tak dapat dicapai ("+(err.message||"ralat rangkaian")+"). Hasil di bawah guna mod tempatan, masih boleh edit dan guna."}
+ catch(err){source="local";$("#genMsg").textContent="AI gagal ("+(err.message||"ralat rangkaian")+"). Hasil di bawah guna mod tempatan, masih boleh edit dan guna."}
  results=[];
  for(const pf of d.platforms){
   for(let v=0;v<d.variations;v++){

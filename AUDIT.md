@@ -80,19 +80,48 @@ status installed, overflow 320px/mobile/desktop) — semua lulus selepas
 pembaikan `[hidden]`.
 
 
-## v3.3 / Worker v2.10 — ayat tak refresh bila tukar pilihan
+## v3.2 / Worker v2.9 — pautan pendek Shopee
 
-Punca: frontend memang hantar pilihan baharu, tetapi prompt Worker cuma
-sebut nama nada sepatah ("Nada: Formal") tanpa takrif gaya, tiada arahan
-elak ayat sebelum ini, dan tukar pilihan tiada isyarat visual bahawa
-hasil lama sudah tidak ikut pilihan baharu. Pembaikan:
+Kes sebenar: `s.shopee.com.my/...` masih gagal. Pautan pendek Shopee
+redirect ke `universal-link/product/<shop>/<item>` (tiada nama produk)
+dan/atau halaman login, jadi slug dari URL akhir kosong dan Shopee API
+disekat. Pembaikan Worker v2.9:
 
-- Worker: takrif gaya penuh setiap nada, sasaran panjang yang jelas,
-  peraturan format setiap platform, sudut kreatif bergilir ikut nonce,
-  senarai ayat lama yang wajib dielak, temperature dinaikkan.
-- Frontend: hantar `nonce` dan `avoid` (ayat hasil sebelum ini) setiap
-  generate dan jana semula; tukar nada/platform/panjang/variasi tanda
-  hasil lama sebagai stale dan butang bertukar "Jana semula dengan
-  pilihan baharu".
-- Mod tempatan: panjang pendek benar-benar lebih pendek, ayat sudut
-  bergilir ikut seed.
+- Ikut redirect langkah demi langkah, simpan semua hop; ambil slug dan
+  shop/item id dari mana-mana hop, bukan URL akhir sahaja.
+- Cuba User-Agent crawler preview link (facebookexternalhit, WhatsApp,
+  Twitterbot) yang biasanya masih diberi og tags oleh Shopee.
+- Parse canonical link dan JSON-LD selain og tags.
+- Cuba varian halaman produk `/product/<shop>/<item>` dan `/-i.<shop>.<item>`.
+- Ambil nama dan harga dari ayat share Shopee itu sendiri
+  ("Check out ... for RM...") di frontend dan Worker, jadi tampal ayat
+  penuh Share > Copy tetap berjaya walaupun Shopee sekat semuanya.
+
+Disahkan dengan simulasi redirect Shopee (short link -> universal-link
+-> login, crawler og; slug hop -> captcha; ayat share; semua disekat)
+dan test frontend Chromium.
+
+
+## v3.4 / Worker v2.11 — "Respons AI kosong", jatuh ke mod tempatan
+
+Screenshot pengguna: mesej "AI tak dapat dicapai (Respons AI kosong.)",
+tag TEMPATAN, ayat template 1,251 aksara. Punca: JSON AI untuk beberapa
+platform mudah terpotong atau rosak (newline literal dalam string),
+Gemini 2.5 thinking makan bajet token output, had token Workers AI
+kecil, dan parser lama terus anggap kosong lalu frontend guna template.
+
+Pembaikan Worker v2.11:
+
+- Gemini: thinkingBudget 0, maxOutputTokens 8192, tapis thought parts.
+- Workers AI: max_tokens 4096, terima respons berbentuk objek.
+- Parser JSON tahan rosak: baiki newline literal, trailing comma,
+  kunci huruf besar, sarang results/data, dan selamatkan nilai platform
+  dari JSON terpotong.
+- Platform yang hilang atau terpotong diisi semula dengan panggilan
+  teks biasa satu platform; kalau JSON gagal terus, semua platform
+  dijana sebagai teks biasa selari.
+- Ralat kini spesifik, contoh "gemini: Gemini 429; workers-ai: respons
+  kosong", bukan "Respons AI kosong" generik.
+- Frontend: satu panggilan 60 saat (Worker ada fallback dalaman),
+  mod tempatan potong nama produk panjang dan penerangan kepada 260
+  aksara supaya template tidak didominasi teks yang sama.

@@ -1,4 +1,4 @@
-const CACHE = "ayatlaku-v2-6-0-logo";
+const CACHE = "ayatlaku-v2-6-0-logo-polish";
 const ASSETS = [
   "./", "./index.html", "./manifest.webmanifest",
   "./favicon.svg", "./favicon.ico", "./apple-touch-icon.png",

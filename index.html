@@ -194,7 +194,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}.footer-brand{width:
 
 <!-- TETAPAN -->
 <section class="view" id="view-tetapan">
-  <h2>Tetapan</h2><p class="lead">Tema dan nada asal. Enjin AI disambung automatik.</p>
+  <h2>Tetapan</h2><p class="lead">Sesuaikan tema dan nada asal.</p>
   <div class="card" style="margin-top:18px;max-width:760px">
     <label for="themeSel">Tema</label>
     <select id="themeSel"><option value="system">Ikut sistem</option><option value="light">Cerah</option><option value="dark">Gelap</option></select>
@@ -211,7 +211,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}.footer-brand{width:
 <footer>
   <img class="footer-brand footer-light" src="logo-horizontal.svg" alt="" aria-hidden="true">
   <img class="footer-brand footer-dark" src="logo-horizontal-dark.svg" alt="" aria-hidden="true">
-  AyatLaku v2.6.0. Semak stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.
+  Semak stok dan maklumat produk sebelum post.
 </footer>
 </main>
 
@@ -285,7 +285,7 @@ function buildControls(){
     sp.appendChild(b);
   });
   $("#defaultTone").innerHTML=TONES.map(x=>'<option'+(x===tone?" selected":"")+'>'+x+"</option>").join("");
-  $("#engineNote").textContent="Enjin AI disambung automatik. Jika Worker gagal, app guna mod asas tempatan dan tunjuk sebab dia.";
+  $("#engineNote").textContent="";
 }
 
 /* local generator */
@@ -387,18 +387,18 @@ async function fetchJsonWithRetry(url,payload,attempts){
       const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:controller.signal});
       const j=await r.json().catch(()=>({}));
       if(!r.ok){
-        const e=new Error(j.error||("Worker jawab HTTP "+r.status));
+        const e=new Error(j.error||("Perkhidmatan tidak dapat melengkapkan permintaan. Status "+r.status));
         e.status=r.status;throw e;
       }
       return j;
     }catch(e){
-      lastError=e&&e.name==="AbortError"?new Error("Worker ambil masa terlalu lama. Cuba lagi."):e;
+      lastError=e&&e.name==="AbortError"?new Error("Permintaan mengambil masa terlalu lama. Cuba lagi."):e;
       const retryable=!lastError.status||lastError.status>=500;
       if(attempt===(attempts||2)||!retryable)break;
       await new Promise(resolve=>setTimeout(resolve,1200));
     }finally{clearTimeout(timer)}
   }
-  throw lastError||new Error("Worker tidak dapat dihubungi.");
+  throw lastError||new Error("Perkhidmatan tidak dapat dihubungi.");
 }
 function setDetectStatus(html,image){
   const box=$("#detectStatus"),img=$("#detectImg");
@@ -429,7 +429,7 @@ async function detectProduct(force){
     if(!j.detected)throw new Error(j.error||"Auto detect gagal.");
     const d=j.detected;
     if(!d.product||/^(shopee|lazada|tiktok shop)( malaysia| singapore| indonesia| thailand| philippines| vietnam)?$/i.test(String(d.product).trim())){
-      throw new Error("Worker bagi page umum marketplace, bukan produk. Paste link penuh yang ada nama produk dalam URL.");
+      throw new Error("Link ini membuka halaman umum. Paste link lengkap yang mengandungi produk.");
     }
     lastDetectedLink=link;
     if(d.product)$("#product").value=d.product;
@@ -465,22 +465,22 @@ async function generate(){
   let posts=null,usedAI=false,engineLabel="",workerError="";
   try{
     const j=await fetchJsonWithRetry(WORKER_GENERATE,data,2);
-    if(!j.posts||typeof j.posts!=="object")throw new Error("Worker pulangkan respons tanpa posts.");
+    if(!j.posts||typeof j.posts!=="object")throw new Error("Respons tidak lengkap. Cuba lagi.");
     const valid=chosen.filter(p=>typeof j.posts[p]==="string"&&j.posts[p].trim());
-    if(!valid.length)throw new Error("Worker pulangkan ayat kosong.");
+    if(!valid.length)throw new Error("Belum ada ayat yang dijana. Cuba lagi.");
     posts=j.posts;usedAI=true;
     engineLabel=j.engine?(j.engine.provider==="gemini"?"Gemini ("+j.engine.model+")":"Workers AI backup"):"Worker AI";
     const missing=chosen.filter(p=>!valid.includes(p));
     if(missing.length)engineLabel+=" + mod tempatan untuk "+missing.join(", ");
-    $("#engineNote").textContent="Enjin AI disambung automatik. Jika Worker gagal, app guna mod asas tempatan dan tunjuk sebab dia.";
+    $("#engineNote").textContent="";
   }catch(e){
-    workerError=(e&&e.message)?e.message:"Worker tidak dapat dihubungi.";
-    toast("Worker AI gagal, guna mod asas tempatan");
-    $("#engineNote").textContent="Worker AI gagal: "+workerError+" Hasil bawah guna mod asas tempatan.";
+    workerError=(e&&e.message)?e.message:"Perkhidmatan tidak dapat dihubungi.";
+    toast("Guna hasil tempatan buat masa ini");
+    $("#engineNote").textContent="Sedang guna hasil tempatan buat masa ini.";
   }
   if(!posts){
     await new Promise(r=>setTimeout(r,550));posts={};chosen.forEach(p=>posts[p]=generateLocal(data,p,seed));
-    engineLabel="Mod asas tempatan sebab Worker AI gagal: "+workerError;
+    engineLabel="Hasil tempatan";
   }
   else chosen.forEach(p=>{if(!posts[p])posts[p]=generateLocal(data,p,seed)});
   lastResults=chosen.map(p=>({platform:p,text:posts[p]}));
@@ -570,7 +570,7 @@ function openThreadsChain(parts,index){
 function renderResults(usedAI,engineLabel){
   const box=$("#results");box.innerHTML="";
   const note=document.createElement("p");note.className="hint";
-  note.textContent=usedAI?"Hasil dari "+(engineLabel||"Worker AI")+". Semak sebelum post.":(engineLabel||"Hasil mod asas tempatan, bukan AI.")+" Edit ikut suara akaun kau sebelum post.";
+  note.textContent=usedAI?"Semak maklumat dan nada sebelum post.":"Edit ikut suara akaun kau sebelum post.";
   box.appendChild(note);
   lastResults.forEach((item,idx)=>{
     const label=(PLATFORMS.find(p=>p[0]===item.platform)||[])[1]||item.platform;

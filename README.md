@@ -4,11 +4,11 @@ Info produk masuk, ayat posting keluar.
 
 Penjana posting produk untuk seller dan affiliate Malaysia. Paste link Shopee, Lazada atau TikTok Shop untuk auto isi borang, jana versi berbeza untuk Facebook, TikTok, Threads, Instagram dan X, simpan draf, jadualkan dalam draf, guna idea ikut musim, dan edit gambar produk jadi PNG.
 
-## Versi 2.2
+## Versi 2.3
 
 - Field harga dibuang dari borang dan ayat tidak menyebut harga.
 - Threads dan X boleh dipilih pecah kepada 1, 2, 3 atau 4 posting sebelum Jana. Default 3 posting, link hanya dalam posting terakhir.
-- Hasil Threads/X yang berpecah dipaparkan sebagai kad berasingan dengan button Salin dan Post untuk setiap posting.
+- Threads ada button Post berangkai: salin semua ayat bersih, buka Threads, paste sekali dan teks panjang auto pecah jadi posting berangkai.
 - Button Kosongkan borang untuk clear data produk dan hasil lama.
 - Auto detect menolak page umum marketplace dan guna nama produk dari slug URL jika page disekat.
 
@@ -18,7 +18,7 @@ Penjana posting produk untuk seller dan affiliate Malaysia. Paste link Shopee, L
 - `manifest.webmanifest` - PWA manifest
 - `sw.js` - service worker, cache app shell sahaja, tidak cache respons AI
 - `icon.svg`, `icon-192.png`, `icon-512.png` - ikon app
-- `worker/index.js` - Cloudflare Worker v2.2 untuk Workers AI dan auto detect produk
+- `worker/index.js` - Cloudflare Worker v2.3 untuk Workers AI dan auto detect produk
 - `worker/wrangler.toml` - konfigurasi Worker
 - `AUDIT.md` - laporan audit dan redesign
 

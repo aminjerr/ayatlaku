@@ -220,7 +220,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
   </div>
 </section>
 
-<footer>AyatLaku v2.2. Semak stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
+<footer>AyatLaku v2.3. Semak stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
 </main>
 
 <nav class="mobile" aria-label="Navigasi mudah alih"></nav>
@@ -305,7 +305,7 @@ function splitLocalSegments(segments,parts,link,maxChars){
   else if(list.length>parts)list=list.slice(0,parts-1).concat(list.slice(parts-1).join("\n\n"));
   else while(list.length<parts)list.splice(Math.max(0,list.length-1),0,"Semak detail penuh dulu, pilih variasi yang paling sesuai dengan keperluan kau.");
   const cleaned=list.map((text,i)=>{
-    let out=(parts>1?(i+1)+"/"+parts+" ":"")+text.trim();
+    let out=text.trim();
     if(link&&i<parts-1)out=out.split(link).join("").replace(/[ \t]+/g," ").trim();
     if(link&&i===parts-1&&!out.includes(link))out+="\n"+link;
     if(out.length>maxChars){
@@ -457,8 +457,20 @@ function intentUrl(platform,text,link){
   if(platform==="facebook")return "https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link||"https://www.facebook.com")+"&quote="+t;
   return null;
 }
+function cleanPartText(text){
+  return String(text||"")
+    .replace(/---+\s*(?:POST|Posting)\s+\d+\s*\/\s*\d+\s*---+/gi," ")
+    .replace(/^\s*(?:\[|\()?\d+\s*\/\s*\d+(?:\]|\))?\s*[:.)-]?\s*/,"")
+    .trim();
+}
 function splitPostParts(text){
-  return String(text||"").split(/\n\s*---\s*POST\s+\d+\/\d+\s*---\s*\n/i).map(x=>x.trim()).filter(Boolean);
+  return String(text||"")
+    .split(/(?:---+\s*)?(?:POST|Posting)\s+\d+\s*\/\s*\d+\s*(?:---+)?/i)
+    .map(cleanPartText).filter(Boolean);
+}
+function cleanChainText(text){
+  const parts=splitPostParts(text);
+  return parts.length>1?parts.join("\n\n"):cleanPartText(text);
 }
 function joinPostParts(parts){
   return parts.map((text,i)=>i===0?text.trim():"--- POST "+(i+1)+"/"+parts.length+" ---\n\n"+text.trim()).join("\n\n");
@@ -478,6 +490,24 @@ function renderResults(usedAI){
     const ta=document.createElement("textarea");ta.value=item.text;ta.setAttribute("aria-label","Ayat "+label);
     const updCount=()=>{count.textContent=item.text.length+" aksara"+(isSplit?" · "+parts.length+" posting":"")};
     if(isSplit){
+      if(item.platform==="threads"){
+        const chainBtn=document.createElement("button");chainBtn.type="button";chainBtn.className="btn";
+        chainBtn.style.marginTop="4px";
+        chainBtn.textContent="Post "+parts.length+" berangkai ke Threads";
+        chainBtn.onclick=async()=>{
+          const win=window.open("https://www.threads.com/intent/post","_blank","noopener");
+          try{
+            await navigator.clipboard.writeText(parts.map(cleanPartText).join("\n\n"));
+            toast("Dah salin "+parts.length+" posting. Paste dalam Threads");
+          }catch{
+            if(!win)toast("Tekan Salin semua, lepas tu paste dalam Threads");
+          }
+        };
+        card.appendChild(chainBtn);
+        const note=document.createElement("p");note.className="hint";note.style.marginTop="8px";
+        note.textContent="Tekan button atas, lepas tu paste sekali dalam Threads. Teks panjang akan auto pecah jadi posting berangkai.";
+        card.appendChild(note);
+      }
       parts.forEach((partText,partIdx)=>{
         const partBox=document.createElement("div");partBox.className="part";
         partBox.innerHTML='<div class="meta"><span class="badge">Posting '+(partIdx+1)+"/"+parts.length+'</span><span class="count"></span></div>';
@@ -491,10 +521,12 @@ function renderResults(usedAI){
         pcopy.textContent="Salin posting "+(partIdx+1);
         pcopy.onclick=async()=>{await navigator.clipboard.writeText(pta.value);toast(label+" posting "+(partIdx+1)+" disalin")};
         pactions.appendChild(pcopy);
-        const ppost=document.createElement("button");ppost.type="button";ppost.className="btn small";
-        ppost.textContent="Post "+(partIdx+1)+" ke "+label;
-        ppost.onclick=()=>window.open(intentUrl(item.platform,pta.value,formData().link),"_blank","noopener");
-        pactions.appendChild(ppost);
+        if(item.platform!=="threads"){
+          const ppost=document.createElement("button");ppost.type="button";ppost.className="btn small";
+          ppost.textContent="Post "+(partIdx+1)+" ke "+label;
+          ppost.onclick=()=>window.open(intentUrl(item.platform,cleanPartText(pta.value),formData().link),"_blank","noopener");
+          pactions.appendChild(ppost);
+        }
         partBox.appendChild(pactions);card.appendChild(partBox);
       });
       updCount();
@@ -504,7 +536,7 @@ function renderResults(usedAI){
     }
     const actions=document.createElement("div");actions.className="actions";
     const mk=(txt,fn,cls)=>{const b=document.createElement("button");b.type="button";b.className="btn small "+(cls||"secondary");b.textContent=txt;b.onclick=fn;actions.appendChild(b);return b};
-    mk(isSplit?"Salin semua":"Salin",async()=>{await navigator.clipboard.writeText(item.text);toast("Ayat "+label+" disalin")});
+    mk(isSplit?"Salin semua":"Salin",async()=>{await navigator.clipboard.writeText(isSplit?parts.map(cleanPartText).join("\n\n"):item.text);toast("Ayat "+label+" disalin")});
     if(!isSplit){
       const url=intentUrl(item.platform,ta.value,formData().link);
       if(url)mk("Post ke "+label,()=>window.open(intentUrl(item.platform,ta.value,formData().link),"_blank","noopener"),"");
@@ -581,10 +613,17 @@ function renderDrafts(){
     const overdue=d.status==="berjadual"&&d.scheduledAt&&new Date(d.scheduledAt)<new Date();
     const when=d.scheduledAt?new Date(d.scheduledAt).toLocaleString("ms-MY",{dateStyle:"medium",timeStyle:"short"}):"";
     const card=document.createElement("article");card.className="card draft";
-    card.innerHTML='<div class="meta"><span class="badge '+(overdue?"warn":d.status==="selesai"?"done":"")+'">'+label+" · "+(overdue?"Dah sampai masa":d.status)+'</span><span class="count">'+esc(when)+'</span></div><p>'+esc(d.text)+'</p>';
+    card.innerHTML='<div class="meta"><span class="badge '+(overdue?"warn":d.status==="selesai"?"done":"")+'">'+label+" · "+(overdue?"Dah sampai masa":d.status)+'</span><span class="count">'+esc(when)+'</span></div><p>'+esc(cleanChainText(d.text))+'</p>';
     const actions=document.createElement("div");actions.className="actions";
     const mk=(txt,fn,cls)=>{const b=document.createElement("button");b.type="button";b.className="btn small "+(cls||"secondary");b.textContent=txt;b.onclick=fn;actions.appendChild(b)};
-    mk("Salin",async()=>{await navigator.clipboard.writeText(d.text);toast("Draf disalin")});
+    mk("Salin",async()=>{await navigator.clipboard.writeText(cleanChainText(d.text));toast("Draf disalin")});
+    if(d.platform==="threads"&&splitPostParts(d.text).length>1){
+      mk("Post berangkai ke Threads",async()=>{
+        window.open("https://www.threads.com/intent/post","_blank","noopener");
+        await navigator.clipboard.writeText(cleanChainText(d.text)).catch(()=>{});
+        toast("Dah salin. Paste dalam Threads");
+      },"");
+    }
     mk("Edit di Jana",()=>{
       if(d.form){["product","link","benefit","target","hook"].forEach(k=>{$("#"+k).value=d.form[k]||""});$("#price").value="";$("#category").value=d.form.category||"Umum";if(d.form.socialParts){socialParts=Math.min(4,Math.max(1,Number(d.form.socialParts)||3));buildControls()}}
       show("jana");toast("Info produk dimuatkan semula");

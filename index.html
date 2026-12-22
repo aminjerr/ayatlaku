@@ -1,1097 +1,501 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" data-theme="light">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AyatLaku: Penjana Posting Jualan</title>
-<meta name="description" content="Paste maklumat produk, dapat 5 posting jualan sekali gus. Mod AI guna akaun AI kau sendiri.">
-<meta name="theme-color" content="#ee4d2d">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://openrouter.ai https://api.anthropic.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<title>AyatLaku | Penjana posting produk</title>
+<meta name="description" content="Info produk masuk, ayat posting keluar. Jana posting produk untuk seller dan affiliate Malaysia.">
+<meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AyatLaku">
 <style>
-:root{--bg:#fafaf8;--card:#fff;--tx:#1d1d1b;--mu:#6b6b66;--bd:#e3e3dd;--ac:#ee4d2d;--ac2:#fff;--ok:#177245;--warn:#9a5b00;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--tx:#f1f1ee;--mu:#a3a39d;--bd:#34342f;--ac:#ff6a4d;--ac2:#161615;--ok:#4cc38a;--warn:#e0a458;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#161615;--card:#212120;--tx:#f1f1ee;--mu:#a3a39d;--bd:#34342f;--ac:#ff6a4d;--ac2:#161615;--ok:#4cc38a;--warn:#e0a458;color-scheme:dark}
-:root[data-theme="glass"]{--bg:#f6ede4;--card:rgba(255,255,255,.68);--tx:#211915;--mu:#5d534c;--bd:rgba(122,84,66,.24);--ac:#df451e;--ac2:#fff;--ok:#14663d;--warn:#8a4d00;color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-main{max-width:680px;margin:0 auto;padding:20px 16px 48px;position:relative}
-:root[data-theme="glass"] body::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 88% 4%,rgba(238,77,45,.34),transparent 34%),radial-gradient(circle at 4% 26%,rgba(255,176,102,.38),transparent 36%),radial-gradient(circle at 78% 88%,rgba(255,205,170,.42),transparent 38%),linear-gradient(160deg,#fff8f1 0%,#f6ede4 52%,#f3e3d3 100%)}
-header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.logo{width:44px;height:44px;border-radius:12px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;flex:none}
-h1{font-size:24px;margin:0;line-height:1.15}
-.sub{color:var(--mu);margin:2px 0 0;font-size:14px}
-.sp{flex:1}
-.iconbtn{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:44px;flex:none}
-h2{font-size:18px;margin:0 0 4px}
-p.s{color:var(--mu);margin:0 0 12px;font-size:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-top:14px}
-label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
-textarea,input,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
-textarea{min-height:130px;resize:vertical}
-button{font:inherit;cursor:pointer;border-radius:10px}
-.primary{width:100%;margin-top:16px;padding:14px;background:var(--ac);color:var(--ac2);border:0;font-weight:700;font-size:16px}
-.primary:disabled{opacity:.55;cursor:wait}
-.ghost{padding:10px 14px;background:transparent;border:1px solid var(--ac);color:var(--ac);font-weight:600}
-.ghost:disabled{opacity:.55}
-.plain{padding:10px 14px;background:var(--bg);border:1px solid var(--bd);color:var(--tx)}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.btnrow button{flex:1;min-width:140px}
-.status{display:flex;align-items:center;gap:8px;font-size:15px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--mu);flex:none}
-.dot.on{background:var(--ok)}
-.wn{font-size:12.5px;color:var(--mu);margin:10px 0 0}
-#msg{font-size:14px;margin-top:12px;min-height:21px}
-#msg.err{color:var(--ac)}
-fieldset{border:1px solid var(--bd);border-radius:12px;padding:6px 14px 10px;margin:16px 0 0;background:var(--card)}
-legend{font-weight:600;padding:0 6px;font-size:14px}
-.op{display:flex;align-items:center;gap:12px;padding:9px 0;cursor:pointer;font-size:15px;color:var(--tx);margin:0}
-.op input{width:20px;height:20px;margin:0;padding:0;accent-color:var(--ac);flex:none}
-.outcard{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:14px}
-.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
-.hd b{font-size:15px}
-.hd .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.cp{padding:8px 11px;min-height:44px;background:transparent;border:1px solid var(--ac);color:var(--ac);font-size:14px}
-.cp.post{background:var(--ac);color:var(--ac2);font-weight:700}
-.tx{white-space:pre-wrap;word-wrap:break-word;font-size:15px}
-.meta{font-size:12.5px;color:var(--mu);margin-top:10px}
-.meta .over{color:var(--warn);font-weight:600}
-.sec{margin-top:36px;padding-top:10px;border-top:1px solid var(--bd)}
-.idea{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}
-.idea:first-of-type{border-top:0}
-.idea b{font-size:15px;display:block}
-.idea span{font-size:13px;color:var(--mu)}
-.nx{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:6px}
-.row{display:flex;gap:10px}.row>div{flex:1}
-input[type=range]{padding:0;border:0;background:none}
-#cv{width:100%;height:auto;border-radius:12px;border:1px solid var(--bd);margin-top:14px;display:none}
-.aiimgbox{border-top:1px solid var(--bd);margin-top:24px;padding-top:18px}
-#aiPrompt{min-height:96px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chip{padding:8px 12px;min-height:44px;background:var(--bg);border:1px solid var(--bd);color:var(--tx);font-size:13.5px;border-radius:999px}
-.formmsg{font-size:14px;margin-top:12px;min-height:21px}
-.formmsg.err{color:var(--ac)}
-#aiImgResult{width:100%;height:auto;border-radius:12px;border:1px solid var(--bd);margin-top:14px}
-footer{margin-top:40px;font-size:12.5px;color:var(--mu);text-align:center}
-.hidden{display:none!important}
-h3{font-size:16px;margin:0 0 8px}
-.settingshead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.settingshead h2{margin:0}
-.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.seg button{min-height:44px}
-.seg button[aria-pressed="true"]{border-color:var(--ac);color:var(--ac);font-weight:700;box-shadow:inset 0 0 0 1px var(--ac)}
-.divider{border-top:1px solid var(--bd);margin:20px 0}
-.modeline{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:13.5px;color:var(--mu);margin:6px 0 0}
-.linkbtn{background:none;border:0;color:var(--ac);font:inherit;font-weight:600;padding:8px 4px;min-height:44px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-:root[data-theme="glass"] .card,:root[data-theme="glass"] fieldset,:root[data-theme="glass"] .outcard{border-radius:20px;border-color:rgba(255,255,255,.72);box-shadow:0 14px 34px rgba(122,64,36,.13),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(18px) saturate(155%);backdrop-filter:blur(18px) saturate(155%)}
-:root[data-theme="glass"] .iconbtn,:root[data-theme="glass"] .plain,:root[data-theme="glass"] .ghost,:root[data-theme="glass"] .cp,:root[data-theme="glass"] .chip{border-radius:14px;background:rgba(255,255,255,.52);border-color:rgba(255,255,255,.72);box-shadow:0 8px 20px rgba(122,64,36,.10),inset 0 1px 0 rgba(255,255,255,.85);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
-:root[data-theme="glass"] .ghost,:root[data-theme="glass"] .cp{border-color:rgba(223,69,30,.55)}
-:root[data-theme="glass"] textarea,:root[data-theme="glass"] input,:root[data-theme="glass"] select{background:rgba(255,255,255,.86);border-color:rgba(122,84,66,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
-:root[data-theme="glass"] .nx{background:rgba(255,255,255,.58)}
-:root[data-theme="glass"] .logo,:root[data-theme="glass"] .primary,:root[data-theme="glass"] .cp.post{background:linear-gradient(180deg,#ff6a45,#e8491f);border:1px solid rgba(255,255,255,.5);box-shadow:0 12px 26px rgba(223,69,30,.28),inset 0 1px 0 rgba(255,255,255,.55)}
-:root[data-theme="glass"] .primary{border-radius:16px}
-:root[data-theme="glass"] .seg button[aria-pressed="true"]{background:rgba(255,255,255,.82)}
-:root[data-theme="glass"] #aiImgResult{border-radius:18px;border-color:rgba(255,255,255,.72);box-shadow:0 14px 34px rgba(122,64,36,.16)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-:root[data-theme="glass"]{--card:rgba(255,255,255,.94)}
-}
-@media (prefers-reduced-transparency:reduce){
-:root[data-theme="glass"]{--card:rgba(255,255,255,.96)}
-:root[data-theme="glass"] .card,:root[data-theme="glass"] fieldset,:root[data-theme="glass"] .outcard,:root[data-theme="glass"] .iconbtn,:root[data-theme="glass"] .plain,:root[data-theme="glass"] .ghost,:root[data-theme="glass"] .cp{-webkit-backdrop-filter:none;backdrop-filter:none}
-}
+:root{--bg:#faf7f2;--surface:#fffdf9;--surface2:#f1ebe1;--ink:#17201d;--muted:#68736e;--line:#e3dccd;--teal:#0f766e;--teal-dark:#0b5a54;--amber:#d97706;--danger:#b42318;--radius:18px;--shadow:0 10px 30px rgba(23,32,29,.08)}
+[data-theme="dark"]{--bg:#101613;--surface:#18201c;--surface2:#202a25;--ink:#f2efe8;--muted:#a7b0aa;--line:#2c3832;--teal:#2dd4bf;--teal-dark:#5eead4;--amber:#fbbf24;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.03em;font-size:22px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:22px}
+[data-theme="dark"] .mark{color:#06231f}
+.tag{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0}
+nav.desktop{display:none;gap:6px}
+nav.desktop button,.iconbtn{border:1px solid transparent;background:transparent;padding:9px 13px;border-radius:999px;font-weight:700;color:var(--muted)}
+nav.desktop button.active{background:var(--surface2);color:var(--ink);border-color:var(--line)}
+main{padding:26px 0 10px}
+.hero{padding:18px 0 8px;max-width:760px}
+.eyebrow{color:var(--teal);font-weight:850;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.02;letter-spacing:-.045em;margin:8px 0 10px}
+h2{letter-spacing:-.03em;margin:0 0 6px}h3{margin:0 0 6px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:17px;margin:0}
+.view{display:none}.view.active{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.grid{display:grid;gap:16px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+label{display:block;font-weight:750;font-size:14px;margin:16px 0 7px}label:first-child{margin-top:0}
+.hint{font-weight:500;color:var(--muted);font-size:13px}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:12px 13px;min-height:48px}
+textarea{resize:vertical}
+.two{display:grid;gap:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;font-weight:750;min-height:44px}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#fff}
+[data-theme="dark"] .chip.active{color:#06231f}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.check{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:13px;padding:11px 12px;font-weight:700;background:var(--bg);margin:0;min-height:48px}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--teal)}
+.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:850;min-height:50px;background:var(--teal);color:#fff;width:100%;margin-top:20px}
+[data-theme="dark"] .btn{color:#06231f}.btn:hover{background:var(--teal-dark)}
+.btn.secondary{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.small{width:auto;margin:0;padding:9px 13px;min-height:44px;font-size:14px}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:34px 20px;text-align:center;color:var(--muted);background:color-mix(in srgb,var(--surface) 65%,transparent)}
+.result textarea{min-height:170px;background:var(--bg)}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.badge{display:inline-flex;padding:4px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-size:12px;font-weight:800}
+.badge.warn{color:var(--amber)}.badge.done{color:var(--teal)}
+.count{color:var(--muted);font-size:13px;font-weight:700}
+.skeleton{height:190px;border-radius:var(--radius);background:linear-gradient(100deg,var(--surface2) 40%,var(--surface) 50%,var(--surface2) 60%);background-size:200% 100%;animation:shimmer 1.1s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.ideas{display:grid;gap:12px;margin-top:18px}
+.idea{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.idea p{margin:4px 0 0;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted)}
+.toolbar{display:grid;gap:10px;margin:16px 0}
+.draft p{white-space:pre-wrap;color:var(--muted);margin:8px 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+canvas{width:100%;max-height:560px;object-fit:contain;background:var(--surface2);border-radius:14px;border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 17px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+nav.mobile{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav.mobile button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;padding:8px 2px;border-radius:12px;min-height:52px}
+nav.mobile button span{display:block;font-size:19px;line-height:1.1}
+nav.mobile button.active{color:var(--teal);background:var(--surface2)}
+.error{color:var(--danger);font-weight:700;font-size:14px;margin-top:10px;display:none}
+.schedule{display:none;gap:8px;margin-top:10px}.schedule.open{display:grid;grid-template-columns:1fr auto}
+footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
+@media(min-width:820px){body{padding-bottom:0}nav.mobile{display:none}nav.desktop{display:flex}.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.two{grid-template-columns:1fr 1fr}.checks{grid-template-columns:repeat(3,1fr)}.ideas{grid-template-columns:repeat(3,1fr)}.toolbar{grid-template-columns:1fr auto;align-items:center}main{padding-top:38px}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <div class="logo" aria-hidden="true">A</div>
+<header><div class="wrap bar">
+  <div class="logo"><div class="mark">A</div><div>AyatLaku<div class="tag">Info produk masuk, ayat posting keluar</div></div></div>
+  <nav class="desktop" aria-label="Navigasi utama"></nav>
+  <button class="iconbtn" id="themeQuick" aria-label="Tukar tema">◐</button>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <div class="eyebrow">Untuk seller dan affiliate Malaysia</div>
+  <h1>Tukar info produk jadi ayat yang orang nak klik.</h1>
+  <p class="lead">Isi produk, pilih nada, jana versi berbeza untuk setiap platform. Simpan sebagai draf atau jadualkan dulu, post bila masa sesuai.</p>
+</section>
+
+<!-- JANA -->
+<section class="view active" id="view-jana">
+ <div class="grid">
+  <form class="card" id="genForm">
+    <h2>Info produk</h2>
+    <label for="product">Nama dan info produk *</label>
+    <textarea id="product" rows="3" placeholder="Contoh: Kipas mini USB, 3 kelajuan, bateri tahan 6 jam, boleh lipat masuk beg" required></textarea>
+    <div class="two">
+      <div><label for="price">Harga <span class="hint">(jika ada)</span></label><input id="price" placeholder="RM19.90"></div>
+      <div><label for="category">Kategori</label>
+        <select id="category"><option>Umum</option><option>Rumah dan dapur</option><option>Kecantikan</option><option>Fesyen</option><option>Gajet</option><option>Ibu dan anak</option><option>Kesihatan</option><option>Makanan</option></select></div>
+    </div>
+    <label for="link">Link produk</label><input id="link" type="url" inputmode="url" placeholder="https://shopee.com.my/...">
+    <div class="two">
+      <div><label for="benefit">Kelebihan utama</label><input id="benefit" placeholder="Senang bawa, tak makan ruang"></div>
+      <div><label for="target">Target pembeli</label><input id="target" placeholder="Student, ibu bekerja, kaki travel"></div>
+    </div>
+    <label for="hook">Hook musim / kempen <span class="hint">(pilihan)</span></label>
+    <input id="hook" placeholder="Contoh: Sempena gaji masuk ni">
+    <label>Nada ayat</label>
+    <div class="chips" id="tones" role="group" aria-label="Nada ayat"></div>
+    <label>Platform</label>
+    <div class="checks" id="platforms"></div>
+    <p class="error" id="formError"></p>
+    <button class="btn" type="submit" id="genBtn">Jana posting</button>
+    <button class="btn secondary" type="button" id="exampleBtn">Cuba contoh</button>
+    <p class="hint" id="engineNote" style="margin-top:12px"></p>
+  </form>
   <div>
-    <h1>AyatLaku</h1>
-    <p class="sub">Paste maklumat produk, dapat 5 posting sekali gus.</p>
+    <div id="results"><div class="empty"><h3>Belum ada hasil lagi</h3><p>Isi info produk di sebelah, lepas tu tekan Jana posting. Hasil setiap platform akan muncul di sini dan boleh edit terus.</p></div></div>
+    <button class="btn secondary" id="regenBtn" style="display:none">Jana semula variasi lain</button>
   </div>
-  <div class="sp"></div>
-  <button class="iconbtn" id="settingsBtn" type="button" aria-expanded="false" aria-controls="settingsPanel">⚙ Tetapan</button>
-</header>
+ </div>
+</section>
 
-<section class="card hidden" id="settingsPanel" aria-labelledby="settingsTitle">
-  <div class="settingshead">
-    <h2 id="settingsTitle">Tetapan</h2>
-    <button class="plain" id="settingsClose" type="button">Tutup</button>
-  </div>
-  <h3>Tema</h3>
-  <div class="seg" role="group" aria-label="Pilihan tema">
-    <button class="plain" type="button" data-theme-choice="system" aria-pressed="true">Sistem</button>
-    <button class="plain" type="button" data-theme-choice="light" aria-pressed="false">Cerah</button>
-    <button class="plain" type="button" data-theme-choice="dark" aria-pressed="false">Gelap</button>
-    <button class="plain" type="button" data-theme-choice="glass" aria-pressed="false">Liquid Glass</button>
-  </div>
-  <p class="wn">Sistem ikut tetapan phone kau. Liquid Glass lut sinar, tapi teks kekal gelap supaya senang baca. Pilihan tema disimpan dalam peranti ini.</p>
-  <div class="divider"></div>
-  <div aria-labelledby="aiTitle">
-  <h3 id="aiTitle">Akaun AI</h3>
-  <div class="status"><span class="dot" id="aiDot"></span><span id="aiStatus">Mod asas aktif. Sambung akaun AI kalau nak ayat dijana AI.</span></div>
-  <div class="btnrow">
-    <button class="ghost" id="connectBtn" type="button">Sambung OpenRouter</button>
-    <button class="plain" id="manualToggle" type="button" aria-expanded="false" aria-controls="manualBox">Guna API key sendiri</button>
-  </div>
-  <div id="manualBox" class="hidden">
-    <label for="providerSel">Provider</label>
-    <select id="providerSel">
-      <option value="openrouter">OpenRouter</option>
-      <option value="claude">Claude API (Anthropic)</option>
-    </select>
-    <label for="keyInput">API key kau</label>
-    <input id="keyInput" type="password" autocomplete="off" placeholder="Paste key di sini">
-    <div id="claudeModelBox" class="hidden">
-      <label for="claudeModel">Model ID Claude</label>
-      <input id="claudeModel" type="text" autocomplete="off" placeholder="Contoh: claude-haiku-4-5">
-      <p class="wn">Isi model ID yang akaun Anthropic kau boleh guna. AyatLaku tak teka model untuk kau.</p>
-    </div>
-    <label class="op"><input type="checkbox" id="rememberChk" checked> Ingat dalam peranti ini</label>
-    <p class="wn">Kalau tak tanda, key hanya disimpan untuk sesi ini dan hilang bila app ditutup.</p>
-    <div class="btnrow">
-      <button class="ghost" id="saveKeyBtn" type="button">Simpan key</button>
-    </div>
-  </div>
-  <div id="modelBox">
-    <label for="presetSel">Model</label>
-    <select id="presetSel">
-      <option value="free">Percuma (ada had harian)</option>
-      <option value="jimat">Jimat berbayar (Claude Haiku)</option>
-      <option value="kualiti">Kualiti berbayar (Claude Sonnet)</option>
-      <option value="custom">Custom model ID</option>
-    </select>
-    <div id="customBox" class="hidden">
-      <label for="customModel">Custom model ID</label>
-      <input id="customModel" type="text" autocomplete="off" placeholder="Contoh: google/gemini-3.8-flash">
-    </div>
-  </div>
-  <div class="btnrow hidden" id="aiActions">
-    <button class="plain" id="testBtn" type="button">Uji sambungan</button>
-    <button class="plain" id="disconnectBtn" type="button">Putuskan sambungan</button>
-  </div>
-  <p class="wn">Key disimpan dalam peranti ini sahaja dan tidak dihantar ke server pembangun. Permintaan AI pergi terus dari browser kau ke provider, dan penggunaan ditolak dari akaun kau. Putuskan sambungan hanya padam salinan dalam peranti; untuk batalkan terus, revoke key dalam dashboard provider kau.</p>
-  <div id="aiMsg" class="wn" role="status"></div>
+<!-- IDEA -->
+<section class="view" id="view-idea">
+  <h2>Idea ikut musim</h2><p class="lead">Tekan satu idea, hook dia masuk terus dalam borang Jana.</p>
+  <div class="ideas" id="ideas"></div>
+  <div class="card" style="margin-top:16px">
+    <h3>Waktu post terbaik</h3>
+    <p class="hint">Panduan umum waktu Malaysia. Uji dengan audience sendiri, data akaun kau lebih tepat dari jadual umum.</p>
+    <table><thead><tr><th>Platform</th><th>Waktu dicadang</th><th>Nota</th></tr></thead><tbody>
+      <tr><td>Facebook</td><td>12.30 tengah hari, 8.30 malam</td><td>Rehat tengah hari dan lepas Isyak</td></tr>
+      <tr><td>TikTok</td><td>12 tengah hari, 7 hingga 10 malam</td><td>Video pendek, hook 3 saat pertama</td></tr>
+      <tr><td>Threads</td><td>8 pagi, 12.30 tengah hari, 9 malam</td><td>Ayat santai, balas komen awal</td></tr>
+      <tr><td>Instagram</td><td>12 tengah hari, 8 hingga 9 malam</td><td>Reels dan carousel lebih tahan lama</td></tr>
+      <tr><td>X</td><td>8 pagi, 1 tengah hari, 9 malam</td><td>Pendek, jelas, satu mesej saja</td></tr>
+    </tbody></table>
   </div>
 </section>
 
-<section aria-labelledby="genTitle">
-  <h2 class="sr-only" id="genTitle">Jana posting</h2>
-  <label for="info">Maklumat produk (nama, harga, ciri, diskaun)</label>
-  <textarea id="info" maxlength="4000" placeholder="Contoh: Kipas mini USB, RM19.90 (asal RM39), 3 kelajuan, bateri tahan 6 jam, free shipping"></textarea>
-  <label for="link">Link produk (untuk disertakan dalam posting)</label>
-  <input id="link" type="url" inputmode="url" placeholder="https://shopee.com.my/...">
-  <fieldset id="tone">
-    <legend>Gaya ayat promosi</legend>
-    <label class="op"><input type="radio" name="tn" value="santai"> Santai / bahasa pasar</label>
-    <label class="op"><input type="radio" name="tn" value="soft" checked> Soft sell, macam berkongsi pengalaman</label>
-    <label class="op"><input type="radio" name="tn" value="hard"> Hard sell, ayat memancing pembeli</label>
-    <label class="op"><input type="radio" name="tn" value="viral"> Viral, hook yang menarik perhatian</label>
-    <label class="op"><input type="radio" name="tn" value="formal"> Formal</label>
-  </fieldset>
-  <button class="primary" id="go" type="button">Jana posting mod asas</button>
-  <p class="modeline"><span id="modeText">Mod asas aktif, tak perlu akaun.</span><button class="linkbtn" id="openSettingsBtn" type="button">Sambung AI dalam Tetapan</button></p>
-  <div id="msg" role="status"></div>
-  <div class="btnrow hidden" id="fallbackRow">
-    <button class="plain" id="fallbackBtn" type="button">Guna mod asas pula</button>
+<!-- DRAF -->
+<section class="view" id="view-draf">
+  <h2>Draf dan jadual</h2><p class="lead">Post berjadual duduk di sini dulu. Bila sampai masa, buka dan post secara manual supaya akaun kau kekal selamat.</p>
+  <div class="toolbar">
+    <input id="draftSearch" type="search" placeholder="Cari dalam draf...">
+    <div class="chips" id="draftFilters"></div>
   </div>
-  <div id="out"></div>
+  <div id="draftList" class="grid" style="grid-template-columns:1fr;margin-top:0"></div>
 </section>
 
-<section class="sec">
-  <h2>Idea Produk Ikut Musim</h2>
-  <p class="s">Tekan "Guna" untuk isi kotak maklumat produk di atas.</p>
-  <div class="card" id="ideas" style="margin-top:0"></div>
-  <p class="wn">Ini idea ikut musim, bukan senarai jualan laris yang disahkan. Shopee tidak menerbitkan senarai viral mingguan. Semak kalendar semasa, carian popular dalam aplikasi Shopee dan TikTok sebelum beli stok.</p>
-</section>
-
-<section class="sec">
-  <h2>Waktu Sesuai Post di Facebook</h2>
-  <div class="card" style="margin-top:0">
-    <div class="nx" id="nx"></div>
-    <div class="idea"><div><b>Pagi: 7 - 9 pagi</b><span>Terutama Selasa dan Khamis</span></div></div>
-    <div class="idea"><div><b>Tengah hari: 12 - 1 tengah hari</b><span>Rabu hingga Jumaat</span></div></div>
-    <div class="idea"><div><b>Malam: 6 - 9 malam</b><span>Waktu paling aktif sepanjang hari</span></div></div>
-  </div>
-  <p class="wn">Waktu Malaysia (MYT). Sumber berbeza pendapat dan sebahagian data bersifat global, jadi anggap ini tetingkap percubaan. Semak "Insights" halaman Facebook kau untuk waktu pengikut kau sendiri.</p>
-</section>
-
-<section class="sec">
-  <h2>Edit Gambar Produk</h2>
-  <p class="s">Link Shopee tak boleh dibaca terus, jadi simpan gambar produk dari Shopee dahulu (tekan lama pada gambar, atau screenshot), kemudian pilih di sini.</p>
-  <input id="pf" type="file" accept="image/*">
-  <div id="ctl" class="hidden">
-    <div class="row">
-      <div><label for="fmt">Saiz</label><select id="fmt"><option value="11">Segi empat 1:1</option><option value="45">Potret 4:5</option></select></div>
-      <div><label for="fit">Susunan</label><select id="fit"><option value="cover">Penuhkan bingkai</option><option value="contain">Muat dalam bingkai putih</option></select></div>
+<!-- EDITOR -->
+<section class="view" id="view-editor">
+  <h2>Editor gambar</h2><p class="lead">Letak nama produk dan harga atas gambar, lepas tu muat turun PNG.</p>
+  <div class="grid">
+    <div class="card">
+      <label for="imgFile">Gambar produk</label><input id="imgFile" type="file" accept="image/*">
+      <label for="edTitle">Teks utama</label><input id="edTitle" placeholder="Kipas Mini USB">
+      <label for="edPrice">Harga / teks kedua</label><input id="edPrice" placeholder="RM19.90">
+      <div class="two">
+        <div><label for="edRatio">Saiz</label><select id="edRatio"><option value="1:1">1:1 Post</option><option value="4:5">4:5 Feed</option><option value="9:16">9:16 Story / Reels</option></select></div>
+        <div><label for="edPos">Kedudukan teks</label><select id="edPos"><option value="bottom">Bawah</option><option value="top">Atas</option><option value="center">Tengah</option></select></div>
+      </div>
+      <label for="edSize">Saiz teks</label><input id="edSize" type="range" min="28" max="84" value="52">
+      <button class="btn" id="downloadImg" type="button">Muat turun PNG</button>
     </div>
-    <label for="br">Cerah</label><input id="br" type="range" min="-30" max="40" value="8">
-    <label for="ct">Kontras</label><input id="ct" type="range" min="80" max="150" value="110">
-    <label for="sa">Warna</label><input id="sa" type="range" min="70" max="170" value="118">
-    <label for="bd">Lencana harga (kosongkan jika tak mahu)</label>
-    <input id="bd" placeholder="Contoh: RM19.90">
-  </div>
-  <canvas id="cv"></canvas>
-  <button id="dl" class="primary hidden" type="button">Simpan Gambar</button>
-
-  <div class="aiimgbox">
-    <h3>Edit / Jana Gambar dengan AI</h3>
-    <p class="s">Ada gambar dipilih di atas? AI edit gambar itu ikut prompt kau. Tiada gambar? AI jana gambar baharu dari prompt sahaja.</p>
-    <label for="aiPrompt">Prompt kau</label>
-    <textarea id="aiPrompt" maxlength="1200" placeholder="Contoh: Tukar latar jadi meja dapur moden yang cerah, cahaya tingkap lembut. Kekalkan produk dan label asal."></textarea>
-    <div class="chips" aria-label="Contoh prompt">
-      <button class="chip" type="button" data-prompt="Tukar latar kepada studio putih bersih dengan bayang lembut. Kekalkan produk, warna dan label asal.">Latar studio putih</button>
-      <button class="chip" type="button" data-prompt="Letakkan produk dalam suasana lifestyle Malaysia yang cerah dan semula jadi, cahaya tingkap lembut. Kekalkan produk, warna dan label asal.">Gaya lifestyle</button>
-      <button class="chip" type="button" data-prompt="Buat poster promosi produk yang kemas dan menarik, dengan ruang kosong di bahagian atas untuk teks. Jangan tambah harga atau teks baharu.">Poster promo</button>
-    </div>
-    <div class="row">
-      <div><label for="aiImgModel">Model gambar</label><select id="aiImgModel">
-        <option value="flash">Jimat: Gemini Flash</option>
-        <option value="pro">Kualiti: Gemini Pro</option>
-        <option value="custom">Custom model ID</option>
-      </select></div>
-      <div><label for="aiRatio">Nisbah gambar</label><select id="aiRatio">
-        <option value="1:1">Segi empat 1:1</option>
-        <option value="4:5">Potret 4:5</option>
-        <option value="9:16">Story / Reels 9:16</option>
-        <option value="16:9">Landskap 16:9</option>
-      </select></div>
-    </div>
-    <div id="aiImgCustomBox" class="hidden">
-      <label for="aiImgCustom">Custom model ID gambar</label>
-      <input id="aiImgCustom" type="text" autocomplete="off" placeholder="Contoh: google/gemini-3.1-flash-image">
-    </div>
-    <p class="wn" id="aiImgMode"></p>
-    <button id="aiImgGo" class="primary" type="button">Jana Gambar dengan AI</button>
-    <p class="wn">Guna akaun OpenRouter kau dan biasanya tolak kredit ikut model gambar. Bila tekan butang ini, prompt dan gambar yang dipilih dihantar ke OpenRouter dan provider model. Edit manual di atas kekal dalam peranti. App tambah arahan supaya bentuk, warna dan label produk dikekalkan kecuali prompt kau minta ubah, dan AI tidak reka harga atau teks promosi.</p>
-    <div id="aiImgMsg" class="formmsg" role="status"></div>
-    <img id="aiImgResult" class="hidden" alt="Hasil gambar AI">
-    <div class="btnrow hidden" id="aiImgActions">
-      <button class="ghost" id="aiImgDownload" type="button">Simpan Gambar AI</button>
-      <button class="plain" id="aiImgUse" type="button">Guna dalam Editor</button>
-    </div>
+    <div class="card"><canvas id="canvas" width="1080" height="1080" aria-label="Pratonton gambar"></canvas>
+    <p class="hint">Belum upload gambar pun boleh, latar kosong akan digunakan.</p></div>
   </div>
 </section>
 
-<div class="btnrow hidden" id="installRow">
-  <button class="plain" id="installBtn" type="button">Pasang AyatLaku di home screen</button>
-</div>
+<!-- TETAPAN -->
+<section class="view" id="view-tetapan">
+  <h2>Tetapan</h2><p class="lead">Tema, nada asal dan sambungan enjin AI.</p>
+  <div class="card" style="margin-top:18px;max-width:760px">
+    <label for="themeSel">Tema</label>
+    <select id="themeSel"><option value="system">Ikut sistem</option><option value="light">Cerah</option><option value="dark">Gelap</option></select>
+    <label for="defaultTone">Nada asal</label><select id="defaultTone"></select>
+    <label for="workerUrl">URL Worker AI <span class="hint">(pilihan)</span></label>
+    <input id="workerUrl" type="url" placeholder="https://ayatlaku-api.subdomain.workers.dev/generate">
+    <p class="hint">Jangan letak API key dalam app ini. Key duduk dalam Worker sahaja. Jika URL kosong, AyatLaku guna mod asas tempatan dan label dia dengan jelas.</p>
+    <button class="btn" id="saveSettings" type="button">Simpan tetapan</button>
+    <button class="btn danger" id="clearData" type="button">Padam semua draf dan tetapan</button>
+    <h3 style="margin-top:26px">Pasang sebagai app</h3>
+    <p class="hint"><strong>Android Chrome:</strong> menu tiga titik, pilih Install app atau Add to Home screen.<br>
+    <strong>iPhone Safari:</strong> butang Share, pilih Add to Home Screen.</p>
+  </div>
+</section>
 
-<footer>AyatLaku v1.4.0. Mod asas berjalan dalam peranti. Mod AI guna akaun kau sendiri.</footer>
+<footer>AyatLaku. Semak harga, stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
 </main>
 
+<nav class="mobile" aria-label="Navigasi mudah alih"></nav>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-(function(){
 "use strict";
-var $=function(i){return document.getElementById(i)};
-var PLATFORMS=[["facebook","Facebook"],["tiktok","TikTok"],["threads","Threads"],["x","X (Twitter)"],["instagram","Instagram"]];
-var TONES={
-  santai:"Santai / bahasa pasar: bahasa harian orang Malaysia, mesra, boleh guna slanga ringan",
-  soft:"Soft sell: bunyi macam berkongsi pengalaman sendiri guna produk, jujur, tanpa paksaan membeli",
-  hard:"Hard sell: ayat memancing pembeli, tekankan manfaat, diskaun dan rasa tak mahu terlepas, ajakan beli yang jelas",
-  viral:"Viral: mulakan dengan hook yang menarik perhatian dalam ayat pertama, ringkas dan mudah dikongsi",
-  formal:"Formal: sopan dan profesional"
-};
-var PRESETS={free:"openrouter/free",jimat:"anthropic/claude-haiku-5.5",kualiti:"anthropic/claude-sonnet-5.5"};
-var IMG_PRESETS={flash:"google/gemini-3.1-flash-image",pro:"google/gemini-3-pro-image"};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const TONES=["Santai","Soft-sell","Hard-sell","Viral","Formal"];
+const PLATFORMS=[["facebook","Facebook"],["tiktok","TikTok"],["threads","Threads"],["instagram","Instagram"],["x","X"]];
+const VIEWS=[["jana","✎","Jana"],["idea","◐","Idea"],["draf","▤","Draf"],["editor","▦","Editor"],["tetapan","⚙","Tetapan"]];
+let tone=localStorage.getItem("ayatlaku_tone")||"Soft-sell";
+let seed=0, lastResults=[], draftFilter="semua";
+const settings=()=>({theme:localStorage.getItem("ayatlaku_theme")||"system",worker:localStorage.getItem("ayatlaku_worker")||""});
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
-/* ---------- tetapan: tema ---------- */
-function applyTheme(choice){
-  if(choice!=="light"&&choice!=="dark"&&choice!=="glass")choice="system";
-  if(choice==="system"){
-    document.documentElement.removeAttribute("data-theme");
-    try{localStorage.removeItem("ayatlaku_theme")}catch(e){}
-  }else{
-    document.documentElement.setAttribute("data-theme",choice);
-    try{localStorage.setItem("ayatlaku_theme",choice)}catch(e){}
-  }
-  document.querySelectorAll("[data-theme-choice]").forEach(function(b){
-    b.setAttribute("aria-pressed",String(b.getAttribute("data-theme-choice")===choice));
+/* navigation */
+function buildNav(){
+  const d=$("nav.desktop"),m=$("nav.mobile");d.innerHTML="";m.innerHTML="";
+  VIEWS.forEach(([id,icon,label])=>{
+    const b=document.createElement("button");b.textContent=label;b.dataset.view=id;b.onclick=()=>show(id);d.appendChild(b);
+    const c=document.createElement("button");c.innerHTML="<span>"+icon+"</span>"+label;c.dataset.view=id;c.onclick=()=>show(id);m.appendChild(c);
   });
 }
-try{applyTheme(localStorage.getItem("ayatlaku_theme")||"system")}catch(e){applyTheme("system")}
-document.querySelectorAll("[data-theme-choice]").forEach(function(b){
-  b.onclick=function(){applyTheme(b.getAttribute("data-theme-choice"))};
-});
-
-/* ---------- tetapan: panel ---------- */
-function setSettings(open){
-  $("settingsPanel").classList.toggle("hidden",!open);
-  $("settingsBtn").setAttribute("aria-expanded",String(open));
-  if(open)$("settingsPanel").scrollIntoView({behavior:"smooth",block:"start"});
-}
-$("settingsBtn").onclick=function(){setSettings($("settingsPanel").classList.contains("hidden"))};
-$("settingsClose").onclick=function(){setSettings(false);$("settingsBtn").focus()};
-$("openSettingsBtn").onclick=function(){setSettings(true)};
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&!$("settingsPanel").classList.contains("hidden")){
-    setSettings(false);$("settingsBtn").focus();
-  }
-});
-
-/* ---------- keadaan akaun AI ---------- */
-var ai={provider:"openrouter",preset:"free",custom:"",claudeModel:"",imgPreset:"flash",imgCustom:"",remember:true,key:""};
-function loadSettings(){
-  try{
-    var s=JSON.parse(localStorage.getItem("ayatlaku_ai_v1")||"{}");
-    if(s.provider)ai.provider=s.provider;
-    if(s.preset)ai.preset=s.preset;
-    if(s.custom)ai.custom=s.custom;
-    if(s.claudeModel)ai.claudeModel=s.claudeModel;
-    if(s.imgPreset)ai.imgPreset=s.imgPreset;
-    if(s.imgCustom)ai.imgCustom=s.imgCustom;
-    if(typeof s.remember==="boolean")ai.remember=s.remember;
-  }catch(e){}
-  try{
-    ai.key=localStorage.getItem("ayatlaku_ai_key")||sessionStorage.getItem("ayatlaku_ai_key")||"";
-  }catch(e){ai.key=""}
-}
-function saveSettings(){
-  try{localStorage.setItem("ayatlaku_ai_v1",JSON.stringify({
-    provider:ai.provider,preset:ai.preset,custom:ai.custom,
-    claudeModel:ai.claudeModel,imgPreset:ai.imgPreset,imgCustom:ai.imgCustom,
-    remember:ai.remember
-  }))}catch(e){}
-}
-function setKey(key,remember){
-  ai.key=key;ai.remember=remember;
-  try{
-    localStorage.removeItem("ayatlaku_ai_key");
-    sessionStorage.removeItem("ayatlaku_ai_key");
-    if(key)(remember?localStorage:sessionStorage).setItem("ayatlaku_ai_key",key);
-  }catch(e){}
-  saveSettings();renderAi();
-}
-function maskKey(k){return k.length>4?"••••"+k.slice(-4):"••••"}
-function providerName(){return ai.provider==="claude"?"Claude API":"OpenRouter"}
-function currentModel(){
-  if(ai.provider==="claude")return ai.claudeModel.trim();
-  if(ai.preset==="custom")return ai.custom.trim();
-  return PRESETS[ai.preset]||PRESETS.free;
-}
-function currentImageModel(){
-  if(ai.imgPreset==="custom")return ai.imgCustom.trim();
-  return IMG_PRESETS[ai.imgPreset]||IMG_PRESETS.flash;
-}
-function renderAi(){
-  var on=!!ai.key;
-  $("aiDot").className="dot"+(on?" on":"");
-  $("aiStatus").textContent=on
-    ?"Disambung: "+providerName()+" "+maskKey(ai.key)+(ai.remember?" (diingat dalam peranti ini)":" (sesi ini sahaja)")
-    :"Mod asas aktif. Sambung akaun AI kalau nak ayat dijana AI.";
-  $("aiActions").classList.toggle("hidden",!on);
-  $("connectBtn").textContent=on&&ai.provider==="openrouter"?"Sambung semula OpenRouter":"Sambung OpenRouter";
-  $("modelBox").classList.toggle("hidden",ai.provider==="claude");
-  $("go").textContent=on?"Jana dengan AI akaun kau":"Jana posting mod asas";
-  $("modeText").textContent=on
-    ?"AI disambung: "+providerName()+" "+maskKey(ai.key)+"."
-    :"Mod asas aktif, tak perlu akaun.";
-  $("openSettingsBtn").textContent=on?"Urus akaun AI":"Sambung AI dalam Tetapan";
-  $("aiImgMode").textContent=on&&ai.provider==="openrouter"
-    ?"Sedia: OpenRouter disambung. Model gambar di sini berasingan dari model ayat dalam Tetapan."
-    :on
-    ?"Claude API dalam app ini hanya untuk ayat. Untuk gambar AI, sambung OpenRouter dalam Tetapan."
-    :"Belum disambung. Sambung OpenRouter dalam Tetapan untuk guna gambar AI.";
-}
-function aiNote(t){$("aiMsg").textContent=t||""}
-
-/* ---------- OAuth OpenRouter (PKCE) ---------- */
-function base64url(bytes){
-  var s="";bytes.forEach(function(b){s+=String.fromCharCode(b)});
-  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-}
-function saveDraft(){
-  try{sessionStorage.setItem("ayatlaku_draft",JSON.stringify({
-    info:$("info").value,link:$("link").value,
-    tone:(document.querySelector('input[name="tn"]:checked')||{}).value||"soft"
-  }))}catch(e){}
-}
-function restoreDraft(){
-  try{
-    var d=JSON.parse(sessionStorage.getItem("ayatlaku_draft")||"null");
-    if(!d)return;
-    if(d.info)$("info").value=d.info;
-    if(d.link)$("link").value=d.link;
-    var r=document.querySelector('input[name="tn"][value="'+d.tone+'"]');
-    if(r)r.checked=true;
-    sessionStorage.removeItem("ayatlaku_draft");
-  }catch(e){}
-}
-$("connectBtn").onclick=async function(){
-  saveDraft();
-  var verifier=base64url(crypto.getRandomValues(new Uint8Array(32)));
-  try{sessionStorage.setItem("ayatlaku_or_verifier",verifier)}catch(e){}
-  var digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(verifier));
-  var challenge=base64url(new Uint8Array(digest));
-  var callback=location.origin+location.pathname;
-  location.href="https://openrouter.ai/auth?callback_url="+encodeURIComponent(callback)+
-    "&code_challenge="+challenge+"&code_challenge_method=S256";
-};
-async function handleOAuthCallback(){
-  var code=new URLSearchParams(location.search).get("code");
-  if(!code)return;
-  history.replaceState({},"",location.pathname);
-  setSettings(true);
-  aiNote("Sedang sahkan sambungan OpenRouter...");
-  try{
-    var verifier="";
-    try{verifier=sessionStorage.getItem("ayatlaku_or_verifier")||""}catch(e){}
-    var res=await fetch("https://openrouter.ai/api/v1/auth/keys",{
-      method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({code:code,code_verifier:verifier,code_challenge_method:"S256"})
-    });
-    var data=await res.json().catch(function(){return{}});
-    if(!res.ok||!data.key)throw new Error("kod kebenaran tidak diterima");
-    ai.provider="openrouter";
-    setKey(data.key,true);
-    try{sessionStorage.removeItem("ayatlaku_or_verifier")}catch(e){}
-    aiNote("OpenRouter disambung. Penggunaan AI selepas ini ditolak dari akaun kau.");
-  }catch(e){
-    aiNote("Sambungan OpenRouter gagal: "+e.message+". Cuba tekan Sambung OpenRouter sekali lagi.");
-  }
+function show(id){
+  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
+  $$("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="draf")renderDrafts();
 }
 
-/* ---------- key manual ---------- */
-$("manualToggle").onclick=function(){
-  var open=$("manualBox").classList.toggle("hidden")===false;
-  this.setAttribute("aria-expanded",String(open));
+/* theme */
+function applyTheme(){
+  const pref=settings().theme;
+  const dark=pref==="dark"||(pref==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  $("#themeSel").value=pref;
+}
+$("#themeQuick").onclick=()=>{
+  const cur=document.documentElement.dataset.theme;
+  localStorage.setItem("ayatlaku_theme",cur==="dark"?"light":"dark");applyTheme();
 };
-$("providerSel").onchange=function(){
-  ai.provider=this.value;
-  $("claudeModelBox").classList.toggle("hidden",ai.provider!=="claude");
-  saveSettings();renderAi();
-};
-$("saveKeyBtn").onclick=function(){
-  var key=$("keyInput").value.trim();
-  if(!key){aiNote("Paste API key dulu.");return}
-  ai.provider=$("providerSel").value;
-  ai.claudeModel=$("claudeModel").value.trim();
-  setKey(key,$("rememberChk").checked);
-  $("keyInput").value="";
-  aiNote("Key disimpan dalam peranti ini. Tekan Uji sambungan untuk sahkan.");
-};
-$("presetSel").onchange=function(){
-  ai.preset=this.value;
-  $("customBox").classList.toggle("hidden",ai.preset!=="custom");
-  saveSettings();
-};
-$("customModel").oninput=function(){ai.custom=this.value;saveSettings()};
-$("aiImgModel").onchange=function(){
-  ai.imgPreset=this.value;
-  $("aiImgCustomBox").classList.toggle("hidden",ai.imgPreset!=="custom");
-  saveSettings();
-};
-$("aiImgCustom").oninput=function(){ai.imgCustom=this.value;saveSettings()};
-$("claudeModel").oninput=function(){ai.claudeModel=this.value;saveSettings()};
-$("disconnectBtn").onclick=function(){
-  if(!confirm("Putuskan sambungan dan padam key dari peranti ini?"))return;
-  setKey("",ai.remember);
-  aiNote("Key dipadam dari peranti ini. Untuk batalkan terus, revoke key dalam dashboard provider kau.");
-};
-$("testBtn").onclick=async function(){
-  if(!ai.key)return;
-  this.disabled=true;aiNote("Sedang uji sambungan...");
-  try{
-    if(ai.provider==="claude"){
-      var r1=await fetch("https://api.anthropic.com/v1/models",{headers:claudeHeaders()});
-      if(!r1.ok)throw await apiError(r1);
-      aiNote("Sambungan Claude API sah.");
-    }else{
-      var r2=await fetch("https://openrouter.ai/api/v1/key",{headers:openRouterHeaders()});
-      var d=await r2.json().catch(function(){return{}});
-      if(!r2.ok)throw new Error(errorText(r2.status,d));
-      var info=(d&&d.data)||{};
-      var parts=["Sambungan OpenRouter sah."];
-      if(typeof info.usage==="number")parts.push("Penggunaan key setakat ini: $"+info.usage.toFixed(4)+".");
-      if(typeof info.limit_remaining==="number")parts.push("Baki had key: $"+info.limit_remaining.toFixed(4)+".");
-      aiNote(parts.join(" "));
-    }
-  }catch(e){aiNote("Ujian gagal: "+e.message)}
-  this.disabled=false;
-};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 
-/* ---------- panggilan AI ---------- */
-function openRouterHeaders(){
-  return{"Authorization":"Bearer "+ai.key,"Content-Type":"application/json",
-    "HTTP-Referer":location.origin,"X-Title":"AyatLaku"};
-}
-function claudeHeaders(){
-  return{"x-api-key":ai.key,"anthropic-version":"2023-06-01",
-    "anthropic-dangerous-direct-browser-access":"true","Content-Type":"application/json"};
-}
-function errorText(status,data,kind){
-  var m=data&&data.error&&(data.error.message||data.error);
-  if(status===401)return"API key tidak sah atau telah dibatalkan.";
-  if(status===402)return kind==="image"
-    ?"Kredit OpenRouter kau tidak cukup untuk model gambar ini. Tambah kredit atau pilih model gambar yang lebih murah."
-    :"Kredit akaun AI kau tidak cukup untuk model ini. Cuba preset Percuma atau tambah kredit dalam akaun kau.";
-  if(status===404)return kind==="image"
-    ?"Model gambar tidak dijumpai. Semak model ID gambar."
-    :"Model tidak dijumpai. Semak model ID.";
-  if(status===413)return"Gambar terlalu besar untuk dihantar. Cuba gambar yang lebih kecil.";
-  if(status===429)return"Had permintaan akaun kau tercapai. Tunggu sebentar dan cuba lagi.";
-  return (typeof m==="string"&&m)?m:("Permintaan gagal (kod "+status+").");
-}
-async function apiError(res,kind){
-  var d=await res.json().catch(function(){return{}});
-  return new Error(errorText(res.status,d,kind));
-}
-function buildPrompt(info,link,toneKey){
-  return "Kamu penulis posting jualan untuk peniaga kecil di Malaysia. Tulis dalam Bahasa Melayu, gaya: "+TONES[toneKey]+".\n"+
-  "Maklumat produk:\n"+info+"\n"+(link?"Link produk: "+link+"\n":"")+
-  "Hanya guna fakta yang diberi. Jangan reka harga, diskaun, stok, testimoni atau ciri yang tiada dalam maklumat.\n"+
-  "Jana 5 posting berbeza:\n"+
-  "facebook: lebih panjang, bercerita, ada ajakan beli.\n"+
-  "tiktok: pendek, ayat pembuka yang tarik perhatian, hashtag.\n"+
-  "threads: santai, bunyi macam sembang biasa, bawah 500 aksara, tanpa hashtag berlebihan.\n"+
-  "x: sangat ringkas, bawah 280 aksara termasuk link, satu hook dan ajakan beli.\n"+
-  "instagram: caption kemas, emoji, hashtag.\n"+
-  (link?"Sertakan link tepat seperti diberi dalam setiap posting.\n":"")+
-  "Balas JSON sahaja dengan kunci facebook, tiktok, threads, x, instagram. Nilai setiap kunci ialah string posting penuh, tanpa markdown code fence.";
-}
-async function aiGenerate(info,link,toneKey){
-  var model=currentModel();
-  if(!model)throw new Error(ai.provider==="claude"
-    ?"Isi model ID Claude dalam Tetapan, bahagian Akaun AI dulu."
-    :"Isi custom model ID dalam Tetapan, bahagian Akaun AI dulu.");
-  var prompt=buildPrompt(info,link,toneKey);
-  var ctrl=new AbortController();
-  var timer=setTimeout(function(){ctrl.abort()},60000);
-  try{
-    if(ai.provider==="claude"){
-      var rc=await fetch("https://api.anthropic.com/v1/messages",{
-        method:"POST",headers:claudeHeaders(),signal:ctrl.signal,
-        body:JSON.stringify({model:model,max_tokens:1800,
-          messages:[{role:"user",content:prompt}]})
-      });
-      if(!rc.ok)throw await apiError(rc);
-      var dc=await rc.json();
-      var text=(dc.content||[]).filter(function(b){return b.type==="text"})
-        .map(function(b){return b.text}).join("");
-      return{posts:parsePosts(text),cost:null};
-    }
-    var ro=await fetch("https://openrouter.ai/api/v1/chat/completions",{
-      method:"POST",headers:openRouterHeaders(),signal:ctrl.signal,
-      body:JSON.stringify({model:model,temperature:0.8,max_tokens:1800,
-        messages:[{role:"user",content:prompt}]})
-    });
-    if(!ro.ok)throw await apiError(ro);
-    var data=await ro.json();
-    var content=data.choices&&data.choices[0]&&data.choices[0].message
-      ?data.choices[0].message.content:"";
-    var cost=data.usage&&typeof data.usage.cost==="number"?data.usage.cost:null;
-    return{posts:parsePosts(content),cost:cost};
-  }catch(e){
-    if(e.name==="AbortError")throw new Error("Permintaan AI mengambil masa terlalu lama. Cuba lagi.");
-    if(e instanceof TypeError)throw new Error("Tidak dapat hubungi provider AI. Semak sambungan internet kau.");
-    throw e;
-  }finally{clearTimeout(timer)}
-}
-function parsePosts(text){
-  var obj=null;
-  try{obj=JSON.parse(text)}catch(e){
-    var m=String(text).match(/\{[\s\S]*\}/);
-    if(m){try{obj=JSON.parse(m[0])}catch(e2){}}
-  }
-  if(!obj)throw new Error("Respons AI tidak dalam format yang dijangka. Cuba jana semula.");
-  var posts={};
-  PLATFORMS.forEach(function(p){
-    var v=obj[p[0]];
-    if(typeof v!=="string"||!v.trim())throw new Error("Respons AI tidak lengkap untuk "+p[1]+". Cuba jana semula.");
-    posts[p[0]]=v.trim();
+/* form controls */
+function buildControls(){
+  const t=$("#tones");t.innerHTML="";
+  TONES.forEach(name=>{
+    const b=document.createElement("button");b.type="button";b.className="chip"+(name===tone?" active":"");b.textContent=name;
+    b.onclick=()=>{tone=name;buildControls()};t.appendChild(b);
   });
-  return posts;
-}
-
-/* ---------- mod asas templat ---------- */
-function templateGenerate(info,link,toneKey){
-  var lines=info.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean);
-  var first=lines[0]||info;
-  var name=first.split(/[,.:]/)[0].trim();
-  var priceMatch=info.match(/RM\s?\d+(?:\.\d{1,2})?/i);
-  var price=priceMatch?priceMatch[0].replace(/\s+/,""):"";
-  var hooks={
-    santai:"Korang, tengok ni jap.",
-    soft:"Saya kongsi sebab benda ni memang memudahkan.",
-    hard:"Jangan tunggu lama-lama, tengok harga dia dulu.",
-    viral:"Berhenti scroll. Yang ni memang berbaloi tengok.",
-    formal:"Diperkenalkan untuk keperluan harian anda."
-  };
-  var ctas={
-    santai:"Nak tengok detail, tekan link ni:",
-    soft:"Kalau nak tengok detail penuh, boleh semak di sini:",
-    hard:"Tekan link sekarang sebelum harga berubah:",
-    viral:"Link ada di sini, jangan cakap tak bagitau:",
-    formal:"Untuk maklumat lanjut dan pembelian:"
-  };
-  var hook=hooks[toneKey]||hooks.soft;
-  var cta=ctas[toneKey]||ctas.soft;
-  var body=lines.join("\n");
-  var linkLine=link?"\n"+cta+"\n"+link:"";
-  var tags="#shopee #shopeemalaysia #barangviral #malaysia";
-  var xSuffix=(link?" Detail: "+link:"")+" #malaysia #barangviral";
-  var xBase=hook+" "+name+(price?" "+price:"")+".";
-  var xText=xBase+xSuffix;
-  if(xText.length>280){
-    var room=280-xSuffix.length;
-    xText=room>20?xBase.slice(0,room-1).trim()+"…"+xSuffix:xSuffix.trim().slice(0,280);
-  }
-  return{
-    facebook:hook+"\n\n"+body+linkLine,
-    tiktok:hook+" "+name+(price?" "+price:"")+". Detail penuh dalam link."+(link?"\n"+link:"")+"\n"+tags+" #fyp",
-    threads:hook+" "+body+(link?"\n"+link:""),
-    x:xText,
-    instagram:hook+"\n\n"+body+linkLine+"\n\n"+tags
-  };
-}
-
-/* ---------- paparan hasil ---------- */
-function dataUrlToFile(dataUrl){
-  var parts=dataUrl.split(",");
-  var mime=(parts[0].match(/data:([^;]+)/)||[])[1]||"image/jpeg";
-  var bin=atob(parts[1]||"");
-  var bytes=new Uint8Array(bin.length);
-  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  var ext=mime==="image/png"?"png":mime==="image/webp"?"webp":"jpg";
-  return new File([bytes],"ayatlaku-produk."+ext,{type:mime});
-}
-function currentShareFile(){
-  return new Promise(function(resolve){
-    var aiImg=$("aiImgResult");
-    if(aiImg&&!aiImg.classList.contains("hidden")&&aiImg.src.indexOf("data:")===0){
-      try{resolve(dataUrlToFile(aiImg.src))}catch(e){resolve(null)}
-      return;
-    }
-    var cv=$("cv");
-    if(cv&&cv.style.display==="block"&&cv.width>0){
-      cv.toBlob(function(b){
-        resolve(b?new File([b],"ayatlaku-produk.jpg",{type:"image/jpeg"}):null);
-      },"image/jpeg",0.92);
-      return;
-    }
-    resolve(null);
+  const p=$("#platforms");p.innerHTML="";
+  PLATFORMS.forEach(([id,label])=>{
+    const l=document.createElement("label");l.className="check";
+    l.innerHTML='<input type="checkbox" value="'+id+'" checked> '+label;p.appendChild(l);
   });
+  $("#defaultTone").innerHTML=TONES.map(x=>'<option'+(x===tone?" selected":"")+'>'+x+"</option>").join("");
+  $("#workerUrl").value=settings().worker;
+  $("#engineNote").textContent=settings().worker?"Enjin: Worker AI yang kau sambungkan. Jika gagal, app jatuh ke mod asas tempatan.":"Enjin: mod asas tempatan. Sambung Worker AI dalam Tetapan untuk ayat AI sebenar.";
 }
-async function shareNative(text){
-  var data={text:text};
-  try{
-    var file=await currentShareFile();
-    if(file&&navigator.canShare&&navigator.canShare({files:[file]}))data.files=[file];
-  }catch(e){}
-  await navigator.share(data);
-}
-async function postFacebook(text,link){
-  if(navigator.share){
-    try{await shareNative(text);return}catch(e){
-      if(e&&e.name==="AbortError")return;
-    }
-  }
-  try{await navigator.clipboard.writeText(text)}catch(e){}
-  var url=link
-    ?"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link)+"&quote="+encodeURIComponent(text)
-    :"https://www.facebook.com/";
-  window.open(url,"_blank","noopener,noreferrer");
-  setMsg("Ayat Facebook disalin. Kalau kotak post Facebook tak isi ayat, paste ayat yang disalin tadi.");
-}
-function card(key,label,text,sourceLabel,link){
-  var d=document.createElement("div");d.className="outcard";
-  var h=document.createElement("div");h.className="hd";
-  var b=document.createElement("b");b.textContent=label;
-  var acts=document.createElement("div");acts.className="acts";
-  var c=document.createElement("button");c.className="cp";c.type="button";c.textContent="Salin";
-  c.onclick=function(){
-    function ok(){c.textContent="Disalin!";setTimeout(function(){c.textContent="Salin"},1500)}
-    function fb(){
-      var r=document.createRange();r.selectNodeContents(x);
-      var s=getSelection();s.removeAllRanges();s.addRange(r);
-      try{document.execCommand("copy");ok()}catch(e){}
-    }
-    try{navigator.clipboard.writeText(text).then(ok,fb)}catch(e){fb()}
-  };
-  acts.appendChild(c);
-  if(navigator.share){
-    var sh=document.createElement("button");sh.className="cp";sh.type="button";sh.textContent="Kongsi";
-    sh.setAttribute("aria-label","Kongsi posting "+label+" melalui share sheet");
-    sh.onclick=function(){
-      shareNative(text).catch(function(e){
-        if(!e||e.name!=="AbortError")setMsg("Share sheet tidak dapat dibuka. Guna butang Salin atau Post.",true);
-      });
-    };
-    acts.appendChild(sh);
-  }
-  if(key==="facebook"||key==="threads"||key==="x"){
-    var post=document.createElement("button");
-    post.className="cp post";post.type="button";post.textContent="Post";
-    post.setAttribute("aria-label","Post terus ke "+label);
-    post.onclick=function(){
-      if(key==="facebook"){postFacebook(text,link);return}
-      var url=key==="threads"
-        ?"https://www.threads.com/intent/post?text="+encodeURIComponent(text)
-        :"https://x.com/intent/post?text="+encodeURIComponent(text);
-      window.open(url,"_blank","noopener,noreferrer");
-    };
-    acts.appendChild(post);
-  }
-  h.appendChild(b);h.appendChild(acts);
-  var x=document.createElement("div");x.className="tx";x.textContent=text;
-  var meta=document.createElement("div");meta.className="meta";
-  meta.textContent=sourceLabel+" · "+text.length+" aksara";
-  if(key==="threads"&&text.length>500){
-    var over=document.createElement("span");over.className="over";
-    over.textContent=" · melebihi had 500 aksara Threads, pendekkan sebelum post";
-    meta.appendChild(over);
-  }
-  if(key==="x"&&text.length>280){
-    var overX=document.createElement("span");overX.className="over";
-    overX.textContent=" · melebihi 280 aksara X, pendekkan sebelum post";
-    meta.appendChild(overX);
-  }
-  d.appendChild(h);d.appendChild(x);d.appendChild(meta);
-  return d;
-}
-function renderPosts(posts,sourceLabel,link){
-  var out=$("out");out.textContent="";
-  var hint=document.createElement("div");hint.className="nx";
-  hint.textContent="Post terus: butang Post pada kad Facebook, Threads dan X bawa ayat siap isi ke akaun kau untuk disemak sebelum post. Untuk post sekali gambar produk, tekan Kongsi dan pilih app tujuan.";
-  out.appendChild(hint);
-  PLATFORMS.forEach(function(p){out.appendChild(card(p[0],p[1],posts[p[0]],sourceLabel,link))});
-  out.scrollIntoView({behavior:"smooth",block:"start"});
-}
-function setMsg(t,isErr){
-  var m=$("msg");m.textContent=t||"";m.className=isErr?"err":"";
-}
-function readForm(){
-  var info=$("info").value.trim();
-  var link=$("link").value.trim();
-  var tone=(document.querySelector('input[name="tn"]:checked')||{}).value||"soft";
-  if(!info){setMsg("Sila paste maklumat produk dahulu.",true);return null}
-  if(link&&!/^https?:\/\/\S+$/i.test(link)){
-    setMsg("Link produk nampak tak sah. Betulkan atau kosongkan link tu.",true);return null;
-  }
-  return{info:info,link:link,tone:tone};
-}
-$("go").onclick=async function(){
-  var f=readForm();if(!f)return;
-  $("fallbackRow").classList.add("hidden");
-  if(!ai.key){
-    renderPosts(templateGenerate(f.info,f.link,f.tone),"Mod asas templat, bukan AI",f.link);
-    setMsg("Siap guna mod asas. Sambung akaun AI dalam Tetapan kalau nak ayat dijana AI akaun kau.");
-    return;
-  }
-  this.disabled=true;
-  setMsg("Sedang jana guna "+providerName()+" akaun kau...");
-  try{
-    var r=await aiGenerate(f.info,f.link,f.tone);
-    renderPosts(r.posts,"Dijana AI akaun kau ("+currentModel()+")",f.link);
-    setMsg(r.cost!==null
-      ?"Siap. Kos permintaan ini pada akaun kau: $"+r.cost.toFixed(4)+"."
-      :"Siap. Penggunaan ditolak dari akaun AI kau.");
-  }catch(e){
-    setMsg("Gagal jana dengan AI: "+e.message,true);
-    $("fallbackRow").classList.remove("hidden");
-  }
-  this.disabled=false;
-};
-$("fallbackBtn").onclick=function(){
-  var f=readForm();if(!f)return;
-  renderPosts(templateGenerate(f.info,f.link,f.tone),"Mod asas templat, bukan AI",f.link);
-  setMsg("Siap guna mod asas templat.");
-  $("fallbackRow").classList.add("hidden");
-};
 
-/* ---------- idea produk ikut musim ---------- */
-(function(){
-  var m=new Date().getMonth()+1;
-  var sets={
-    hujung:[
-      ["Barang kalis air musim hujan","Baju hujan, penutup beg atau kasut, sarung telefon kalis air","Sudut: musim tengkujuh, sedia sebelum hujan turun"],
-      ["Hadiah kecil hujung tahun","Hamper mini atau set hadiah bawah RM30","Sudut: murah dan sesuai untuk tukar-tukar hadiah"],
-      ["Aksesori percutian sekolah","Bantal leher, beg penyusun, botol air","Sudut: persediaan cuti sekolah hujung tahun"],
-      ["Penyimpanan dan kemas rumah","Bekas kedap udara, penyusun almari, rak kecil","Sudut: kemas rumah sebelum tahun baharu"],
-      ["Hiasan perayaan hujung tahun","Lampu LED hiasan, pokok kecil, hiasan meja","Sudut: sempena jualan hujung tahun"]
-    ],
-    awal:[
-      ["Kelengkapan kembali ke sekolah","Beg, alat tulis, botol air, label nama","Sudut: persediaan sesi persekolahan baharu"],
-      ["Penyimpanan dan kemas rumah","Bekas kedap udara, penyusun almari, rak kecil","Sudut: azam rumah kemas awal tahun"],
-      ["Barang penjagaan diri","Set skincare asas, berus elektrik, cermin LED","Sudut: rutin baharu tahun baharu"],
-      ["Aksesori dapur jimat masa","Pemotong sayur, bekas rempah, penimbang dapur","Sudut: masak di rumah lebih kerap"],
-      ["Barang kalis air","Payung lipat, sarung telefon kalis air, penutup beg","Sudut: hujan tak menentu, sedia awal"]
-    ],
-    tengah:[
-      ["Barang penyejuk cuaca panas","Kipas mini, botol air sejuk, tuala sejuk","Sudut: cuaca panas, kekal selesa"],
-      ["Hadiah Hari Ibu dan Hari Bapa","Set hadiah kecil, kad ucapan, hamper mini","Sudut: hadiah bawah bajet, nampak ikhlas"],
-      ["Aksesori percutian","Bantal leher, beg penyusun, adapter travel","Sudut: persediaan cuti pertengahan tahun"],
-      ["Kelengkapan dapur","Bekas makanan, pemotong serbaguna, alas dapur","Sudut: dapur kemas, masak jadi senang"],
-      ["Penyimpanan rumah","Kotak simpanan, rak bertingkat, penyangkut pintu","Sudut: ruang kecil nampak lapang"]
-    ],
-    merdeka:[
-      ["Hiasan dan pakaian bertema Merdeka","Bendera kecil, baju tema jalur gemilang, hiasan meja","Sudut: sambutan bulan kemerdekaan"],
-      ["Kelengkapan kembali ke sekolah","Beg, alat tulis, botol air, label nama","Sudut: persediaan penggal baharu"],
-      ["Barang kalis air musim hujan","Baju hujan, penutup beg, sarung telefon kalis air","Sudut: sedia sebelum musim tengkujuh"],
-      ["Aksesori dapur jimat masa","Pemotong sayur, bekas rempah, penimbang dapur","Sudut: masak di rumah lebih kerap"],
-      ["Penyimpanan dan kemas rumah","Bekas kedap udara, penyusun almari, rak kecil","Sudut: kemas rumah hujung tahun nanti"]
-    ]
+/* local generator */
+function pick(arr,n){return arr[Math.abs(n)%arr.length]}
+function hashtags(cat,platform){
+  const base={"Rumah dan dapur":["#barangrumah","#dapurmalaysia","#racunshopee"],"Kecantikan":["#skincaremalaysia","#beautymy","#racunshopee"],"Fesyen":["#ootdmalaysia","#fesyenmalaysia","#racunshopee"],"Gajet":["#gajetmalaysia","#techmy","#racunshopee"],"Ibu dan anak":["#ibumoden","#barangbaby","#racunshopee"],"Kesihatan":["#sihatmalaysia","#wellnessmy","#racunshopee"],"Makanan":["#makanmalaysia","#foodiemy","#racunshopee"]};
+  const tags=base[cat]||["#sellerMalaysia","#affiliatemalaysia","#racunshopee"];
+  return platform==="x"?tags[0]:tags.join(" ");
+}
+function generateLocal(data,platform,n){
+  const {product,price,link,benefit,target,category,hook}=data;
+  const openers={
+    "Santai":["Jujur cakap, benda ni memang memudahkan hidup.","Baru try, terus faham kenapa ramai repeat.","Kecil kecil cili padi, function dia bukan main."],
+    "Soft-sell":["Kalau kau tengah cari yang praktikal, yang ni berbaloi tengok.","Tak perlu overclaim, fungsi dia memang kena dengan keperluan harian.","Pilihan simple untuk yang nak hidup lebih senang."],
+    "Hard-sell":["Stop scroll dulu. Yang ni memang patut ada.","Jangan tunggu sampai perlu baru nak cari.","Sekali guna, susah nak patah balik."],
+    "Viral":["POV: jumpa barang yang patutnya dah lama kau beli.","Yang ni lalu FYP bukan sebab hype kosong.","Racun sikit, tapi racun yang berguna."],
+    "Formal":["Pilihan praktikal untuk kegunaan harian.","Direka untuk memudahkan rutin anda.","Satu penyelesaian ringkas untuk keperluan semasa."]
   };
-  var key=(m>=11||m===1)?"hujung":(m<=3?"awal":(m<=6?"tengah":"merdeka"));
-  var box=$("ideas");
-  sets[key].forEach(function(v){
-    var r=document.createElement("div");r.className="idea";
-    var l=document.createElement("div");
-    var b=document.createElement("b");b.textContent=v[0];
-    var s=document.createElement("span");s.textContent=v[1];
-    l.appendChild(b);l.appendChild(s);
-    var u=document.createElement("button");u.className="cp";u.type="button";u.textContent="Guna";
-    u.onclick=function(){
-      $("info").value="Produk: "+v[0]+" ("+v[1]+")\n"+v[2]+"\nHarga dan diskaun: (isi sendiri)";
-      $("info").scrollIntoView({behavior:"smooth",block:"center"});
-      $("info").focus();
-    };
-    r.appendChild(l);r.appendChild(u);box.appendChild(r);
-  });
-})();
-
-/* ---------- waktu post ---------- */
-(function(){
-  var W=[[7,9,"7 - 9 pagi"],[12,13,"12 - 1 tengah hari"],[18,21,"6 - 9 malam"]];
-  try{
-    var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kuala_Lumpur",hour:"2-digit",minute:"2-digit",hour12:false})
-      .format(new Date()).split(":");
-    var h=(+p[0]%24)+(+p[1])/60,t="";
-    for(var i=0;i<W.length;i++){
-      if(h>=W[i][0]&&h<W[i][1]){t="Sekarang waktu sesuai ("+W[i][2]+"). Boleh post.";break}
-      if(h<W[i][0]){t="Waktu sesuai seterusnya hari ini: "+W[i][2]+".";break}
-    }
-    if(!t)t="Waktu sesuai seterusnya: esok "+W[0][2]+".";
-    $("nx").textContent=t;
-  }catch(e){$("nx").classList.add("hidden")}
-})();
-
-/* ---------- edit gambar ---------- */
-(function(){
-  var cv=$("cv"),img=null,aiResultUrl="";
-  function render(){
-    if(!img)return;
-    var W=1080,H=$("fmt").value==="45"?1350:1080;
-    cv.width=W;cv.height=H;
-    var x=cv.getContext("2d");
-    x.fillStyle="#fff";x.fillRect(0,0,W,H);
-    var iw=img.naturalWidth,ih=img.naturalHeight,pad=$("fit").value==="contain"?0.08:0;
-    var aw=W*(1-pad*2),ah=H*(1-pad*2);
-    var s=$("fit").value==="cover"?Math.max(W/iw,H/ih):Math.min(aw/iw,ah/ih);
-    var dw=iw*s,dh=ih*s;
-    x.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
-    var b=+$("br").value,c=$("ct").value/100,sa=$("sa").value/100;
-    var id=x.getImageData(0,0,W,H),d=id.data;
-    for(var i=0;i<d.length;i+=4){
-      var r=(d[i]-128)*c+128+b,g=(d[i+1]-128)*c+128+b,bl=(d[i+2]-128)*c+128+b;
-      var gr=0.299*r+0.587*g+0.114*bl;
-      d[i]=gr+(r-gr)*sa;d[i+1]=gr+(g-gr)*sa;d[i+2]=gr+(bl-gr)*sa;
-    }
-    x.putImageData(id,0,0);
-    var t=$("bd").value.trim();
-    if(t){
-      x.font="bold 64px system-ui,sans-serif";
-      var tw=x.measureText(t).width,bw=tw+64,bh=96,bx=40,by=H-bh-40;
-      x.fillStyle="#ee4d2d";
-      x.beginPath();
-      if(x.roundRect)x.roundRect(bx,by,bw,bh,48);else x.rect(bx,by,bw,bh);
-      x.fill();
-      x.fillStyle="#fff";x.textBaseline="middle";
-      x.fillText(t,bx+32,by+bh/2+3);
-    }
-  }
-  $("pf").onchange=function(e){
-    var f=e.target.files[0];if(!f)return;
-    var r=new FileReader();
-    r.onload=function(){
-      var im=new Image();
-      im.onload=function(){
-        img=im;$("ctl").classList.remove("hidden");
-        cv.style.display="block";$("dl").classList.remove("hidden");render();
-        aiResultUrl="";$("aiImgResult").classList.add("hidden");
-        $("aiImgActions").classList.add("hidden");setAiImgMsg("");
-        renderAiImgButton();
-      };
-      im.src=r.result;
-    };
-    r.readAsDataURL(f);
-  };
-  ["fmt","fit","br","ct","sa","bd"].forEach(function(i){$(i).addEventListener("input",render)});
-  $("dl").onclick=function(){
-    cv.toBlob(function(blob){
-      if(!blob)return;
-      var a=document.createElement("a");
-      a.href=URL.createObjectURL(blob);
-      a.download="ayatlaku-produk.jpg";
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-    },"image/jpeg",0.92);
-  };
-
-  /* ---------- gambar AI: edit gambar dipilih atau jana dari prompt ---------- */
-  function setAiImgMsg(t,err){
-    var m=$("aiImgMsg");m.textContent=t||"";
-    m.className="formmsg"+(err?" err":"");
-  }
-  function renderAiImgButton(){
-    $("aiImgGo").textContent=img?"Edit Gambar Dipilih dengan AI":"Jana Gambar dengan AI";
-  }
-  document.querySelectorAll("[data-prompt]").forEach(function(b){
-    b.onclick=function(){
-      $("aiPrompt").value=b.getAttribute("data-prompt");
-      $("aiPrompt").focus();
-    };
-  });
-  function sourceDataUrl(){
-    if(!img)return null;
-    var max=1536;
-    var scale=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
-    var c=document.createElement("canvas");
-    c.width=Math.max(1,Math.round(img.naturalWidth*scale));
-    c.height=Math.max(1,Math.round(img.naturalHeight*scale));
-    var x=c.getContext("2d");
-    x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
-    x.drawImage(img,0,0,c.width,c.height);
-    return c.toDataURL("image/jpeg",0.88);
-  }
-  function mimeFromB64(b64){
-    if(b64.indexOf("/9j/")===0)return"image/jpeg";
-    if(b64.indexOf("iVBOR")===0)return"image/png";
-    if(b64.indexOf("UklGR")===0)return"image/webp";
-    return"image/jpeg";
-  }
-  $("aiImgGo").onclick=async function(){
-    var prompt=$("aiPrompt").value.trim();
-    if(!prompt){
-      setAiImgMsg("Tulis prompt dulu. Contoh: tukar latar jadi studio putih, kekalkan produk asal.",true);
-      $("aiPrompt").focus();return;
-    }
-    if(!ai.key||ai.provider!=="openrouter"){
-      setAiImgMsg(ai.key
-        ?"Gambar AI guna OpenRouter. Claude API dalam app ini hanya untuk ayat, jadi sambung OpenRouter dalam Tetapan dulu."
-        :"Gambar AI perlukan akaun OpenRouter. Sambung dalam Tetapan dulu, lepas tu balik sini dan tekan butang ini semula.",true);
-      setSettings(true);return;
-    }
-    var model=currentImageModel();
-    if(!model){
-      setAiImgMsg("Isi custom model ID gambar dulu, atau pilih model Jimat / Kualiti.",true);
-      return;
-    }
-    var guard=img
-      ?"Edit the reference product image according to the user prompt. Keep the product shape, color, packaging and readable label as faithful as possible unless the user explicitly asks to change them. Do not invent price, discount, brand claims or extra text."
-      :"Create a product marketing image according to the user prompt. Do not add price, discount or promotional text unless the user explicitly asks for it.";
-    var body={
-      model:model,
-      prompt:guard+"\nUser prompt: "+prompt,
-      n:1,
-      aspect_ratio:$("aiRatio").value,
-      output_format:"jpeg",
-      response_format:"b64_json"
-    };
-    if(img)body.input_references=[{type:"image_url",image_url:{url:sourceDataUrl()}}];
-    var btn=this;
-    btn.disabled=true;btn.textContent="Sedang jana gambar...";
-    setAiImgMsg(img
-      ?"Sedang edit gambar dipilih guna "+model+". Ini boleh ambil masa."
-      :"Sedang jana gambar baharu guna "+model+". Ini boleh ambil masa.");
-    var ctrl=new AbortController();
-    var timer=setTimeout(function(){ctrl.abort()},120000);
+  const opener=pick(openers[tone]||openers["Soft-sell"],n+platform.length);
+  const hookLine=hook?hook.replace(/[.!]+$/,"")+". ":"";
+  const priceLine=price?"Harga "+price+".":"";
+  const benefitLine=benefit?benefit.replace(/[.!]+$/,"")+".":"";
+  const targetLine=target?"Sesuai untuk "+target+".":"";
+  const cta=pick(["Link ada di bawah, tengok dulu pun tak apa.","Tekan link untuk semak detail dan pilihan yang ada.","Simpan post ni, nanti senang nak cari balik."],n+2);
+  const tags=hashtags(category,platform);
+  if(platform==="facebook")return [hookLine+opener,"",product+".",[benefitLine,targetLine,priceLine].filter(Boolean).join(" "),"",cta,link].filter(x=>x!=="").join("\n");
+  if(platform==="tiktok")return [hookLine+opener,product+".",[benefitLine,priceLine].filter(Boolean).join(" "),"Link di beg kuning / komen. "+tags].filter(Boolean).join("\n");
+  if(platform==="threads")return [hookLine+opener.toLowerCase(),product+". "+[benefitLine,priceLine].filter(Boolean).join(" "),link?"Link: "+link:""].filter(Boolean).join("\n\n");
+  if(platform==="instagram")return [hookLine+opener,"",product+".",[benefitLine,targetLine,priceLine].filter(Boolean).join(" "),"",cta,"Link di bio.",tags].filter(x=>x!=="").join("\n");
+  let x=hookLine+product+". "+[benefitLine,priceLine].filter(Boolean).join(" ")+" "+(link||"")+" "+tags;
+  return x.length>280?x.slice(0,277).trim()+"...":x;
+}
+function formData(){
+  return{product:$("#product").value.trim(),price:$("#price").value.trim(),link:$("#link").value.trim(),
+  benefit:$("#benefit").value.trim(),target:$("#target").value.trim(),category:$("#category").value,hook:$("#hook").value.trim(),tone};
+}
+async function generate(){
+  const data=formData(),err=$("#formError");
+  const chosen=$$("#platforms input:checked").map(i=>i.value);
+  if(data.product.length<3){err.textContent="Isi nama dan info produk dulu.";err.style.display="block";$("#product").focus();return}
+  if(!chosen.length){err.textContent="Pilih sekurang kurangnya satu platform.";err.style.display="block";return}
+  err.style.display="none";
+  localStorage.setItem("ayatlaku_form",JSON.stringify(data));
+  $("#results").innerHTML='<div class="skeleton" aria-label="Sedang jana"></div>';
+  $("#genBtn").disabled=true;$("#genBtn").textContent="Sedang jana...";
+  let posts=null,usedAI=false;
+  const worker=settings().worker;
+  if(worker){
     try{
-      var res=await fetch("https://openrouter.ai/api/v1/images",{
-        method:"POST",headers:openRouterHeaders(),signal:ctrl.signal,
-        body:JSON.stringify(body)
-      });
-      if(!res.ok)throw await apiError(res,"image");
-      var data=await res.json();
-      var item=(data.data&&data.data[0])||{};
-      var url=item.b64_json
-        ?"data:"+mimeFromB64(item.b64_json)+";base64,"+item.b64_json
-        :(item.url||(item.image_url&&item.image_url.url)||"");
-      if(!url)throw new Error("Respons AI tidak mengandungi gambar. Cuba prompt lain atau model gambar lain.");
-      aiResultUrl=url;
-      var out=$("aiImgResult");
-      out.src=url;out.classList.remove("hidden");
-      $("aiImgActions").classList.remove("hidden");
-      var cost=data.usage&&typeof data.usage.cost==="number"?data.usage.cost:null;
-      setAiImgMsg(cost!==null
-        ?"Siap. Kos gambar ini pada akaun OpenRouter kau: $"+cost.toFixed(4)+"."
-        :"Siap. Penggunaan ditolak dari akaun OpenRouter kau.");
-      out.scrollIntoView({behavior:"smooth",block:"center"});
-    }catch(e){
-      if(e.name==="AbortError")setAiImgMsg("Jana gambar mengambil masa terlalu lama. Cuba lagi.",true);
-      else if(e instanceof TypeError)setAiImgMsg("Tidak dapat hubungi OpenRouter. Semak sambungan internet kau.",true);
-      else setAiImgMsg("Gagal jana gambar: "+e.message,true);
-    }finally{
-      clearTimeout(timer);btn.disabled=false;renderAiImgButton();
-    }
-  };
-  $("aiImgDownload").onclick=function(){
-    if(!aiResultUrl)return;
-    var ext=aiResultUrl.indexOf("data:image/png")===0?"png"
-      :aiResultUrl.indexOf("data:image/webp")===0?"webp":"jpg";
-    var a=document.createElement("a");
-    a.href=aiResultUrl;a.download="ayatlaku-gambar-ai."+ext;
-    document.body.appendChild(a);a.click();a.remove();
-  };
-  $("aiImgUse").onclick=function(){
-    if(!aiResultUrl)return;
-    var im=new Image();
-    im.onload=function(){
-      img=im;$("ctl").classList.remove("hidden");
-      cv.style.display="block";$("dl").classList.remove("hidden");render();
-      renderAiImgButton();
-      setAiImgMsg("Gambar AI dimasukkan ke editor manual. Kau boleh crop, tambah lencana harga, atau edit lagi dengan prompt baharu.");
-      cv.scrollIntoView({behavior:"smooth",block:"center"});
+      const r=await fetch(worker,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||!j.posts)throw new Error(j.error||"Worker gagal");
+      posts=j.posts;usedAI=true;
+    }catch(e){toast("Worker AI gagal, guna mod asas tempatan")}
+  }
+  if(!posts){await new Promise(r=>setTimeout(r,550));posts={};chosen.forEach(p=>posts[p]=generateLocal(data,p,seed))}
+  else chosen.forEach(p=>{if(!posts[p])posts[p]=generateLocal(data,p,seed)});
+  lastResults=chosen.map(p=>({platform:p,text:posts[p]}));
+  renderResults(usedAI);
+  $("#genBtn").disabled=false;$("#genBtn").textContent="Jana posting";
+  $("#regenBtn").style.display="block";
+}
+function intentUrl(platform,text,link){
+  const t=encodeURIComponent(text);
+  if(platform==="threads")return "https://www.threads.net/intent/post?text="+t;
+  if(platform==="x")return "https://twitter.com/intent/tweet?text="+t;
+  if(platform==="facebook")return "https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link||"https://www.facebook.com")+"&quote="+t;
+  return null;
+}
+function renderResults(usedAI){
+  const box=$("#results");box.innerHTML="";
+  const note=document.createElement("p");note.className="hint";
+  note.textContent=usedAI?"Hasil dari Worker AI kau. Semak sebelum post.":"Hasil mod asas tempatan, bukan AI. Edit ikut suara akaun kau sebelum post.";
+  box.appendChild(note);
+  lastResults.forEach((item,idx)=>{
+    const label=(PLATFORMS.find(p=>p[0]===item.platform)||[])[1]||item.platform;
+    const card=document.createElement("article");card.className="card result";card.style.marginTop="14px";
+    card.innerHTML='<div class="meta"><span class="badge">'+label+'</span><span class="count"></span></div>';
+    const ta=document.createElement("textarea");ta.value=item.text;ta.setAttribute("aria-label","Ayat "+label);
+    const count=card.querySelector(".count");
+    const upd=()=>{item.text=ta.value;count.textContent=ta.value.length+" aksara"};
+    ta.oninput=upd;upd();card.appendChild(ta);
+    const actions=document.createElement("div");actions.className="actions";
+    const mk=(txt,fn,cls)=>{const b=document.createElement("button");b.type="button";b.className="btn small "+(cls||"secondary");b.textContent=txt;b.onclick=fn;actions.appendChild(b);return b};
+    mk("Salin",async()=>{await navigator.clipboard.writeText(ta.value);toast("Ayat "+label+" disalin")});
+    const url=intentUrl(item.platform,ta.value,formData().link);
+    if(url)mk("Post ke "+label,()=>window.open(intentUrl(item.platform,ta.value,formData().link),"_blank","noopener"),"");
+    else mk("Kongsi",async()=>{
+      if(navigator.share)await navigator.share({text:ta.value}).catch(()=>{});
+      else{await navigator.clipboard.writeText(ta.value);toast("Disalin, tampal dalam "+label)}
+    },"");
+    mk("Simpan draf",()=>{saveDraft(item.platform,ta.value,null);toast("Masuk draf")});
+    const sched=document.createElement("div");sched.className="schedule";
+    sched.innerHTML='<input type="datetime-local" aria-label="Masa jadual">';
+    const confirm=document.createElement("button");confirm.type="button";confirm.className="btn small";confirm.textContent="Sahkan jadual";
+    confirm.onclick=()=>{
+      const v=sched.querySelector("input").value;
+      if(!v){toast("Pilih tarikh dan masa dulu");return}
+      saveDraft(item.platform,ta.value,new Date(v).toISOString());toast("Dijadualkan dalam draf");
     };
-    im.onerror=function(){setAiImgMsg("Gambar AI tidak dapat dimasukkan ke editor. Simpan gambar itu dahulu.",true)};
-    im.src=aiResultUrl;
-  };
-  renderAiImgButton();
-})();
-
-/* ---------- pasang PWA ---------- */
-var installPrompt=null;
-window.addEventListener("beforeinstallprompt",function(e){
-  e.preventDefault();installPrompt=e;
-  $("installRow").classList.remove("hidden");
-});
-$("installBtn").onclick=async function(){
-  if(!installPrompt)return;
-  installPrompt.prompt();
-  await installPrompt.userChoice;
-  installPrompt=null;
-  $("installRow").classList.add("hidden");
+    sched.appendChild(confirm);
+    mk("Jadualkan",()=>sched.classList.toggle("open"));
+    card.appendChild(actions);card.appendChild(sched);box.appendChild(card);
+  });
+}
+$("#genForm").addEventListener("submit",e=>{e.preventDefault();seed++;generate()});
+$("#regenBtn").onclick=()=>{seed+=3;generate()};
+$("#exampleBtn").onclick=()=>{
+  $("#product").value="Kipas mini USB, 3 kelajuan, bateri tahan 6 jam, boleh lipat masuk beg";
+  $("#price").value="RM19.90";$("#benefit").value="Senang bawa, tak makan ruang";
+  $("#target").value="student, ibu bekerja dan kaki travel";$("#category").value="Gajet";
+  toast("Contoh diisi, tekan Jana posting");
 };
-if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){
-  window.addEventListener("load",function(){
-    navigator.serviceWorker.register("sw.js").catch(function(){});
+
+/* drafts */
+const getDrafts=()=>{try{return JSON.parse(localStorage.getItem("ayatlaku_drafts")||"[]")}catch{return[]}};
+const setDrafts=d=>localStorage.setItem("ayatlaku_drafts",JSON.stringify(d));
+function saveDraft(platform,text,scheduledAt){
+  const d=getDrafts();
+  d.unshift({id:Date.now()+"-"+Math.random().toString(16).slice(2),platform,text,scheduledAt,status:scheduledAt?"berjadual":"draf",createdAt:new Date().toISOString(),form:formData()});
+  setDrafts(d);
+}
+function buildFilters(){
+  const f=$("#draftFilters");f.innerHTML="";
+  [["semua","Semua"],["draf","Draf"],["berjadual","Berjadual"],["selesai","Selesai"]].forEach(([id,label])=>{
+    const b=document.createElement("button");b.type="button";b.className="chip"+(draftFilter===id?" active":"");b.textContent=label;
+    b.onclick=()=>{draftFilter=id;buildFilters();renderDrafts()};f.appendChild(b);
+  });
+}
+function renderDrafts(){
+  const q=($("#draftSearch").value||"").toLowerCase();
+  let list=getDrafts().filter(d=>(draftFilter==="semua"||d.status===draftFilter)&&d.text.toLowerCase().includes(q));
+  const box=$("#draftList");box.innerHTML="";
+  if(!list.length){box.innerHTML='<div class="empty"><h3>Tiada draf di sini</h3><p>Jana posting, lepas tu simpan atau jadualkan. Dia akan muncul di sini.</p></div>';return}
+  list.forEach(d=>{
+    const label=(PLATFORMS.find(p=>p[0]===d.platform)||[])[1]||d.platform;
+    const overdue=d.status==="berjadual"&&d.scheduledAt&&new Date(d.scheduledAt)<new Date();
+    const when=d.scheduledAt?new Date(d.scheduledAt).toLocaleString("ms-MY",{dateStyle:"medium",timeStyle:"short"}):"";
+    const card=document.createElement("article");card.className="card draft";
+    card.innerHTML='<div class="meta"><span class="badge '+(overdue?"warn":d.status==="selesai"?"done":"")+'">'+label+" · "+(overdue?"Dah sampai masa":d.status)+'</span><span class="count">'+esc(when)+'</span></div><p>'+esc(d.text)+'</p>';
+    const actions=document.createElement("div");actions.className="actions";
+    const mk=(txt,fn,cls)=>{const b=document.createElement("button");b.type="button";b.className="btn small "+(cls||"secondary");b.textContent=txt;b.onclick=fn;actions.appendChild(b)};
+    mk("Salin",async()=>{await navigator.clipboard.writeText(d.text);toast("Draf disalin")});
+    mk("Edit di Jana",()=>{
+      if(d.form){["product","price","link","benefit","target","hook"].forEach(k=>{$("#"+k).value=d.form[k]||""});$("#category").value=d.form.category||"Umum"}
+      show("jana");toast("Info produk dimuatkan semula");
+    });
+    if(d.status!=="selesai")mk("Tandakan selesai",()=>{const all=getDrafts();const x=all.find(y=>y.id===d.id);if(x)x.status="selesai";setDrafts(all);renderDrafts()});
+    mk("Padam",()=>{if(confirm("Padam draf ini?")){setDrafts(getDrafts().filter(y=>y.id!==d.id));renderDrafts();toast("Draf dipadam")}},"danger");
+    card.appendChild(actions);box.appendChild(card);
+  });
+}
+$("#draftSearch").addEventListener("input",renderDrafts);
+
+/* ideas */
+const IDEAS=[
+["Gaji masuk","Orang tengah ada bajet, tekankan nilai dan kegunaan harian.","Sempena gaji masuk ni"],
+["Sale berganda 1.1 hingga 12.12","Hook tarikh sale, tapi jangan reka diskaun yang tiada.","Sempena sale berganda ni"],
+["Ramadan","Fokus persiapan sahur, berbuka dan rutin yang lebih senang.","Persiapan Ramadan ni"],
+["Raya","Rumah, dapur, penampilan dan hadiah untuk keluarga.","Nak dekat Raya ni"],
+["Kembali ke sekolah","Barang student, beg, alat tulis dan rutin pagi.","Musim kembali ke sekolah ni"],
+["Musim hujan","Masalah basah, lembap, jemuran dan perjalanan harian.","Musim hujan sekarang ni"],
+["Hujung bulan","Ayat jujur, harga jelas, elak overclaim.","Hujung bulan pun masih boleh jimat"],
+["Travel dan cuti","Ringan, jimat ruang, senang bawa dalam beg.","Yang suka travel tu, tengok ni"],
+["Payday Shopee / TikTok","Ingatkan semak baucar dalam app, jangan janji baucar tertentu.","Payday sale dah dekat"]
+];
+function buildIdeas(){
+  const box=$("#ideas");box.innerHTML="";
+  IDEAS.forEach(([title,desc,hook])=>{
+    const b=document.createElement("button");b.type="button";b.className="idea";
+    b.innerHTML="<h3>"+esc(title)+"</h3><p>"+esc(desc)+"</p><p><strong>Hook:</strong> "+esc(hook)+"</p>";
+    b.onclick=()=>{$("#hook").value=hook;show("jana");$("#product").focus();toast("Hook idea dimasukkan")};
+    box.appendChild(b);
   });
 }
 
-/* ---------- mula ---------- */
-loadSettings();
-$("providerSel").value=ai.provider;
-$("presetSel").value=ai.preset;
-$("customModel").value=ai.custom;
-$("claudeModel").value=ai.claudeModel;
-$("rememberChk").checked=ai.remember;
-$("customBox").classList.toggle("hidden",ai.preset!=="custom");
-$("aiImgModel").value=ai.imgPreset;
-$("aiImgCustom").value=ai.imgCustom;
-$("aiImgCustomBox").classList.toggle("hidden",ai.imgPreset!=="custom");
-$("claudeModelBox").classList.toggle("hidden",ai.provider!=="claude");
-renderAi();
-restoreDraft();
-handleOAuthCallback();
-})();
+/* editor */
+let editorImg=null;
+function drawEditor(){
+  const c=$("#canvas"),ctx=c.getContext("2d");
+  const ratio=$("#edRatio").value;
+  const [w,h]=ratio==="1:1"?[1080,1080]:ratio==="4:5"?[1080,1350]:[1080,1920];
+  c.width=w;c.height=h;
+  ctx.fillStyle="#0f766e";ctx.fillRect(0,0,w,h);
+  if(editorImg){
+    const scale=Math.max(w/editorImg.width,h/editorImg.height);
+    const dw=editorImg.width*scale,dh=editorImg.height*scale;
+    ctx.drawImage(editorImg,(w-dw)/2,(h-dh)/2,dw,dh);
+  }
+  const title=$("#edTitle").value.trim(),price=$("#edPrice").value.trim();
+  if(title||price){
+    const size=Number($("#edSize").value)*2;
+    const bandH=size*(price?2.5:1.7);
+    const pos=$("#edPos").value;
+    const y=pos==="top"?0:pos==="center"?(h-bandH)/2:h-bandH;
+    ctx.fillStyle="rgba(10,18,16,.72)";ctx.fillRect(0,y,w,bandH);
+    ctx.textAlign="center";ctx.fillStyle="#fff";
+    ctx.font="800 "+size+"px Inter, system-ui, sans-serif";
+    ctx.fillText(title||price,w/2,y+size*1.15,w-90);
+    if(title&&price){ctx.fillStyle="#fbbf24";ctx.font="800 "+(size*.82)+"px Inter, system-ui, sans-serif";ctx.fillText(price,w/2,y+size*2.15,w-90)}
+  }
+}
+$("#imgFile").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();img.onload=()=>{editorImg=img;drawEditor();URL.revokeObjectURL(img.src)};
+  img.src=URL.createObjectURL(f);
+});
+["edTitle","edPrice","edRatio","edPos","edSize"].forEach(id=>$("#"+id).addEventListener("input",drawEditor));
+$("#downloadImg").onclick=()=>{
+  drawEditor();
+  const a=document.createElement("a");a.download="ayatlaku-gambar.png";a.href=$("#canvas").toDataURL("image/png");a.click();
+  toast("PNG dimuat turun");
+};
+
+/* settings */
+$("#saveSettings").onclick=()=>{
+  localStorage.setItem("ayatlaku_theme",$("#themeSel").value);
+  tone=$("#defaultTone").value;localStorage.setItem("ayatlaku_tone",tone);
+  localStorage.setItem("ayatlaku_worker",$("#workerUrl").value.trim());
+  applyTheme();buildControls();toast("Tetapan disimpan");
+};
+$("#clearData").onclick=()=>{
+  if(!confirm("Padam semua draf dan tetapan AyatLaku dalam browser ini?"))return;
+  Object.keys(localStorage).filter(k=>k.startsWith("ayatlaku_")).forEach(k=>localStorage.removeItem(k));
+  location.reload();
+};
+
+/* init */
+buildNav();buildControls();buildIdeas();buildFilters();applyTheme();show("jana");drawEditor();
+try{
+  const saved=JSON.parse(localStorage.getItem("ayatlaku_form")||"null");
+  if(saved){["product","price","link","benefit","target","hook"].forEach(k=>{$("#"+k).value=saved[k]||""});if(saved.category)$("#category").value=saved.category}
+}catch{}
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
 </script>
 </body>
 </html>

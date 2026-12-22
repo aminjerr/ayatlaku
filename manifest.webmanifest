@@ -1,0 +1,32 @@
+{
+  "name": "AyatLaku: Penjana Posting Jualan",
+  "short_name": "AyatLaku",
+  "description": "Paste maklumat produk, dapat 4 posting jualan sekali gus. Mod AI guna akaun AI kau sendiri.",
+  "lang": "ms",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fafaf8",
+  "theme_color": "#ee4d2d",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # AUDIT — AyatLaku Redesign v3.0 (22 Dis 2026)
 
+## v3.16 — Warna atas sewarna, buang butang Idea, notch iPhone (frontend sahaja, Worker 2.18 kekal)
+
+- Header telefon (topbar) jadi warna solid `--top` ikut tema, sama tepat dengan `theme-color` bar status untuk mod Cerah dan Gelap. Gradient kekal pada hero dan sidebar desktop sahaja. Meta awal dalam head ikut tema tersimpan elak flash.
+- Butang Idea terapung dibuang terus (HTML, CSS, JS heret, kunci localStorage). Idea Kandungan masih boleh dibuka dari Dashboard (butang Cari idea kandungan + Idea dicadangkan) dan sidebar desktop.
+- Notch iPhone dilengkapkan: `viewport-fit=cover` dan safe-area atas/bawah sedia ada, tambah meta Apple (`apple-mobile-web-app-capable`, `black-translucent`, tajuk app) dan safe-area kiri/kanan untuk landscape. Header penuh sampai bawah notch, kandungan tak tertindih.
+- Cache service worker `ayatlaku-v3.16`.
+
 ## v3.15 — Tema warna + Paparan boleh minimize (frontend sahaja, Worker 2.18 kekal)
 
 - 7 tema warna dalam kad Paparan: lalai **Seri Indigo** (unisex, indigo-violet dengan sentuhan rose dan aksen amber), Lembut (Rose Milk, Lavender, Matcha Cream), Tegas (Midnight Navy, Carbon Amber, Espresso Gold). Peach Sorbet dan Racing Emerald dibuang.

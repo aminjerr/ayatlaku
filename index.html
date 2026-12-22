@@ -7,7 +7,8 @@
 <meta name="description" content="Info produk masuk, ayat posting keluar. Jana posting produk untuk seller dan affiliate Malaysia.">
 <meta name="theme-color" content="#0f766e">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="shortcut icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -23,7 +24,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
 .logo{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.03em;font-size:22px}
-.mark{width:40px;height:40px;border-radius:12px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:22px}
+.mark{width:42px;height:42px;border-radius:12px;background:var(--teal);overflow:hidden;flex:0 0 auto}.mark img{width:100%;height:100%;object-fit:cover;display:block}
 [data-theme="dark"] .mark{color:#06231f}
 .tag{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0}
 nav.desktop{display:none;gap:6px}
@@ -75,10 +76,9 @@ textarea{resize:vertical}
 table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--muted)}
 .toolbar{display:grid;gap:10px;margin:16px 0}
 .draft p{white-space:pre-wrap;color:var(--muted);margin:8px 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-canvas{width:100%;max-height:560px;object-fit:contain;background:var(--surface2);border-radius:14px;border:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 17px;border-radius:999px;font-weight:800;opacity:0;pointer-events:none;transition:.22s;z-index:50;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-nav.mobile{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav.mobile{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 nav.mobile button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;padding:8px 2px;border-radius:12px;min-height:52px}
 nav.mobile button span{display:block;font-size:19px;line-height:1.1}
 nav.mobile button.active{color:var(--teal);background:var(--surface2)}
@@ -98,7 +98,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="logo"><div class="mark">A</div><div>AyatLaku<div class="tag">Info produk masuk, ayat posting keluar</div></div></div>
+  <div class="logo"><div class="mark"><img src="icon-192.png" alt="Logo AyatLaku"></div><div>AyatLaku<div class="tag">Info produk masuk, ayat posting keluar</div></div></div>
   <nav class="desktop" aria-label="Navigasi utama"></nav>
   <button class="iconbtn" id="themeQuick" aria-label="Tukar tema">◐</button>
 </div></header>
@@ -182,45 +182,23 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
   <div id="draftList" class="grid" style="grid-template-columns:1fr;margin-top:0"></div>
 </section>
 
-<!-- EDITOR -->
-<section class="view" id="view-editor">
-  <h2>Editor gambar</h2><p class="lead">Letak nama produk dan harga atas gambar, lepas tu muat turun PNG.</p>
-  <div class="grid">
-    <div class="card">
-      <label for="imgFile">Gambar produk</label><input id="imgFile" type="file" accept="image/*">
-      <label for="edTitle">Teks utama</label><input id="edTitle" placeholder="Kipas Mini USB">
-      <label for="edPrice">Teks kedua <span class="hint">(pilihan)</span></label><input id="edPrice" placeholder="RM19.90">
-      <div class="two">
-        <div><label for="edRatio">Saiz</label><select id="edRatio"><option value="1:1">1:1 Post</option><option value="4:5">4:5 Feed</option><option value="9:16">9:16 Story / Reels</option></select></div>
-        <div><label for="edPos">Kedudukan teks</label><select id="edPos"><option value="bottom">Bawah</option><option value="top">Atas</option><option value="center">Tengah</option></select></div>
-      </div>
-      <label for="edSize">Saiz teks</label><input id="edSize" type="range" min="28" max="84" value="52">
-      <button class="btn" id="downloadImg" type="button">Muat turun PNG</button>
-    </div>
-    <div class="card"><canvas id="canvas" width="1080" height="1080" aria-label="Pratonton gambar"></canvas>
-    <p class="hint">Belum upload gambar pun boleh, latar kosong akan digunakan.</p></div>
-  </div>
-</section>
-
 <!-- TETAPAN -->
 <section class="view" id="view-tetapan">
-  <h2>Tetapan</h2><p class="lead">Tema, nada asal dan sambungan enjin AI.</p>
+  <h2>Tetapan</h2><p class="lead">Tema dan nada asal. Enjin AI disambung automatik.</p>
   <div class="card" style="margin-top:18px;max-width:760px">
     <label for="themeSel">Tema</label>
     <select id="themeSel"><option value="system">Ikut sistem</option><option value="light">Cerah</option><option value="dark">Gelap</option></select>
     <label for="defaultTone">Nada asal</label><select id="defaultTone"></select>
-    <label for="workerUrl">URL Worker AI <span class="hint">(pilihan)</span></label>
-    <input id="workerUrl" type="url" placeholder="https://ayatlaku-api.subdomain.workers.dev/generate">
-    <p class="hint">Jangan letak API key dalam app ini. Key duduk dalam Worker sahaja. URL mesti berakhir dengan /generate, fungsi Kesan produk guna endpoint /detect pada Worker yang sama. Jika URL kosong, AyatLaku guna mod asas tempatan dan auto detect tidak berjalan.</p>
     <button class="btn" id="saveSettings" type="button">Simpan tetapan</button>
     <button class="btn danger" id="clearData" type="button">Padam semua draf dan tetapan</button>
     <h3 style="margin-top:26px">Pasang sebagai app</h3>
-    <p class="hint"><strong>Android Chrome:</strong> menu tiga titik, pilih Install app atau Add to Home screen.<br>
+    <button class="btn secondary" id="installBtn" type="button" hidden>Pasang AyatLaku</button>
+    <p class="hint" id="installHint">Icon logo AyatLaku akan muncul di home screen. <strong>Android Chrome:</strong> menu tiga titik, pilih Install app atau Add to Home screen.<br>
     <strong>iPhone Safari:</strong> butang Share, pilih Add to Home Screen.</p>
   </div>
 </section>
 
-<footer>AyatLaku v2.5.2. Semak stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
+<footer>AyatLaku v2.6.0. Semak stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
 </main>
 
 <nav class="mobile" aria-label="Navigasi mudah alih"></nav>
@@ -231,12 +209,16 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const TONES=["Santai","Soft-sell","Storytelling","Hard-sell","Viral","Formal"];
 const PLATFORMS=[["facebook","Facebook"],["tiktok","TikTok"],["threads","Threads"],["instagram","Instagram"],["x","X"]];
-const VIEWS=[["jana","✎","Jana"],["idea","◐","Idea"],["draf","▤","Draf"],["editor","▦","Editor"],["tetapan","⚙","Tetapan"]];
+const VIEWS=[["jana","✎","Jana"],["idea","◐","Idea"],["draf","▤","Draf"],["tetapan","⚙","Tetapan"]];
+const WORKER_BASE="https://ayatlaku.mynjer.workers.dev";
+const WORKER_GENERATE=WORKER_BASE+"/generate";
+const WORKER_DETECT=WORKER_BASE+"/detect";
+localStorage.removeItem("ayatlaku_worker");
 let tone=localStorage.getItem("ayatlaku_tone")||"Soft-sell";
 if(!TONES.includes(tone))tone="Soft-sell";
 let seed=0, lastResults=[], draftFilter="semua";
 let socialParts=Math.min(4,Math.max(1,Number(localStorage.getItem("ayatlaku_social_parts"))||3));
-const settings=()=>({theme:localStorage.getItem("ayatlaku_theme")||"system",worker:localStorage.getItem("ayatlaku_worker")||""});
+const settings=()=>({theme:localStorage.getItem("ayatlaku_theme")||"system"});
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
@@ -289,8 +271,7 @@ function buildControls(){
     sp.appendChild(b);
   });
   $("#defaultTone").innerHTML=TONES.map(x=>'<option'+(x===tone?" selected":"")+'>'+x+"</option>").join("");
-  $("#workerUrl").value=settings().worker;
-  $("#engineNote").textContent=settings().worker?"Enjin: Worker AI yang kau sambungkan. Jika gagal, app jatuh ke mod asas tempatan.":"Enjin: mod asas tempatan. Sambung Worker AI dalam Tetapan untuk ayat AI sebenar.";
+  $("#engineNote").textContent="Enjin AI disambung automatik. Jika Worker gagal, app guna mod asas tempatan dan tunjuk sebab dia.";
 }
 
 /* local generator */
@@ -383,11 +364,27 @@ function formData(){
 
 /* auto detect produk dari link */
 let detectTimer=null,lastDetectedLink="",detecting=false;
-function detectEndpoint(){
-  const worker=settings().worker.trim();
-  if(!worker)return "";
-  if(/\/generate\/?$/.test(worker))return worker.replace(/\/generate\/?$/,"/detect");
-  return worker.replace(/\/$/,"")+"/detect";
+async function fetchJsonWithRetry(url,payload,attempts){
+  let lastError=null;
+  for(let attempt=1;attempt<=(attempts||2);attempt++){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),90000);
+    try{
+      const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:controller.signal});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){
+        const e=new Error(j.error||("Worker jawab HTTP "+r.status));
+        e.status=r.status;throw e;
+      }
+      return j;
+    }catch(e){
+      lastError=e&&e.name==="AbortError"?new Error("Worker ambil masa terlalu lama. Cuba lagi."):e;
+      const retryable=!lastError.status||lastError.status>=500;
+      if(attempt===(attempts||2)||!retryable)break;
+      await new Promise(resolve=>setTimeout(resolve,1200));
+    }finally{clearTimeout(timer)}
+  }
+  throw lastError||new Error("Worker tidak dapat dihubungi.");
 }
 function setDetectStatus(html,image){
   const box=$("#detectStatus"),img=$("#detectImg");
@@ -409,22 +406,16 @@ async function detectProduct(force){
     if(force)setDetectStatus("<strong>Link mesti bermula https://</strong>");
     return;
   }
-  const endpoint=detectEndpoint();
-  if(!endpoint){
-    setDetectStatus("<strong>Worker AI belum disambung.</strong> Pergi Tetapan dan simpan URL Worker yang berakhir dengan /generate dulu, baru auto detect boleh jalan.");
-    return;
-  }
   detecting=true;
   const btn=$("#detectBtn");
   btn.disabled=true;btn.textContent="Mengesan...";
   setDetectStatus("<strong>Sedang baca link produk...</strong> Sekejap, tengah ambil nama dan info produk.");
   try{
-    const r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({link})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||!j.detected)throw new Error(j.error||"Auto detect gagal.");
+    const j=await fetchJsonWithRetry(WORKER_DETECT,{link},2);
+    if(!j.detected)throw new Error(j.error||"Auto detect gagal.");
     const d=j.detected;
     if(!d.product||/^(shopee|lazada|tiktok shop)( malaysia| singapore| indonesia| thailand| philippines| vietnam)?$/i.test(String(d.product).trim())){
-      throw new Error("Worker bagi page umum marketplace, bukan produk. Update Worker ke v2.1 atau paste link penuh yang ada nama produk dalam URL.");
+      throw new Error("Worker bagi page umum marketplace, bukan produk. Paste link penuh yang ada nama produk dalam URL.");
     }
     lastDetectedLink=link;
     if(d.product)$("#product").value=d.product;
@@ -457,17 +448,26 @@ async function generate(){
   localStorage.setItem("ayatlaku_form",JSON.stringify(data));
   $("#results").innerHTML='<div class="skeleton" aria-label="Sedang jana"></div>';
   $("#genBtn").disabled=true;$("#genBtn").textContent="Sedang jana...";
-  let posts=null,usedAI=false,engineLabel="";
-  const worker=settings().worker;
-  if(worker){
-    try{
-      const r=await fetch(worker,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-      const j=await r.json().catch(()=>({}));
-      if(!r.ok||!j.posts)throw new Error(j.error||"Worker gagal");
-      posts=j.posts;usedAI=true;engineLabel=j.engine?(j.engine.provider==="gemini"?"Gemini ("+j.engine.model+")":"Workers AI backup"):"Worker AI";
-    }catch(e){toast("Worker AI gagal, guna mod asas tempatan")}
+  let posts=null,usedAI=false,engineLabel="",workerError="";
+  try{
+    const j=await fetchJsonWithRetry(WORKER_GENERATE,data,2);
+    if(!j.posts||typeof j.posts!=="object")throw new Error("Worker pulangkan respons tanpa posts.");
+    const valid=chosen.filter(p=>typeof j.posts[p]==="string"&&j.posts[p].trim());
+    if(!valid.length)throw new Error("Worker pulangkan ayat kosong.");
+    posts=j.posts;usedAI=true;
+    engineLabel=j.engine?(j.engine.provider==="gemini"?"Gemini ("+j.engine.model+")":"Workers AI backup"):"Worker AI";
+    const missing=chosen.filter(p=>!valid.includes(p));
+    if(missing.length)engineLabel+=" + mod tempatan untuk "+missing.join(", ");
+    $("#engineNote").textContent="Enjin AI disambung automatik. Jika Worker gagal, app guna mod asas tempatan dan tunjuk sebab dia.";
+  }catch(e){
+    workerError=(e&&e.message)?e.message:"Worker tidak dapat dihubungi.";
+    toast("Worker AI gagal, guna mod asas tempatan");
+    $("#engineNote").textContent="Worker AI gagal: "+workerError+" Hasil bawah guna mod asas tempatan.";
   }
-  if(!posts){await new Promise(r=>setTimeout(r,550));posts={};chosen.forEach(p=>posts[p]=generateLocal(data,p,seed))}
+  if(!posts){
+    await new Promise(r=>setTimeout(r,550));posts={};chosen.forEach(p=>posts[p]=generateLocal(data,p,seed));
+    engineLabel="Mod asas tempatan sebab Worker AI gagal: "+workerError;
+  }
   else chosen.forEach(p=>{if(!posts[p])posts[p]=generateLocal(data,p,seed)});
   lastResults=chosen.map(p=>({platform:p,text:posts[p]}));
   renderResults(usedAI,engineLabel);
@@ -556,7 +556,7 @@ function openThreadsChain(parts,index){
 function renderResults(usedAI,engineLabel){
   const box=$("#results");box.innerHTML="";
   const note=document.createElement("p");note.className="hint";
-  note.textContent=usedAI?"Hasil dari "+(engineLabel||"Worker AI")+". Semak sebelum post.":"Hasil mod asas tempatan, bukan AI. Edit ikut suara akaun kau sebelum post.";
+  note.textContent=usedAI?"Hasil dari "+(engineLabel||"Worker AI")+". Semak sebelum post.":(engineLabel||"Hasil mod asas tempatan, bukan AI.")+" Edit ikut suara akaun kau sebelum post.";
   box.appendChild(note);
   lastResults.forEach((item,idx)=>{
     const label=(PLATFORMS.find(p=>p[0]===item.platform)||[])[1]||item.platform;
@@ -740,49 +740,10 @@ function buildIdeas(){
   });
 }
 
-/* editor */
-let editorImg=null;
-function drawEditor(){
-  const c=$("#canvas"),ctx=c.getContext("2d");
-  const ratio=$("#edRatio").value;
-  const [w,h]=ratio==="1:1"?[1080,1080]:ratio==="4:5"?[1080,1350]:[1080,1920];
-  c.width=w;c.height=h;
-  ctx.fillStyle="#0f766e";ctx.fillRect(0,0,w,h);
-  if(editorImg){
-    const scale=Math.max(w/editorImg.width,h/editorImg.height);
-    const dw=editorImg.width*scale,dh=editorImg.height*scale;
-    ctx.drawImage(editorImg,(w-dw)/2,(h-dh)/2,dw,dh);
-  }
-  const title=$("#edTitle").value.trim(),price=$("#edPrice").value.trim();
-  if(title||price){
-    const size=Number($("#edSize").value)*2;
-    const bandH=size*(price?2.5:1.7);
-    const pos=$("#edPos").value;
-    const y=pos==="top"?0:pos==="center"?(h-bandH)/2:h-bandH;
-    ctx.fillStyle="rgba(10,18,16,.72)";ctx.fillRect(0,y,w,bandH);
-    ctx.textAlign="center";ctx.fillStyle="#fff";
-    ctx.font="800 "+size+"px Inter, system-ui, sans-serif";
-    ctx.fillText(title||price,w/2,y+size*1.15,w-90);
-    if(title&&price){ctx.fillStyle="#fbbf24";ctx.font="800 "+(size*.82)+"px Inter, system-ui, sans-serif";ctx.fillText(price,w/2,y+size*2.15,w-90)}
-  }
-}
-$("#imgFile").addEventListener("change",e=>{
-  const f=e.target.files[0];if(!f)return;
-  const img=new Image();img.onload=()=>{editorImg=img;drawEditor();URL.revokeObjectURL(img.src)};
-  img.src=URL.createObjectURL(f);
-});
-["edTitle","edPrice","edRatio","edPos","edSize"].forEach(id=>$("#"+id).addEventListener("input",drawEditor));
-$("#downloadImg").onclick=()=>{
-  drawEditor();
-  const a=document.createElement("a");a.download="ayatlaku-gambar.png";a.href=$("#canvas").toDataURL("image/png");a.click();
-  toast("PNG dimuat turun");
-};
-
 /* settings */
 $("#saveSettings").onclick=()=>{
   localStorage.setItem("ayatlaku_theme",$("#themeSel").value);
   tone=$("#defaultTone").value;localStorage.setItem("ayatlaku_tone",tone);
-  localStorage.setItem("ayatlaku_worker",$("#workerUrl").value.trim());
   applyTheme();buildControls();toast("Tetapan disimpan");
 };
 $("#clearData").onclick=()=>{
@@ -791,14 +752,32 @@ $("#clearData").onclick=()=>{
   location.reload();
 };
 
+/* pasang PWA */
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();deferredInstall=e;
+  const b=$("#installBtn");if(b)b.hidden=false;
+});
+window.addEventListener("appinstalled",()=>{
+  deferredInstall=null;
+  const b=$("#installBtn");if(b)b.hidden=true;
+  toast("AyatLaku dah dipasang");
+});
+$("#installBtn").onclick=async()=>{
+  if(!deferredInstall){toast("Guna menu browser untuk pasang AyatLaku");return}
+  deferredInstall.prompt();
+  await deferredInstall.userChoice.catch(()=>null);
+  deferredInstall=null;$("#installBtn").hidden=true;
+};
+
 /* init */
-buildNav();buildControls();buildIdeas();buildFilters();applyTheme();show("jana");drawEditor();
+buildNav();buildControls();buildIdeas();buildFilters();applyTheme();show("jana");
 try{
   const saved=JSON.parse(localStorage.getItem("ayatlaku_form")||"null");
   if(saved){["product","link","benefit","target","hook"].forEach(k=>{$("#"+k).value=saved[k]||""});$("#price").value="";if(saved.category)$("#category").value=saved.category;if(saved.socialParts){socialParts=Math.min(4,Math.max(1,Number(saved.socialParts)||3));buildControls()}}
 }catch{}
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
-  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  navigator.serviceWorker.register("sw.js").then(reg=>reg.update()).catch(()=>{});
 }
 </script>
 </body>

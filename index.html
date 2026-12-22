@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AyatLaku — Jana Posting Jualan dengan AI</title>
+<title>AyatLaku: Jana Posting Jualan dengan AI</title>
 <meta name="description" content="AyatLaku membantu seller dan affiliate Malaysia jana posting Facebook, TikTok, Threads, Instagram dan X dalam Bahasa Melayu.">
 <meta name="theme-color" content="#312E81">
 <script>try{var c=JSON.parse(localStorage.getItem("ayatlaku.v3.colorTheme"));if(["signature","rose","lavender","matcha","midnight","carbon","espresso"].includes(c))document.documentElement.dataset.color=c;var t=JSON.parse(localStorage.getItem("ayatlaku.v3.theme"));var TOPC={"signature": "#312E81", "rose": "#9D174D", "lavender": "#4C1D95", "matcha": "#24402B", "midnight": "#081A33", "carbon": "#111113", "espresso": "#241812"};var mc=document.querySelector('meta[name="theme-color"]');if(mc&&TOPC[document.documentElement.dataset.color])mc.content=TOPC[document.documentElement.dataset.color];document.documentElement.dataset.theme=(t==="dark"||((t==="system"||!t)&&matchMedia("(prefers-color-scheme: dark)").matches))?"dark":"light"}catch(e){}</script>
@@ -14,103 +14,101 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AyatLaku">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
---amber:#FFC400;--amber-dark:#F59E0B;--danger:#B42318;--ok:#12805C;--radius:22px;--radius-s:14px;--sidebar:248px;--top:#312E81;
---teal:#5B4BD6;--teal-dark:#4338CA;--teal-deep:#312E81;--ink:#211D33;--bg:#F6F4FB;--surface:#FFFFFF;--surface2:#ECE7F7;--muted:#6E6884;--line:#DED8EE;--input-bg:#FBFAFE;--active-bg:#ECE7F7;--pill-bg:#ECE7F7;--pill-ink:#4338CA;--summary-bg:rgba(109,40,217,.08);--shadow:0 10px 30px rgba(76,29,149,.12);--grad:linear-gradient(120deg,#312E81,#5B21B6 52%,#BE185D 125%);--btn-grad:linear-gradient(135deg,#4F46E5,#7C3AED 60%,#DB2777 130%);--focus:rgba(109,40,217,.18);
+--amber:#FFC400;--amber-dark:#F59E0B;--danger:#B42318;--ok:#12805C;--radius:16px;--radius-s:12px;--radius-xs:8px;--sidebar:248px;--top:#312E81;
+--accent:#5B4BD6;--accent-dark:#4338CA;--accent-deep:#312E81;--ink:#211D33;--bg:#F6F4FB;--surface:#FFFFFF;--surface2:#ECE7F7;--muted:#5B5570;--line:#DED8EE;--input-bg:#FBFAFE;--active-bg:#ECE7F7;--pill-bg:#ECE7F7;--pill-ink:#4338CA;--summary-bg:rgba(109,40,217,.08);--shadow:0 10px 30px rgba(76,29,149,.12);--primary:#4338CA;--focus:rgba(109,40,217,.18);
 }
 [data-theme="dark"]{
---teal:#A78BFA;--teal-dark:#C4B5FD;--teal-deep:#2C2650;--ink:#F1EEFF;--bg:#161329;--surface:#211C3D;--surface2:#2C2650;--muted:#B3ABD6;--line:#3A3465;--input-bg:#1B1736;--active-bg:#2C2650;--pill-bg:#EDE9FE;--pill-ink:#4338CA;--summary-bg:rgba(167,139,250,.12);--shadow:0 10px 30px rgba(0,0,0,.35);
+--accent:#A78BFA;--accent-dark:#C4B5FD;--accent-deep:#2C2650;--ink:#F1EEFF;--bg:#161329;--surface:#211C3D;--surface2:#2C2650;--muted:#B3ABD6;--line:#3A3465;--input-bg:#1B1736;--active-bg:#2C2650;--pill-bg:#EDE9FE;--pill-ink:#4338CA;--summary-bg:rgba(167,139,250,.12);--shadow:0 10px 30px rgba(0,0,0,.35);
 }
 [data-color="rose"]{
 --top:#9D174D;
---teal:#DB2777;--teal-dark:#BE185D;--teal-deep:#9D174D;--ink:#3D2430;--bg:#FFF6F8;--surface:#FFFFFF;--surface2:#FCE7F0;--muted:#8A6B78;--line:#F3D9E0;--input-bg:#FFF9FA;--active-bg:#FCE7F0;--pill-bg:#FCE7F0;--pill-ink:#BE185D;--summary-bg:rgba(219,39,119,.07);--shadow:0 10px 30px rgba(219,39,119,.13);--grad:linear-gradient(120deg,#BE185D,#EC4899 55%,#FB923C);--btn-grad:linear-gradient(135deg,#DB2777,#FB7185);--focus:rgba(219,39,119,.16);
+--accent:#DB2777;--accent-dark:#BE185D;--accent-deep:#9D174D;--ink:#3D2430;--bg:#FFF6F8;--surface:#FFFFFF;--surface2:#FCE7F0;--muted:#755463;--line:#F3D9E0;--input-bg:#FFF9FA;--active-bg:#FCE7F0;--pill-bg:#FCE7F0;--pill-ink:#BE185D;--summary-bg:rgba(219,39,119,.07);--shadow:0 10px 30px rgba(219,39,119,.13);--primary:#9D174D;--focus:rgba(219,39,119,.16);
 }
 [data-color="rose"][data-theme="dark"]{
---teal:#F9A8C9;--teal-dark:#FBCFE8;--teal-deep:#40222F;--ink:#FFF0F5;--bg:#221118;--surface:#311A24;--surface2:#40222F;--muted:#D8A7B8;--line:#4E2A3A;--input-bg:#2A151F;--active-bg:#40222F;--pill-bg:#FCE7F0;--pill-ink:#9D174D;--summary-bg:rgba(244,114,182,.12);--shadow:0 10px 30px rgba(0,0,0,.35);
+--accent:#F9A8C9;--accent-dark:#FBCFE8;--accent-deep:#40222F;--ink:#FFF0F5;--bg:#221118;--surface:#311A24;--surface2:#40222F;--muted:#D8A7B8;--line:#4E2A3A;--input-bg:#2A151F;--active-bg:#40222F;--pill-bg:#FCE7F0;--pill-ink:#9D174D;--summary-bg:rgba(244,114,182,.12);--shadow:0 10px 30px rgba(0,0,0,.35);
 }
 [data-color="lavender"]{
 --top:#4C1D95;
---teal:#7C3AED;--teal-dark:#6D28D9;--teal-deep:#4C1D95;--ink:#312244;--bg:#F7F3FF;--surface:#FFFFFF;--surface2:#EDE9FE;--muted:#7C6F96;--line:#E3D8FA;--input-bg:#FBFAFF;--active-bg:#EDE9FE;--pill-bg:#EDE9FE;--pill-ink:#6D28D9;--summary-bg:rgba(124,58,237,.07);--shadow:0 10px 30px rgba(124,58,237,.13);--grad:linear-gradient(120deg,#6D28D9,#A855F7 55%,#EC4899);--btn-grad:linear-gradient(135deg,#7C3AED,#A855F7);--focus:rgba(124,58,237,.16);
+--accent:#7C3AED;--accent-dark:#6D28D9;--accent-deep:#4C1D95;--ink:#312244;--bg:#F7F3FF;--surface:#FFFFFF;--surface2:#EDE9FE;--muted:#665A80;--line:#E3D8FA;--input-bg:#FBFAFF;--active-bg:#EDE9FE;--pill-bg:#EDE9FE;--pill-ink:#6D28D9;--summary-bg:rgba(124,58,237,.07);--shadow:0 10px 30px rgba(124,58,237,.13);--primary:#6D28D9;--focus:rgba(124,58,237,.16);
 }
 [data-color="lavender"][data-theme="dark"]{
---teal:#C4B5FD;--teal-dark:#DDD6FE;--teal-deep:#372A5C;--ink:#F3EFFF;--bg:#1D1533;--surface:#2A1F47;--surface2:#372A5C;--muted:#BFA9E0;--line:#46356E;--input-bg:#241A40;--active-bg:#372A5C;--pill-bg:#EDE9FE;--pill-ink:#6D28D9;--summary-bg:rgba(192,132,252,.12);--shadow:0 10px 30px rgba(0,0,0,.35);
+--accent:#C4B5FD;--accent-dark:#DDD6FE;--accent-deep:#372A5C;--ink:#F3EFFF;--bg:#1D1533;--surface:#2A1F47;--surface2:#372A5C;--muted:#BFA9E0;--line:#46356E;--input-bg:#241A40;--active-bg:#372A5C;--pill-bg:#EDE9FE;--pill-ink:#6D28D9;--summary-bg:rgba(192,132,252,.12);--shadow:0 10px 30px rgba(0,0,0,.35);
 }
 [data-color="matcha"]{
 --top:#24402B;
---teal:#4C7A4F;--teal-dark:#386641;--teal-deep:#24402B;--ink:#263326;--bg:#F6F8F0;--surface:#FFFFFF;--surface2:#E6EFE0;--muted:#6B7D6B;--line:#DCE8D2;--input-bg:#FAFCF7;--active-bg:#E6EFE0;--pill-bg:#E6EFE0;--pill-ink:#386641;--summary-bg:rgba(56,102,65,.08);--shadow:0 10px 30px rgba(56,102,65,.13);--grad:linear-gradient(120deg,#386641,#6A994E 60%,#A7C957);--btn-grad:linear-gradient(135deg,#386641,#6A994E);--focus:rgba(56,102,65,.16);
+--accent:#4C7A4F;--accent-dark:#386641;--accent-deep:#24402B;--ink:#263326;--bg:#F6F8F0;--surface:#FFFFFF;--surface2:#E6EFE0;--muted:#526652;--line:#DCE8D2;--input-bg:#FAFCF7;--active-bg:#E6EFE0;--pill-bg:#E6EFE0;--pill-ink:#386641;--summary-bg:rgba(56,102,65,.08);--shadow:0 10px 30px rgba(56,102,65,.13);--primary:#386641;--focus:rgba(56,102,65,.16);
 }
 [data-color="matcha"][data-theme="dark"]{
---teal:#95D5B2;--teal-dark:#B7E4C7;--teal-deep:#29402F;--ink:#EEF6EC;--bg:#14201A;--surface:#1E2F24;--surface2:#29402F;--muted:#A9C2AC;--line:#35503C;--input-bg:#18271D;--active-bg:#29402F;--pill-bg:#E6EFE0;--pill-ink:#386641;--summary-bg:rgba(149,213,178,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
+--accent:#95D5B2;--accent-dark:#B7E4C7;--accent-deep:#29402F;--ink:#EEF6EC;--bg:#14201A;--surface:#1E2F24;--surface2:#29402F;--muted:#A9C2AC;--line:#35503C;--input-bg:#18271D;--active-bg:#29402F;--pill-bg:#E6EFE0;--pill-ink:#386641;--summary-bg:rgba(149,213,178,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
 }
 [data-color="midnight"]{
 --top:#081A33;
---teal:#123B6D;--teal-dark:#0B2A4F;--teal-deep:#081A33;--ink:#101828;--bg:#EEF2F7;--surface:#FFFFFF;--surface2:#DCE6F2;--muted:#5B6B82;--line:#CBD8E8;--input-bg:#F8FAFC;--active-bg:#DCE6F2;--pill-bg:#DCE6F2;--pill-ink:#0B2A4F;--summary-bg:rgba(18,59,109,.08);--shadow:0 10px 30px rgba(18,59,109,.14);--grad:linear-gradient(120deg,#081A33,#123B6D 58%,#0284C7);--btn-grad:linear-gradient(135deg,#123B6D,#2563EB);--focus:rgba(18,59,109,.16);
+--accent:#123B6D;--accent-dark:#0B2A4F;--accent-deep:#081A33;--ink:#101828;--bg:#EEF2F7;--surface:#FFFFFF;--surface2:#DCE6F2;--muted:#4E6076;--line:#CBD8E8;--input-bg:#F8FAFC;--active-bg:#DCE6F2;--pill-bg:#DCE6F2;--pill-ink:#0B2A4F;--summary-bg:rgba(18,59,109,.08);--shadow:0 10px 30px rgba(18,59,109,.14);--primary:#123B6D;--focus:rgba(18,59,109,.16);
 }
 [data-color="midnight"][data-theme="dark"]{
---teal:#7DD3FC;--teal-dark:#BAE6FD;--teal-deep:#1B3050;--ink:#EAF2FF;--bg:#0A1626;--surface:#12233C;--surface2:#1B3050;--muted:#9FB6D4;--line:#274263;--input-bg:#0E1C31;--active-bg:#1B3050;--pill-bg:#DCE6F2;--pill-ink:#0B2A4F;--summary-bg:rgba(125,211,252,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
+--accent:#7DD3FC;--accent-dark:#BAE6FD;--accent-deep:#1B3050;--ink:#EAF2FF;--bg:#0A1626;--surface:#12233C;--surface2:#1B3050;--muted:#9FB6D4;--line:#274263;--input-bg:#0E1C31;--active-bg:#1B3050;--pill-bg:#DCE6F2;--pill-ink:#0B2A4F;--summary-bg:rgba(125,211,252,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
 }
 [data-color="carbon"]{
 --top:#111113;
---teal:#27272A;--teal-dark:#18181B;--teal-deep:#111113;--ink:#18181B;--bg:#F4F4F5;--surface:#FFFFFF;--surface2:#E7E5E4;--muted:#6B6660;--line:#DCD9D6;--input-bg:#FAFAF9;--active-bg:#E7E5E4;--pill-bg:#E7E5E4;--pill-ink:#18181B;--summary-bg:rgba(24,24,27,.06);--shadow:0 10px 30px rgba(24,24,27,.14);--grad:linear-gradient(120deg,#111113,#2E2E33 58%,#9A3412);--btn-grad:linear-gradient(135deg,#27272A,#EA580C);--focus:rgba(234,88,12,.18);
+--accent:#27272A;--accent-dark:#18181B;--accent-deep:#111113;--ink:#18181B;--bg:#F4F4F5;--surface:#FFFFFF;--surface2:#E7E5E4;--muted:#5F5952;--line:#DCD9D6;--input-bg:#FAFAF9;--active-bg:#E7E5E4;--pill-bg:#E7E5E4;--pill-ink:#18181B;--summary-bg:rgba(24,24,27,.06);--shadow:0 10px 30px rgba(24,24,27,.14);--primary:#27272A;--focus:rgba(234,88,12,.18);
 }
 [data-color="carbon"][data-theme="dark"]{
---teal:#FDBA74;--teal-dark:#FED7AA;--teal-deep:#2A2A2E;--ink:#F4F4F5;--bg:#121214;--surface:#1E1E21;--surface2:#2A2A2E;--muted:#A8A29E;--line:#38383D;--input-bg:#17171A;--active-bg:#2A2A2E;--pill-bg:#E7E5E4;--pill-ink:#18181B;--summary-bg:rgba(251,146,60,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
+--accent:#FDBA74;--accent-dark:#FED7AA;--accent-deep:#2A2A2E;--ink:#F4F4F5;--bg:#121214;--surface:#1E1E21;--surface2:#2A2A2E;--muted:#A8A29E;--line:#38383D;--input-bg:#17171A;--active-bg:#2A2A2E;--pill-bg:#E7E5E4;--pill-ink:#18181B;--summary-bg:rgba(251,146,60,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
 }
 [data-color="espresso"]{
 --top:#241812;
---teal:#5C3D2E;--teal-dark:#4A2F22;--teal-deep:#241812;--ink:#2E211A;--bg:#FAF6F0;--surface:#FFFFFF;--surface2:#EFE3D3;--muted:#84705F;--line:#E5D5BE;--input-bg:#FDFBF8;--active-bg:#EFE3D3;--pill-bg:#EFE3D3;--pill-ink:#4A2F22;--summary-bg:rgba(92,61,46,.08);--shadow:0 10px 30px rgba(92,61,46,.14);--grad:linear-gradient(120deg,#241812,#5C3D2E 58%,#A67C52);--btn-grad:linear-gradient(135deg,#5C3D2E,#A67C52);--focus:rgba(92,61,46,.16);
+--accent:#5C3D2E;--accent-dark:#4A2F22;--accent-deep:#241812;--ink:#2E211A;--bg:#FAF6F0;--surface:#FFFFFF;--surface2:#EFE3D3;--muted:#6F5947;--line:#E5D5BE;--input-bg:#FDFBF8;--active-bg:#EFE3D3;--pill-bg:#EFE3D3;--pill-ink:#4A2F22;--summary-bg:rgba(92,61,46,.08);--shadow:0 10px 30px rgba(92,61,46,.14);--primary:#5C3D2E;--focus:rgba(92,61,46,.16);
 }
 [data-color="espresso"][data-theme="dark"]{
---teal:#E7C08A;--teal-dark:#F3D9AE;--teal-deep:#3A2B20;--ink:#FAF0E6;--bg:#1E150F;--surface:#2C2018;--surface2:#3A2B20;--muted:#CBB29A;--line:#4A3828;--input-bg:#251A13;--active-bg:#3A2B20;--pill-bg:#EFE3D3;--pill-ink:#4A2F22;--summary-bg:rgba(231,192,138,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
+--accent:#E7C08A;--accent-dark:#F3D9AE;--accent-deep:#3A2B20;--ink:#FAF0E6;--bg:#1E150F;--surface:#2C2018;--surface2:#3A2B20;--muted:#CBB29A;--line:#4A3828;--input-bg:#251A13;--active-bg:#3A2B20;--pill-bg:#EFE3D3;--pill-ink:#4A2F22;--summary-bg:rgba(231,192,138,.10);--shadow:0 10px 30px rgba(0,0,0,.35);
 }
 
 #view-tetapan .panel-title{font-size:20px}
 #view-tetapan details.panel>summary{padding:2px 0;min-height:44px}
 #view-tetapan details.panel .panel-body{padding-top:6px}
-.theme-group{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}
+.theme-group{font-size:13px;font-weight:800;color:var(--muted);margin:18px 0 10px}
 .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.theme-card{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:10px;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,transform .15s}
-.theme-card:hover{transform:translateY(-1px)}
-.theme-card[aria-pressed="true"]{border-color:var(--teal);box-shadow:var(--shadow)}
+.theme-card{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .15s,transform .15s}
+.theme-card:hover{border-color:var(--accent)}
+.theme-card[aria-pressed="true"]{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
 .theme-card .sw{display:block;height:40px;border-radius:12px;margin-bottom:9px;position:relative;overflow:hidden}
-.theme-card .sw::after{content:"";position:absolute;right:8px;bottom:8px;width:14px;height:14px;border-radius:50%;background:#FFC400;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.theme-card[aria-pressed="true"] .sw::before{content:"\2713";position:absolute;left:8px;top:7px;width:22px;height:22px;border-radius:50%;background:#fff;color:#211D33;font-size:14px;font-weight:900;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:1}
+.theme-card .sw::after{content:"";position:absolute;right:8px;bottom:8px;width:14px;height:14px;border-radius:50%;background:#FFC400;box-shadow:none}
+.theme-card[aria-pressed="true"] .sw::before{content:"\2713";position:absolute;left:8px;top:7px;width:22px;height:22px;border-radius:50%;background:#fff;color:#211D33;font-size:14px;font-weight:900;display:grid;place-items:center;box-shadow:none;z-index:1}
 .theme-card b{font-size:13.5px;display:block;line-height:1.3}
-.theme-card small{color:var(--muted);font-size:11.5px;line-height:1.35;display:block;margin-top:2px}
+.theme-card small{color:var(--muted);font-size:12px;line-height:1.35;display:block;margin-top:2px}
 .theme-card.wide{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:12px}
 .theme-card.wide .sw{width:112px;height:52px;flex:0 0 auto;margin:0}
 .theme-card.wide b{font-size:16px}
 .theme-card.wide small{font-size:12.5px}
-@media(max-width:420px){.theme-card b{font-size:12.5px}.theme-card small{display:none}.theme-card.wide small{display:block}}
+@media(max-width:420px){.theme-card b{font-size:12.5px}.theme-card small{font-size:12px}.g-stats{grid-template-columns:1fr 1fr}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-a{color:var(--teal-dark);font-weight:600}
-:focus-visible{outline:3px solid rgba(255,196,0,.75);outline-offset:2px}
+a{color:var(--accent-dark);font-weight:600}
+:focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px;box-shadow:0 0 0 5px var(--amber)}
 svg.ic{width:20px;height:20px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .sprite{display:none}
 /* ---------- layout ---------- */
-.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--grad);border-right:0;padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:40;transition:width .2s;color:#fff}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--top);border-right:0;padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:40;transition:width .2s;color:#fff}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;text-decoration:none;color:#fff}
 .brand [data-logo],.topbar [data-logo]{display:grid;place-items:center;width:46px;height:46px;flex:0 0 auto}
 .brand .logo-mark,.topbar .logo-mark{width:46px;height:46px}
-.logo-mark{width:46px;height:46px;flex:0 0 auto;border-radius:13px;object-fit:cover;display:block}
+.logo-mark{width:46px;height:46px;flex:0 0 auto;border-radius:12px;object-fit:cover;display:block}
 .brand b{font-size:19px;letter-spacing:-.02em;display:block;line-height:1.1}
 .brand b span{color:var(--amber)}
-.brand small{color:rgba(255,255,255,.72);font-size:11.5px;display:block}
-.nav-item{display:flex;align-items:center;gap:11px;width:100%;padding:12px;border:0;border-radius:14px;background:transparent;color:rgba(255,255,255,.82);font-weight:600;text-align:left}
+.brand small{color:rgba(255,255,255,.9);font-size:12px;display:block}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;min-height:48px;padding:12px;border:0;border-radius:12px;background:transparent;color:rgba(255,255,255,.94);font-weight:600;text-align:left}
 .nav-item:hover{background:rgba(255,255,255,.12);color:#fff}
-.nav-item.active{background:var(--pill-bg);color:var(--pill-ink);box-shadow:inset 3px 0 0 var(--amber)}
+.nav-item.active{background:var(--pill-bg);color:var(--pill-ink)}
 [data-theme="dark"] .nav-item.active{background:var(--pill-bg);color:var(--pill-ink)}
-.nav-item .badge{margin-left:auto;background:var(--amber);color:#3A2A02;border-radius:99px;font-size:11px;padding:1px 8px;font-weight:800}
+.nav-item .badge{margin-left:auto;background:var(--amber);color:#3A2A02;border-radius:8px;font-size:12px;padding:1px 8px;font-weight:800}
 .sidebar-foot{margin-top:auto;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
-.ai-pill{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.78);padding:6px 10px}
+.ai-pill{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.92);padding:6px 10px}
 .dot{width:9px;height:9px;border-radius:50%;background:#C6CFC9;flex:0 0 auto}
 .dot.on{background:var(--ok);box-shadow:0 0 0 4px rgba(18,128,92,.15)}
 .dot.off{background:var(--amber-dark);box-shadow:0 0 0 4px rgba(245,158,11,.15)}
@@ -122,74 +120,77 @@ main{margin-left:var(--sidebar);padding:30px clamp(16px,4vw,44px) 56px;max-width
 .view{display:none}
 .view.active{display:block;animation:fade .18s ease}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
-h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;margin:0 0 6px;line-height:1.15}
+h1,.page-title{font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;margin:0 0 6px;line-height:1.15}
 h2{font-size:18px;letter-spacing:-.02em;margin:0 0 4px}
 h3{font-size:15px;margin:0 0 4px}
 .sub{color:var(--muted);margin:0 0 22px;max-width:640px}
 .muted{color:var(--muted)} .small{font-size:12.5px}
-.linkbtn{background:none;border:0;padding:0;color:var(--teal);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.linkbtn{background:none;border:0;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;color:var(--accent-dark);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 /* ---------- components ---------- */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
 .grid{display:grid;gap:16px}
-.g-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.g-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.g-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.stat b{font-size:32px;letter-spacing:-.03em;display:block;line-height:1.1;color:var(--teal-dark)}
-.stat span{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 16px;font-weight:700;min-height:48px;text-decoration:none;color:var(--ink)}
-.btn:hover{border-color:var(--teal)}
-.btn.primary{background:var(--btn-grad);border-color:transparent;color:#fff}
+.g-stats{grid-template-columns:1.35fr 1fr 1fr 1fr}
+.stat:first-child{background:var(--top);border-color:var(--top);color:#fff}
+.stat:first-child b{color:var(--amber)}
+.stat:first-child span{color:rgba(255,255,255,.92)}
+.g-2{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.g-3{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.stat b{font-size:32px;letter-spacing:-.03em;display:block;line-height:1.1;color:var(--accent-dark)}
+.stat span{color:var(--muted);font-size:12.5px;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 16px;font-weight:700;min-height:48px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--primary);border-color:transparent;color:#fff}
 
-.btn.primary:hover{background:var(--teal-dark)}
+.btn.primary:hover{background:var(--top)}
 .btn.amber{background:var(--amber);border-color:var(--amber);color:#3A2A02}
-.btn.danger{color:var(--danger)} .btn.sm{min-height:38px;padding:7px 12px;font-size:13.5px;border-radius:10px}
-.btn:disabled{opacity:.55;cursor:wait}
+.btn.danger{color:var(--danger)} .btn.sm{min-height:44px;padding:9px 14px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.block{width:100%}
-.hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--grad);border:0;border-radius:26px;padding:28px;box-shadow:var(--shadow);margin-bottom:16px;color:#fff;position:relative;overflow:hidden}
+.hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--top);border:0;border-radius:16px;padding:28px;margin-bottom:16px;color:#fff;position:relative;overflow:hidden}
 .hero h1{color:#fff;max-width:560px}
-.hero .muted{color:rgba(255,255,255,.88)}
-.hero .btn{border-radius:99px;flex:0 0 auto}
-.hero-eyebrow{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.hero .muted{color:rgba(255,255,255,.92)}
+.hero .btn{border-radius:12px;flex:0 0 auto}
 .hero-meta{margin:14px 0 0;font-weight:700;color:#FFE082;font-size:13.5px}
 label.f{display:block;font-weight:700;font-size:13.5px;margin:0 0 6px}
 label.f span{color:var(--muted);font-weight:500}
 input[type=text],input[type=url],input[type=search],input[type=datetime-local],select,textarea{width:100%;background:var(--input-bg);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px 14px;min-height:50px}
 
 textarea{resize:vertical;line-height:1.6}
-input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:3px solid var(--focus)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:3px solid var(--accent-dark);outline-offset:1px}
 .field{margin-bottom:15px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1} .row>.btn{flex:0 0 auto} .url-wrap{position:relative;flex:1 1 180px;min-width:0} .url-wrap input{padding-right:54px} .url-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:12px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer} .url-clear .ic{width:18px;height:18px} .url-clear:active{background:var(--amber);color:#3A2A02} .clear-wrap{position:relative} .clear-wrap input,.clear-wrap textarea{padding-right:54px} .field-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:12px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer} .field-clear.top{top:8px;transform:none} .field-clear .ic{width:18px;height:18px} .field-clear:active{background:var(--amber);color:#3A2A02} label.f .stale-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:var(--amber);color:#3A2A02;font-size:11px;font-weight:800;vertical-align:1px}
+.row>*{flex:1} .row>.btn{flex:0 0 auto} .url-wrap{position:relative;flex:1 1 180px;min-width:0} .url-wrap input{padding-right:54px} .url-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:12px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer} .url-clear .ic{width:18px;height:18px} .url-clear:active{background:var(--amber);color:#3A2A02} .clear-wrap{position:relative} .clear-wrap input,.clear-wrap textarea{padding-right:54px} .field-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:12px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;padding:0;cursor:pointer} .field-clear.top{top:8px;transform:none} .field-clear .ic{width:18px;height:18px} .field-clear:active{background:var(--amber);color:#3A2A02} label.f .stale-chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:12px;background:var(--amber);color:#3A2A02;font-size:11px;font-weight:800;vertical-align:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid transparent;background:var(--surface2);border-radius:99px;padding:9px 15px;font-weight:700;min-height:44px;color:var(--muted)}
-.chip[aria-pressed=true]{background:var(--btn-grad);border-color:transparent;color:#fff}
+.chip{border:1px solid transparent;background:var(--surface2);border-radius:12px;padding:9px 15px;font-weight:700;min-height:44px;color:var(--muted)}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--primary);border-color:transparent;color:#fff}
 .chip[aria-pressed=true]::before{content:"✓ ";font-weight:900}
 
 details.adv{border:1px solid var(--line);border-radius:var(--radius-s);padding:4px 16px;margin-bottom:15px;background:var(--bg)}
 details.adv summary{cursor:pointer;font-weight:700;padding:11px 0;min-height:44px}
 details.adv>div{padding:4px 0 12px}
-details.panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 2px;border-radius:10px}
+details.panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 2px;border-radius:8px}
 details.panel>summary::-webkit-details-marker{display:none}
-details.panel>summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+details.panel>summary:focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px}
 .panel-title{font-size:18px;font-weight:800;letter-spacing:-.02em;flex:0 0 auto}
 .panel-sub{color:var(--muted);font-size:12.5px;font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
 details.panel>summary .chev{color:var(--muted);transition:transform .2s}
 details.panel[open]>summary .chev{transform:rotate(180deg)}
 .panel-body{padding-top:8px}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.02em;border-radius:99px;padding:3px 10px;background:var(--surface2);color:var(--muted);text-transform:uppercase}
-.tag.ai{background:var(--summary-bg);color:var(--teal-dark)}
-.tag.local{background:rgba(255,196,0,.28);color:var(--amber-dark)}
-.tag.sched{background:rgba(245,158,11,.16);color:var(--amber-dark)}
-.tag.pub{background:rgba(18,128,92,.15);color:var(--ok)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;border-radius:var(--radius-xs);padding:4px 10px;background:var(--surface2);color:var(--muted)}
+.tag.ai{background:var(--summary-bg);color:var(--accent-dark)}
+.tag.local{background:#FFF3C4;color:#7A4A00}
+.tag.sched{background:#FDEBD3;color:#8A4B00}
+.tag.pub{background:#DDF2E8;color:#0B5C40}
 .result-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.pf-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;flex:0 0 auto}
+.pf-ic{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800;font-size:14px;flex:0 0 auto}
 .result textarea{min-height:170px;background:var(--bg)}
 .counter{font-size:12px;color:var(--muted);font-weight:600}
 .counter.over{color:var(--danger)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .actions .btn{flex:1 1 auto}
 .idea{text-align:left;width:100%;height:100%}
-.idea:hover{border-color:var(--teal)}
+.idea:hover{border-color:var(--accent)}
 .idea p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
 .empty{text-align:center;padding:38px 20px;color:var(--muted)}
 .empty .ic{width:34px;height:34px;margin-bottom:8px}
@@ -200,29 +201,29 @@ details.panel[open]>summary .chev{transform:rotate(180deg)}
 #resultsBox.stale{opacity:.45;filter:saturate(.55)}
 .btn.attn{outline:3px solid var(--amber);outline-offset:2px}
 .skel{border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);padding:20px}
-.skel div{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--surface2),var(--line),var(--surface2));background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:10px}
-@keyframes sh{to{background-position:-200% 0}}
+.skel div{height:14px;border-radius:8px;background:var(--surface2);animation:pulse 1.2s ease-in-out infinite;margin-bottom:10px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 .toast{pointer-events:none;opacity:0;visibility:hidden;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:90;transition:transform .25s;max-width:min(92vw,480px);text-align:center;box-shadow:var(--shadow)}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .toast.has-action{pointer-events:auto;display:flex;align-items:center;gap:12px;text-align:left;width:min(92vw,480px);font-size:14.5px;line-height:1.35;padding:12px 16px}
 .toast.has-action span{flex:1;min-width:0}
-.toast button{flex:0 0 auto;border:0;border-radius:99px;background:var(--amber);color:#3A2A02;font:inherit;font-weight:800;padding:7px 13px;cursor:pointer}
-dialog{max-height:calc(100dvh - 40px);overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:24px;width:min(94vw,560px);box-shadow:var(--shadow)}
+.toast button{flex:0 0 auto;border:0;border-radius:8px;min-height:44px;background:var(--amber);color:#3A2A02;font:inherit;font-weight:800;padding:7px 13px;cursor:pointer}
+dialog{max-height:calc(100dvh - 40px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:24px;width:min(94vw,560px);box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(16,22,19,.55)}
 .seg{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px}
-.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px;font-weight:700;color:var(--muted);min-height:42px}
-.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.seg button{flex:1;border:1px solid transparent;background:transparent;border-radius:8px;padding:10px;font-weight:700;color:var(--muted);min-height:44px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 /* ---------- tetapan (gaya sheet) ---------- */
 .settings-wrap{max-width:680px;margin:0 auto}
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
-.settings-head h1{margin:0;font-size:30px}
+.settings-head .page-title{margin:0;font-size:30px}
 .settings-close{width:52px;height:52px;border:0;border-radius:16px;background:var(--surface2);color:var(--ink);font-size:28px;line-height:1;display:grid;place-items:center;flex:0 0 auto;cursor:pointer}
 .settings-close:hover{background:var(--line)}
-#view-tetapan .card{border-radius:24px;padding:24px;box-shadow:none;margin-bottom:16px}
+#view-tetapan .card{border-radius:16px;padding:24px;box-shadow:none;margin-bottom:16px}
 #view-tetapan h2{font-size:20px;margin-bottom:6px}
 #view-tetapan h3{font-size:16px}
 .set-desc{color:var(--muted);margin:0 0 18px;font-size:15px;line-height:1.6}
-.set-summary{background:var(--summary-bg);border-radius:18px;padding:16px 18px;margin-bottom:20px;font-size:16px;line-height:1.55}
+.set-summary{background:var(--summary-bg);border-radius:16px;padding:16px 18px;margin-bottom:20px;font-size:16px;line-height:1.55}
 
 #view-tetapan label.f{color:var(--muted);font-size:15px;margin-bottom:8px}
 #view-tetapan input[type=text],#view-tetapan input[type=password],#view-tetapan select{min-height:58px;border-radius:16px;padding:14px 16px;font-size:16.5px;background:var(--surface);width:100%}
@@ -232,22 +233,22 @@ dialog::backdrop{background:rgba(16,22,19,.55)}
 .set-divider{border-top:1px solid var(--line);margin:24px 0 18px}
 .set-actions{display:grid;gap:10px}
 .set-actions .btn{width:100%}
-@media(max-width:860px){#view-tetapan .card{padding:20px;border-radius:22px}.settings-head h1{font-size:27px}.settings-close{width:48px;height:48px;border-radius:14px}}
+@media(max-width:860px){#view-tetapan .card{padding:20px;border-radius:16px}.settings-head .page-title{font-size:27px}.settings-close{width:48px;height:48px;border-radius:12px}}
 .topbar{display:none}
 .bottomnav{display:none}
 .tool-out{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.tool-out button{border:1px dashed var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;font-weight:600;text-align:left}
-.tool-out button:hover{border-color:var(--teal)}
-.due{border-left:6px solid var(--amber-dark)}
+.tool-out button{border:1px dashed var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;min-height:44px;font-weight:600;text-align:left}
+.tool-out button:hover{border-color:var(--accent)}
+.due{border:2px solid var(--amber-dark)}
 @media(max-width:860px){
 .sidebar{display:none}
 main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.topbar{display:flex;position:fixed;inset:0 0 auto 0;z-index:40;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));background:var(--top);color:#fff;border-bottom:0;box-shadow:var(--shadow)}
+.topbar{display:flex;position:fixed;inset:0 0 auto 0;z-index:40;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));background:var(--top);color:#fff;border-bottom:0}
 
 .top-brand{min-width:0}
-.top-brand b{font-size:17px;letter-spacing:.02em;display:block;line-height:1.1;color:#fff;white-space:nowrap}
+.top-brand b{font-size:17px;display:block;line-height:1.1;color:#fff;white-space:nowrap}
 .top-brand b span{color:var(--amber)}
-.top-brand small{display:block;font-size:11px;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-brand small{display:block;font-size:12px;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar .top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
 .top-icon-btn{width:52px;height:52px;border:0;border-radius:16px;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
 .top-icon-btn .ic{width:24px;height:24px}
@@ -256,22 +257,48 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 #installBtnTop{min-height:52px;border-radius:16px;padding:0 14px}
 .topbar:has(#installBtnTop:not([hidden])) .top-brand small,.topbar:has(#installBtnTop:not([hidden])) #themeToggleTop{display:none}
 .bottomnav{display:flex;gap:4px;position:fixed;inset:auto 0 0 0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-shadow:0 -8px 28px rgba(0,0,0,.08)}
-.bottomnav button{flex:1;border:0;background:transparent;border-radius:16px;padding:7px 2px;color:var(--muted);font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;position:relative}
+.bottomnav button{flex:1;border:0;background:transparent;border-radius:12px;padding:7px 2px;color:var(--muted);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;position:relative}
 .bottomnav button .ic{width:23px;height:23px}
-.bottomnav button.active{background:var(--active-bg);color:var(--teal-dark);box-shadow:inset 0 3px 0 var(--amber)}
+.bottomnav button.active{background:var(--active-bg);color:var(--accent-dark)}
 
-.bottomnav .badge{position:absolute;top:2px;right:calc(50% - 22px);background:var(--amber);color:#3A2A02;border-radius:99px;font-size:10px;padding:0 6px;font-weight:800}
-.card{padding:18px}.hero{padding:22px;border-radius:24px}
+.bottomnav .badge{position:absolute;top:2px;right:calc(50% - 22px);background:var(--amber);color:#3A2A02;border-radius:8px;font-size:11px;padding:0 6px;font-weight:800}
+.card{padding:18px}.hero{padding:22px;border-radius:16px}
 .row>.btn{flex:1 1 auto}
 .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 @media(max-width:360px){body{font-size:14.5px}.actions .btn{padding:8px 9px;font-size:13px}}
+
+/* antislop fixes v3.18 */
+.sw-signature{background:#312E81}.sw-rose{background:#9D174D}.sw-lavender{background:#4C1D95}.sw-matcha{background:#24402B}.sw-midnight{background:#081A33}.sw-carbon{background:#111113}.sw-espresso{background:#241812}
+.group-field{border:0;padding:0;margin-left:0;margin-right:0;min-width:0}
+legend.f{padding:0}
+.f-label{display:block}
+.app-footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
+.app-footer p{margin:0}
+.m-0{margin:0}.mt-0{margin-top:0}.mt-6{margin-top:6px}.mt-8{margin-top:8px}.mt-10{margin-top:10px}.mt-14{margin-top:14px}.mt-16{margin-top:16px}.mt-20{margin-top:20px}.mt-22{margin-top:22px}.mb-14{margin-bottom:14px}.mb-16{margin-bottom:16px}
+.note-6{margin:6px 0 0}.note-12{margin:12px 0 0}.align-right{text-align:right}.flex-1{flex:1}.gap-10{gap:10px}.align-start{align-items:start}
+.hero-copy{margin:0;max-width:520px}.hero-cta{padding:14px 22px}.gen-cta{padding:15px;margin-top:14px}.center-note{text-align:center;margin:10px 0 0}
+.panel-divider{margin-top:20px;border-top:1px solid var(--line);padding-top:8px}.rule{border:0;border-top:1px solid var(--line);margin:20px 0}
+.ai-status{display:flex;gap:9px;align-items:center;margin-top:4px}.token-row{justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.w-38{width:38%}.w-64{width:64%}.result-main{flex:1;min-width:140px}.draft-main{flex:1;min-width:130px}.sched-note{margin:0 0 8px}
+.draft-text{white-space:pre-wrap;margin:0;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.empty-wide{grid-column:1/-1}.due-note{margin:4px 0 10px}.empty-pad{padding:20px}.no-shadow{box-shadow:none}
+.chip-inline{display:inline-flex;gap:8px;align-items:center;padding-top:0;padding-bottom:0}
+.chip-load{border:0;background:none;font-weight:700;padding:10px 4px;min-height:44px;color:inherit}
+.chip-del{border:0;background:none;color:var(--danger);font-weight:800;padding:10px;min-width:44px;min-height:44px}
+@media(max-width:860px){.g-stats{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .view.active{animation:none}.skel div{animation:none}
+}
 </style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
-<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M13.5 6.5l3 3"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
 <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1-1 2.1h-5c0-1.1-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></symbol>
@@ -285,7 +312,7 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
-<symbol id="i-wand" viewBox="0 0 24 24"><path d="M5 19L16 8M15 3l.7 2L18 5.7 15.7 6.4 15 8.4 14.3 6.4 12 5.7l2.3-.7zM20 11l.5 1.5L22 13l-1.5.5L20 15l-.5-1.5L18 13l1.5-.5z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 16l9.5-9.5a2.1 2.1 0 0 1 3 3L9 19H6z"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol> <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></symbol>
@@ -295,61 +322,61 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 <template id="logoTpl"><img class="logo-mark" src="logo-mark.png" alt="AyatLaku" width="46" height="46"></template>
 
 <aside class="sidebar" aria-label="Navigasi utama">
-<a class="brand" href="#dashboard" data-nav="dashboard"><span data-logo></span><div><b>Ayat<span>Laku</span></b><small>Copywriting seller Malaysia</small></div></a>
-<nav id="sideNav"></nav>
+<a class="brand" href="#dashboard" data-nav="dashboard"><span data-logo></span><div><b>Ayat<span>Laku</span></b><small>Ayat jualan untuk seller Malaysia</small></div></a>
+<nav id="sideNav" aria-label="Navigasi utama"></nav>
 <div class="sidebar-foot">
 <div class="ai-pill"><span class="dot" data-ai-dot></span><span data-ai-text>Menyemak AI…</span></div>
 <button class="btn sm collapse-btn" id="collapseBtn" type="button">Kecilkan menu</button>
 </div>
 </aside>
 
-<header class="topbar"><span data-logo></span><div class="top-brand"><b>AYAT<span>LAKU</span></b><small>Copywriting seller</small></div>
-<div class="top-actions"><button class="btn sm amber" id="installBtnTop" type="button" hidden><svg class="ic"><use href="#i-down"/></svg>Pasang app</button>
-<button class="top-icon-btn" id="themeToggleTop" type="button" aria-label="Tukar tema"><svg class="ic"><use href="#i-moon"/></svg></button>
-<button class="top-icon-btn" type="button" data-go="tetapan" aria-label="Tetapan"><svg class="ic"><use href="#i-gear"/></svg></button></div>
+<header class="topbar"><span data-logo></span><div class="top-brand"><b>AYAT<span>LAKU</span></b><small>Ayat jualan seller</small></div>
+<div class="top-actions"><button class="btn sm amber" id="installBtnTop" type="button" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg>Pasang app</button>
+<button class="top-icon-btn" id="themeToggleTop" type="button" aria-label="Tukar tema"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg></button>
+<button class="top-icon-btn" type="button" data-go="tetapan" aria-label="Tetapan"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg></button></div>
 </header>
 
 <main>
 <!-- ============ DASHBOARD ============ -->
 <section class="view" id="view-dashboard">
 <div class="hero">
-<div><p class="hero-eyebrow">Posting jualan hari ini</p><h1 id="welcomeTitle">Assalamualaikum, jom buat posting hari ini</h1>
-<p class="muted" style="margin:0;max-width:520px">Isi info produk sekali, AyatLaku tuliskan versi untuk setiap platform. Semak, edit, salin, siap.</p>
+<div><h1 id="welcomeTitle">Assalamualaikum, jom buat posting hari ini</h1>
+<p class="muted hero-copy">Isi info produk sekali, AyatLaku tuliskan versi untuk setiap platform. Semak, edit, salin, siap.</p>
 <p class="hero-meta">FB · TikTok · Threads · IG · X</p></div>
-<button class="btn amber" data-go="jana" type="button" style="padding:14px 22px"><svg class="ic"><use href="#i-spark"/></svg>Jana Posting</button>
+<button class="btn amber hero-cta" data-go="jana" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg>Jana Posting</button>
 </div>
 <div id="dueBox"></div>
-<div class="grid g-stats" style="margin-bottom:16px">
+<div class="grid g-stats mb-16">
 <div class="card stat"><b id="statGen">0</b><span>Posting dijana</span></div>
 <div class="card stat"><b id="statDraft">0</b><span>Draf disimpan</span></div>
 <div class="card stat"><b id="statSched">0</b><span>Draf berjadual</span></div>
 <div class="card stat"><b id="statPub">0</b><span>Diterbit</span></div>
 </div>
 <div class="grid g-2">
-<div class="card"><h2>Terbaru</h2><p class="muted small" style="margin-top:0">Draf dan hasil janaan paling baharu dalam peranti ini.</p><div id="recentBox"></div></div>
-<div class="card"><h2>Tindakan pantas</h2><p class="muted small" style="margin-top:0">Terus ke kerja yang paling kerap dibuat.</p>
-<div class="grid" style="gap:10px">
-<button class="btn" data-go="jana" type="button"><svg class="ic"><use href="#i-spark"/></svg>Jana posting baharu</button>
-<button class="btn" data-go="idea" type="button"><svg class="ic"><use href="#i-bulb"/></svg>Cari idea kandungan</button>
-<button class="btn" data-go="draf" type="button"><svg class="ic"><use href="#i-folder"/></svg>Buka draf</button>
-<button class="btn" id="dashRewrite" type="button"><svg class="ic"><use href="#i-wand"/></svg>Baiki ayat sedia ada</button>
+<div class="card"><h2>Terbaru</h2><p class="muted small mt-0">Draf dan hasil janaan paling baharu dalam peranti ini.</p><div id="recentBox"></div></div>
+<div class="card"><h2>Tindakan pantas</h2><p class="muted small mt-0">Terus ke kerja yang paling kerap dibuat.</p>
+<div class="grid gap-10">
+<button class="btn" data-go="jana" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg>Jana posting baharu</button>
+<button class="btn" data-go="idea" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg>Cari idea kandungan</button>
+<button class="btn" data-go="draf" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg>Buka draf</button>
+<button class="btn" id="dashRewrite" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-edit"/></svg>Baiki ayat sedia ada</button>
 </div>
-<h2 style="margin-top:22px">Idea dicadangkan</h2><div id="dashIdeas" class="grid" style="gap:10px;margin-top:10px"></div>
+<h2 class="mt-22">Idea dicadangkan</h2><div id="dashIdeas" class="grid gap-10 mt-10"></div>
 </div>
 </div>
 </section>
 
 <!-- ============ JANA ============ -->
 <section class="view" id="view-jana">
-<h1>Jana Posting</h1>
+<h2 class="page-title">Jana Posting</h2>
 <p class="sub">Langkah 1 isi produk, langkah 2 pilih gaya. AyatLaku buat selebihnya.</p>
-<div class="grid g-2" style="align-items:start">
+<div class="grid g-2 align-start">
 <form class="card" id="genForm">
 <h2>1 · Maklumat produk</h2>
-<div class="field" style="margin-top:14px"><label class="f" for="fUrl">Pautan produk <span>(Shopee, TikTok Shop, website)</span></label>
-<div class="row"><div class="url-wrap"><input type="text" id="fUrl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" inputmode="url"><button class="url-clear" id="clearUrlBtn" type="button" aria-label="Kosongkan pautan" hidden><svg class="ic"><use href="#i-x"/></svg></button></div>
-<button class="btn" id="detectBtn" type="button"><svg class="ic"><use href="#i-search"/></svg>Kesan</button></div>
-<p class="small muted" id="detectMsg" style="margin:6px 0 0">Tampal pautan baharu untuk ganti yang lama.</p></div>
+<div class="field mt-14"><label class="f" for="fUrl">Pautan produk <span>(Shopee, TikTok Shop, laman web)</span></label>
+<div class="row"><div class="url-wrap"><input type="text" id="fUrl" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" inputmode="url"><button class="url-clear" id="clearUrlBtn" type="button" aria-label="Kosongkan pautan" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+<button class="btn" id="detectBtn" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>Kesan</button></div>
+<p class="small muted note-6" id="detectMsg">Tampal pautan baharu untuk ganti yang lama.</p></div>
 <div class="field"><label class="f" for="fName">Nama produk *</label><input type="text" id="fName" placeholder="Contoh: Sambal Bilis Rangup 200g"></div>
 <div class="field"><label class="f" for="fDesc">Penerangan ringkas</label><textarea id="fDesc" rows="3" placeholder="Apa produk ini, untuk siapa, apa yang istimewa…"></textarea></div>
 <div class="row">
@@ -357,60 +384,60 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 <select id="fCat"><option value="">Pilih kategori</option><option>Makanan &amp; Minuman</option><option>Kecantikan &amp; Penjagaan Diri</option><option>Kesihatan</option><option>Fesyen</option><option>Rumah &amp; Dapur</option><option>Bayi &amp; Kanak-kanak</option><option>Elektronik &amp; Gadget</option><option>Servis</option><option>Lain-lain</option></select></div>
 <div class="field"><label class="f" for="fPrice">Harga <span>(jika mahu disebut)</span></label><input type="text" id="fPrice" placeholder="RM29.90"></div>
 </div>
-<div class="field"><label class="f" for="fBenefit">Kelebihan utama</label><div class="clear-wrap"><textarea id="fBenefit" rows="2" placeholder="Contoh: rangup, tak berminyak, tahan 3 bulan, pos hari sama"></textarea><button class="field-clear top" type="button" data-clear="fBenefit" aria-label="Kosongkan kelebihan utama" hidden><svg class="ic"><use href="#i-x"/></svg></button></div></div>
+<div class="field"><label class="f" for="fBenefit">Kelebihan utama</label><div class="clear-wrap"><textarea id="fBenefit" rows="2" placeholder="Contoh: rangup, tak berminyak, tahan 3 bulan, pos hari sama"></textarea><button class="field-clear top" type="button" data-clear="fBenefit" aria-label="Kosongkan kelebihan utama" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
 <div class="row">
-<div class="field"><label class="f" for="fTarget">Sasaran pembeli <span class="stale-chip" id="staleTarget" hidden>data lama · semak</span></label><div class="clear-wrap"><input type="text" id="fTarget" placeholder="Mak-mak bekerja, student…"><button class="field-clear" type="button" data-clear="fTarget" aria-label="Kosongkan sasaran pembeli" hidden><svg class="ic"><use href="#i-x"/></svg></button></div></div>
-<div class="field"><label class="f" for="fHook">Kempen / musim <span class="stale-chip" id="staleHook" hidden>data lama · semak</span></label><div class="clear-wrap"><input type="text" id="fHook" placeholder="Gaji masuk, Raya, 11.11…"><button class="field-clear" type="button" data-clear="fHook" aria-label="Kosongkan kempen atau musim" hidden><svg class="ic"><use href="#i-x"/></svg></button></div></div>
+<div class="field"><label class="f" for="fTarget">Sasaran pembeli <span class="stale-chip" id="staleTarget" hidden>data lama · semak</span></label><div class="clear-wrap"><input type="text" id="fTarget" placeholder="Mak-mak bekerja, pelajar…"><button class="field-clear" type="button" data-clear="fTarget" aria-label="Kosongkan sasaran pembeli" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
+<div class="field"><label class="f" for="fHook">Kempen / musim <span class="stale-chip" id="staleHook" hidden>data lama · semak</span></label><div class="clear-wrap"><input type="text" id="fHook" placeholder="Gaji masuk, Raya, 11.11…"><button class="field-clear" type="button" data-clear="fHook" aria-label="Kosongkan kempen atau musim" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
 </div>
 <div class="row">
-<button class="btn sm" id="saveProductBtn" type="button"><svg class="ic"><use href="#i-box"/></svg>Simpan ke Pustaka Produk</button>
-<button class="btn sm" id="saveTemplateBtn" type="button"><svg class="ic"><use href="#i-save"/></svg>Simpan sebagai templat</button>
+<button class="btn sm" id="saveProductBtn" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-box"/></svg>Simpan ke Pustaka Produk</button>
+<button class="btn sm" id="saveTemplateBtn" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>Simpan sebagai templat</button>
 </div>
-<div id="libraryBox" style="margin-top:14px"></div>
-<div id="templateBox" style="margin-top:10px"></div>
+<div class="mt-14" id="libraryBox"></div>
+<div class="mt-10" id="templateBox"></div>
 
-<details class="panel" id="panelGaya" open style="margin-top:20px;border-top:1px solid var(--line);padding-top:8px"><summary><span class="panel-title">2 · Gaya penulisan</span><span class="panel-sub" id="gayaSummary"></span><svg class="ic chev"><use href="#i-chev"/></svg></summary>
+<details class="panel panel-divider" id="panelGaya" open><summary><span class="panel-title">2 · Gaya penulisan</span><span class="panel-sub" id="gayaSummary"></span><svg class="ic chev" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></summary>
 <div class="panel-body">
-<div class="field" style="margin-top:6px"><label class="f">Nada</label><div class="chips" id="toneChips"></div></div>
-<div class="field"><label class="f">Platform <span>(boleh pilih banyak)</span></label><div class="chips" id="pfChips"></div></div>
+<fieldset class="field group-field mt-6"><legend class="f">Nada</legend><div class="chips" id="toneChips"></div></fieldset>
+<fieldset class="field group-field"><legend class="f">Platform <span>(boleh pilih banyak)</span></legend><div class="chips" id="pfChips"></div></fieldset>
 <div class="row">
 <div class="field"><label class="f" for="fLen">Panjang ayat</label>
 <select id="fLen"><option value="pendek">Pendek &amp; padat</option><option value="sederhana" selected>Sederhana</option><option value="panjang">Panjang &amp; bercerita</option></select></div>
 <div class="field"><label class="f" for="fVar">Variasi</label>
 <select id="fVar"><option value="1">1 versi setiap platform</option><option value="2">2 versi</option><option value="3">3 versi</option></select></div>
 </div>
-<details class="adv"><summary>Arahan tambahan &amp; Brand Voice</summary><div>
+<details class="adv"><summary>Arahan tambahan &amp; Suara Jenama</summary><div>
 <div class="field"><label class="f" for="fInstr">Arahan khas <span>(pilihan)</span> <span class="stale-chip" id="staleInstr" hidden>data lama · semak</span></label>
-<div class="clear-wrap"><textarea id="fInstr" rows="2" placeholder="Contoh: jangan guna emoji, tekankan COD, sebut stok terhad hanya jika saya tulis"></textarea><button class="field-clear top" type="button" data-clear="fInstr" aria-label="Kosongkan arahan khas" hidden><svg class="ic"><use href="#i-x"/></svg></button></div></div>
-<p class="small muted" id="brandSummary" style="margin:0"></p>
-<button class="btn sm" data-go="tetapan" type="button" style="margin-top:8px">Urus Brand Voice</button>
+<div class="clear-wrap"><textarea id="fInstr" rows="2" placeholder="Contoh: jangan guna emoji, tekankan COD, sebut stok terhad hanya jika saya tulis"></textarea><button class="field-clear top" type="button" data-clear="fInstr" aria-label="Kosongkan arahan khas" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div></div>
+<p class="small muted m-0" id="brandSummary"></p>
+<button class="btn sm mt-8" data-go="tetapan" type="button">Urus Suara Jenama</button>
 </div></details>
 </div></details>
-<button class="btn primary block" id="genBtn" type="submit" style="padding:15px;margin-top:14px"><svg class="ic"><use href="#i-spark"/></svg><span>Jana posting sekarang</span></button>
-<p class="small muted" id="genMsg" style="text-align:center;margin:10px 0 0"></p>
+<button class="btn primary block gen-cta" id="genBtn" type="submit"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg><span>Jana posting sekarang</span></button>
+<p class="small muted center-note" id="genMsg"></p>
 </form>
 
 <div>
 <div id="resultsBox">
-<div class="card empty"><svg class="ic"><use href="#i-spark"/></svg>
-<h3>Hasil akan muncul di sini</h3><p style="margin:0">Setiap platform dapat kad sendiri. Boleh edit terus, salin, simpan draf atau kongsi.</p></div>
+<div class="card empty"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg>
+<h3>Hasil akan muncul di sini</h3><p class="m-0">Setiap platform dapat kad sendiri. Boleh edit terus, salin, simpan draf atau kongsi.</p></div>
 </div>
 
-<div class="card" style="margin-top:16px">
+<div class="card mt-16">
 <details class="panel" id="panelAlat">
-<summary><span class="panel-title">Alat bantu ayat</span><span class="panel-sub">Hook · CTA · Hashtag · Baiki ayat</span><svg class="ic chev"><use href="#i-chev"/></svg></summary>
+<summary><span class="panel-title">Alat bantu ayat</span><span class="panel-sub">Ayat pembuka · Ayat ajakan · Tanda pagar · Baiki ayat</span><svg class="ic chev" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></summary>
 <div class="panel-body">
-<p class="muted small" style="margin-top:0">Tekan hasil untuk salin. Guna nama produk dalam borang di sebelah.</p>
+<p class="muted small mt-0">Tekan hasil untuk salin. Guna nama produk dalam borang di sebelah.</p>
 <div class="actions">
-<button class="btn sm" id="hookBtn" type="button">Hook pembuka</button>
-<button class="btn sm" id="ctaBtn" type="button">Ayat CTA</button>
-<button class="btn sm" id="hashBtn" type="button">Hashtag</button>
+<button class="btn sm" id="hookBtn" type="button">Ayat pembuka</button>
+<button class="btn sm" id="ctaBtn" type="button">Ayat ajakan</button>
+<button class="btn sm" id="hashBtn" type="button">Tanda pagar</button>
 </div>
 <div class="tool-out" id="toolOut"></div>
-<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<hr class="rule">
 <h3>Baiki ayat sedia ada</h3>
-<div class="clear-wrap"><textarea id="rewriteIn" rows="4" placeholder="Tampal ayat lama di sini, AyatLaku kemaskan semula ikut nada dan platform yang dipilih."></textarea><button class="field-clear top" type="button" data-clear="rewriteIn" aria-label="Kosongkan ayat sedia ada" hidden><svg class="ic"><use href="#i-x"/></svg></button></div>
-<button class="btn block" id="rewriteBtn" type="button" style="margin-top:10px"><svg class="ic"><use href="#i-wand"/></svg>Tulis semula &amp; baiki</button>
+<label class="f" for="rewriteIn">Ayat sedia ada</label><div class="clear-wrap"><textarea id="rewriteIn" rows="4" placeholder="Tampal ayat lama di sini, AyatLaku kemaskan semula ikut nada dan platform yang dipilih."></textarea><button class="field-clear top" type="button" data-clear="rewriteIn" aria-label="Kosongkan ayat sedia ada" hidden><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+<button class="btn block mt-10" id="rewriteBtn" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-edit"/></svg>Tulis semula &amp; baiki</button>
 </div></details>
 </div>
 </div>
@@ -419,17 +446,17 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 
 <!-- ============ IDEA ============ -->
 <section class="view" id="view-idea">
-<h1>Idea Kandungan</h1>
+<h2 class="page-title">Idea Kandungan</h2>
 <p class="sub">Pilih satu idea, AyatLaku masukkan terus ke borang Jana Posting. Tinggal isi produk.</p>
-<div class="chips" id="ideaFilter" style="margin-bottom:16px"></div>
+<div class="chips mb-16" id="ideaFilter"></div>
 <div class="grid g-3" id="ideaGrid"></div>
 </section>
 
 <!-- ============ DRAF ============ -->
 <section class="view" id="view-draf">
-<h1>Draf</h1>
+<h2 class="page-title">Draf</h2>
 <p class="sub">Semua draf disimpan dalam peranti ini. Jadual di sini ialah peringatan untuk anda pos sendiri, bukan pos automatik.</p>
-<div class="card" style="margin-bottom:16px">
+<div class="card mb-16">
 <div class="row">
 <div><label class="f" for="draftSearch">Cari draf</label><input type="search" id="draftSearch" placeholder="Nama produk atau perkataan dalam ayat…"></div>
 <div><label class="f" for="draftPf">Platform</label><select id="draftPf"><option value="">Semua platform</option></select></div>
@@ -442,24 +469,24 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 <!-- ============ TETAPAN ============ -->
 <section class="view" id="view-tetapan">
 <div class="settings-wrap">
-<div class="settings-head"><h1>Tetapan</h1><button class="settings-close" id="settingsClose" type="button" aria-label="Tutup tetapan">×</button></div>
+<div class="settings-head"><h2 class="page-title">Tetapan</h2><button class="settings-close" id="settingsClose" type="button" aria-label="Tutup tetapan">×</button></div>
 
-<div class="card set-card"><details class="panel" id="panelPaparan" open><summary><span class="panel-title">Paparan</span><span class="panel-sub" id="paparanSummary">Seri Indigo · Ikut sistem</span><svg class="ic chev"><use href="#i-chev"/></svg></summary><div class="panel-body"><p class="set-desc">Pilih tema warna ikut selera kau. Pilihan disimpan dalam peranti ini.</p>
+<div class="card"><details class="panel" id="panelPaparan" open><summary><span class="panel-title">Paparan</span><span class="panel-sub" id="paparanSummary">Seri Indigo · Ikut sistem</span><svg class="ic chev" aria-hidden="true" focusable="false"><use href="#i-chev"/></svg></summary><div class="panel-body"><p class="set-desc">Pilih tema warna ikut selera anda. Pilihan disimpan dalam peranti ini.</p>
 <div id="themeGrid">
-<div class="theme-grid"><button class="theme-card wide" type="button" data-color-pick="signature" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#312E81,#5B21B6 52%,#BE185D 125%)"></span><span><b>Seri Indigo</b><small>Lalai · Unisex, untuk semua seller</small></span></button></div>
+<div class="theme-grid"><button class="theme-card wide" type="button" data-color-pick="signature" aria-pressed="false"><span class="sw sw-signature"></span><span><b>Seri Indigo</b><small>Lalai · Unisex, untuk semua seller</small></span></button></div>
 <p class="theme-group">Lembut</p>
-<div class="theme-grid"><button class="theme-card" type="button" data-color-pick="rose" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#BE185D,#EC4899 55%,#FB923C)"></span><span><b>Rose Milk</b><small>Pink lembut</small></span></button><button class="theme-card" type="button" data-color-pick="lavender" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#6D28D9,#A855F7 55%,#EC4899)"></span><span><b>Lavender</b><small>Ungu pastel</small></span></button><button class="theme-card" type="button" data-color-pick="matcha" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#386641,#6A994E 60%,#A7C957)"></span><span><b>Matcha Cream</b><small>Hijau tenang</small></span></button></div>
+<div class="theme-grid"><button class="theme-card" type="button" data-color-pick="rose" aria-pressed="false"><span class="sw sw-rose"></span><span><b>Rose Milk</b><small>Pink lembut</small></span></button><button class="theme-card" type="button" data-color-pick="lavender" aria-pressed="false"><span class="sw sw-lavender"></span><span><b>Lavender</b><small>Ungu pastel</small></span></button><button class="theme-card" type="button" data-color-pick="matcha" aria-pressed="false"><span class="sw sw-matcha"></span><span><b>Matcha Cream</b><small>Hijau tenang</small></span></button></div>
 <p class="theme-group">Tegas</p>
-<div class="theme-grid"><button class="theme-card" type="button" data-color-pick="midnight" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#081A33,#123B6D 58%,#0284C7)"></span><span><b>Midnight Navy</b><small>Biru profesional</small></span></button><button class="theme-card" type="button" data-color-pick="carbon" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#111113,#2E2E33 58%,#9A3412)"></span><span><b>Carbon Amber</b><small>Hitam tegas</small></span></button><button class="theme-card" type="button" data-color-pick="espresso" aria-pressed="false"><span class="sw" style="background:linear-gradient(120deg,#241812,#5C3D2E 58%,#A67C52)"></span><span><b>Espresso Gold</b><small>Kopi premium</small></span></button></div>
+<div class="theme-grid"><button class="theme-card" type="button" data-color-pick="midnight" aria-pressed="false"><span class="sw sw-midnight"></span><span><b>Midnight Navy</b><small>Biru profesional</small></span></button><button class="theme-card" type="button" data-color-pick="carbon" aria-pressed="false"><span class="sw sw-carbon"></span><span><b>Carbon Amber</b><small>Hitam tegas</small></span></button><button class="theme-card" type="button" data-color-pick="espresso" aria-pressed="false"><span class="sw sw-espresso"></span><span><b>Espresso Gold</b><small>Kopi premium</small></span></button></div>
 </div>
-<div class="field" style="margin:20px 0 0"><label class="f" for="themeSelect">Mod paparan</label>
+<div class="field mt-20"><label class="f" for="themeSelect">Mod paparan</label>
 <select id="themeSelect"><option value="system">Ikut sistem</option><option value="light">Cerah</option><option value="dark">Gelap</option></select></div>
 </div></details></div>
 
-<div class="card set-card"><h2>Enjin AI</h2>
+<div class="card"><h2>Enjin AI</h2>
 <p class="set-desc">Llama ialah enjin percuma lalai. Pilih Gemini, Claude atau Grok kalau nak ayat lagi kemas guna API key sendiri. Key disimpan dalam peranti ini sahaja dan hanya dihantar semasa generate. Kalau enjin pilihan gagal, AyatLaku automatik guna Llama.</p>
 <div class="set-summary"><div id="engineSummaryLine"></div>
-<div style="display:flex;gap:9px;align-items:center;margin-top:4px"><span class="dot" data-ai-dot></span><span data-ai-text>Menyemak…</span></div></div>
+<div class="ai-status"><span class="dot" data-ai-dot></span><span data-ai-text>Menyemak…</span></div></div>
 <div class="field"><label class="f" for="aiEngine">Enjin utama</label>
 <select id="aiEngine">
 <option value="llama">Llama (percuma, lalai)</option>
@@ -469,7 +496,7 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 </select></div>
 <div data-engine-fields="gemini">
 <div class="field"><label class="f" for="keyGemini">API key Gemini</label>
-<input type="password" id="keyGemini" placeholder="AQ.…" autocomplete="off"><p class="muted small" style="margin:6px 0 0">Key baharu Google AI Studio bermula dengan AQ. Key lama AIza mungkin ditolak Google.</p></div>
+<input type="password" id="keyGemini" placeholder="AQ.…" autocomplete="off"><p class="muted small note-6">Key baharu Google AI Studio bermula dengan AQ. Key lama AIza mungkin ditolak Google.</p></div>
 <div class="field"><label class="f" for="modelGemini">Model Gemini</label>
 <input type="text" id="modelGemini" placeholder="gemini-3.8-flash"></div>
 </div>
@@ -486,17 +513,17 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 <input type="text" id="modelGrok" placeholder="grok-3-mini"></div>
 </div>
 <button class="btn primary block" id="aiSaveBtn" type="button">Simpan tetapan AI</button>
-<button class="btn block" id="aiRecheck" type="button" style="margin-top:10px"><svg class="ic"><use href="#i-refresh"/></svg>Semak semula status AI</button>
-<p class="muted small" style="margin:12px 0 0">Kalau AI tidak dapat dicapai, AyatLaku automatik guna mod tempatan supaya kerja tak terhenti.</p>
+<button class="btn block mt-10" id="aiRecheck" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Semak semula status AI</button>
+<p class="muted small note-12">Kalau AI tidak dapat dicapai, AyatLaku automatik guna mod tempatan supaya kerja tak terhenti.</p>
 <div class="set-divider"></div>
 <h3>Penggunaan token</h3>
 <p class="muted small">Baki kuota sebenar provider tak boleh disemak guna API key biasa, jadi ini token yang digunakan melalui app ini pada peranti ini. Angka Llama ialah anggaran.</p>
 <div id="tokenUsage" class="small"></div>
-<button class="btn block" id="tokenResetBtn" type="button" style="margin-top:14px">Reset kiraan token</button>
+<button class="btn block mt-14" id="tokenResetBtn" type="button">Reset kiraan token</button>
 </div>
 
-<form class="card set-card" id="brandForm">
-<h2>Brand Voice</h2>
+<form class="card" id="brandForm">
+<h2>Suara Jenama</h2>
 <p class="set-desc">Tetapkan sekali, AyatLaku ikut gaya kedai anda setiap kali jana.</p>
 <div class="field"><label class="f" for="bName">Nama brand / kedai</label><input type="text" id="bName" placeholder="Contoh: Dapur Mak Long"></div>
 <div class="field"><label class="f" for="bStyle">Gaya bahasa</label>
@@ -506,28 +533,28 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 <option>Keibuan dan penyayang, fokus keluarga</option></select></div>
 <div class="field"><label class="f" for="bEmoji">Emoji</label>
 <select id="bEmoji"><option value="">Biasa</option><option>Sedikit sahaja</option><option>Banyak, meriah</option><option>Tanpa emoji</option></select></div>
-<div class="field"><label class="f" for="bCta">CTA kegemaran</label><input type="text" id="bCta" placeholder="Tekan beg kuning…"></div>
+<div class="field"><label class="f" for="bCta">Ayat ajakan kegemaran</label><input type="text" id="bCta" placeholder="Tekan beg kuning…"></div>
 <div class="field"><label class="f" for="bUse">Perkataan yang suka guna</label><input type="text" id="bUse" placeholder="Contoh: homemade, fresh, COD"></div>
 <div class="field"><label class="f" for="bAvoid">Perkataan yang elakkan</label><input type="text" id="bAvoid" placeholder="Contoh: murah gila, viral"></div>
-<button class="btn primary block" type="submit">Simpan Brand Voice</button>
+<button class="btn primary block" type="submit">Simpan Suara Jenama</button>
 </form>
 
-<div class="card set-card" id="installCard"><h2 id="installHeading">Pasang sebagai app</h2>
+<div class="card" id="installCard"><h2 id="installHeading">Pasang sebagai app</h2>
 <p class="set-desc" id="installText">Pasang AyatLaku di skrin utama untuk buka lebih laju dan guna offline untuk draf.</p>
-<button class="btn amber block" id="installBtn" type="button"><svg class="ic"><use href="#i-down"/></svg>Pasang AyatLaku</button>
-<p class="muted small" id="installHint" style="margin:12px 0 0">Android Chrome: tekan butang di atas. iPhone Safari: tekan Kongsi, kemudian “Add to Home Screen”.</p></div>
+<button class="btn amber block" id="installBtn" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg>Pasang AyatLaku</button>
+<p class="muted small note-12" id="installHint">Android Chrome: tekan butang di atas. iPhone Safari: tekan Kongsi, kemudian “Tambah ke Skrin Utama”.</p></div>
 
-<div class="card set-card"><h2>Data tempatan</h2>
-<p class="set-desc">Draf, pustaka produk, templat dan Brand Voice disimpan dalam pelayar peranti ini sahaja.</p>
+<div class="card"><h2>Data tempatan</h2>
+<p class="set-desc">Draf, pustaka produk, templat dan Suara Jenama disimpan dalam pelayar peranti ini sahaja.</p>
 <div class="set-actions">
 <button class="btn" id="exportBtn" type="button">Eksport data</button>
-<label class="btn" style="cursor:pointer">Import data<input type="file" id="importFile" accept="application/json" hidden></label>
-<button class="btn danger" id="clearBtn" type="button"><svg class="ic"><use href="#i-trash"/></svg>Padam semua data</button>
+<button class="btn" id="importBtn" type="button">Import data</button><input type="file" id="importFile" accept="application/json" hidden aria-label="Fail data untuk import">
+<button class="btn danger" id="clearBtn" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Padam semua data</button>
 </div></div>
 
-<p class="muted small" style="margin-top:20px;text-align:center">AyatLaku v3.17 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </div>
 </section>
+<footer class="app-footer"><p>AyatLaku v3.18 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p></footer>
 </main>
 
 <nav class="bottomnav" id="bottomNav" aria-label="Navigasi mudah alih"></nav>
@@ -541,13 +568,13 @@ main{margin-left:0;padding:calc(92px + env(safe-area-inset-top)) max(16px,env(sa
 const WORKER = "https://ayatlaku.mynjer.workers.dev"; // embedded, no user setting
 const PLATFORMS = {
  facebook:{label:"Facebook",short:"f",limit:63206,hint:"Ayat panjang & bercerita sesuai di sini"},
- tiktok:{label:"TikTok",short:"♪",limit:2200,hint:"Hook 3 saat pertama paling penting"},
+ tiktok:{label:"TikTok",short:"♪",limit:2200,hint:"Ayat pembuka 3 saat pertama paling penting"},
  threads:{label:"Threads",short:"@",limit:500,hint:"Pendek, conversational, ajak reply"},
- instagram:{label:"Instagram",short:"◎",limit:2200,hint:"Caption kemas + hashtag di hujung"},
+ instagram:{label:"Instagram",short:"◎",limit:2200,hint:"Kapsyen kemas + tanda pagar di hujung"},
  x:{label:"X",short:"X",limit:280,hint:"Satu idea, terus ke point"}
 };
 const TONES = ["Santai","Soft-sell","Storytelling","Hard-sell","Viral","Formal"];
-const NAV = [["dashboard","Dashboard","i-home"],["jana","Jana Posting","i-spark"],["idea","Idea Kandungan","i-bulb"],["draf","Draf","i-folder"],["tetapan","Tetapan","i-gear"]];
+const NAV = [["dashboard","Utama","i-home"],["jana","Jana Posting","i-pen"],["idea","Idea Kandungan","i-bulb"],["draf","Draf","i-folder"],["tetapan","Tetapan","i-gear"]];
 const LS = {drafts:"ayatlaku.v3.drafts",products:"ayatlaku.v3.products",templates:"ayatlaku.v3.templates",
  brand:"ayatlaku.v3.brand",stats:"ayatlaku.v3.stats",activity:"ayatlaku.v3.activity",theme:"ayatlaku.v3.theme",color:"ayatlaku.v3.colorTheme",collapsed:"ayatlaku.v3.collapsed",form:"ayatlaku.v3.form",results:"ayatlaku.v3.results",installed:"ayatlaku.v3.installed",ai:"ayatlaku.v3.ai",tokens:"ayatlaku.v3.tokens",panels:"ayatlaku.v3.panels"};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -607,8 +634,8 @@ async function copyText(t,msg="Disalin. Tinggal tampal di platform pilihan."){
 function logAct(text){activity.unshift({text,at:Date.now()});activity=activity.slice(0,30);save(LS.activity,activity)}
 
 /* ================= navigation ================= */
-function navHTML(mobile){const items=mobile?NAV.filter(([id])=>["dashboard","jana","draf"].includes(id)):NAV;return items.map(([id,label,ic])=>
- `<button type="button" class="${mobile?"":"nav-item"}" data-nav="${id}"><svg class="ic"><use href="#${ic}"/></svg><span class="lbl">${mobile?label.split(" ")[0]:label}</span>${id==="draf"?'<span class="badge" data-draft-badge hidden></span>':""}</button>`).join("")}
+function navHTML(mobile){return NAV.map(([id,label,ic])=>
+ `<button type="button" class="${mobile?"":"nav-item"}" data-nav="${id}"><svg class="ic" aria-hidden="true" focusable="false"><use href="#${ic}"/></svg><span class="lbl">${mobile?label.split(" ")[0]:label}</span>${id==="draf"?'<span class="badge" data-draft-badge hidden></span>':""}</button>`).join("")}
 $("#sideNav").innerHTML=navHTML(false); $("#bottomNav").innerHTML=navHTML(true);
 const VIEW_IDS=["dashboard","jana","idea","draf","tetapan"];
 let curView="dashboard",prevView="dashboard";
@@ -698,9 +725,9 @@ function renderTokenUsage(){
  const names={llama:"Llama (anggaran)",gemini:"Gemini",claude:"Claude",grok:"Grok"};
  el.innerHTML=Object.keys(names).map(k=>{
   const u=tokenUsage[k]||{total:0,calls:0,last:0};
-  return `<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)">
+  return `<div class="row token-row">
    <span><b>${names[k]}</b><br><span class="muted">${u.calls} kali generate</span></span>
-   <span style="text-align:right"><b>${u.total.toLocaleString("ms-MY")}</b> token<br>
+   <span class="align-right"><b>${u.total.toLocaleString("ms-MY")}</b> token<br>
    <span class="muted">terakhir ${u.last.toLocaleString("ms-MY")}</span></span></div>`;
  }).join("");
 }
@@ -777,8 +804,8 @@ function markStale(reason){
  if(!results.length)return;
  $("#resultsBox").classList.add("stale");
  $("#genMsg").textContent=reason==="product"
-  ?"Produk dah berubah. Ayat di bawah masih produk lama — tekan Jana semula untuk ayat baharu."
-  :"Pilihan dah berubah. Ayat di bawah masih ikut pilihan lama — tekan Jana semula untuk ayat baharu.";
+  ?"Produk dah berubah. Ayat di bawah masih produk lama. Tekan Jana semula untuk ayat baharu."
+  :"Pilihan dah berubah. Ayat di bawah masih ikut pilihan lama. Tekan Jana semula untuk ayat baharu.";
  $("#genBtn").querySelector("span").textContent="Jana semula dengan pilihan baharu";
  $("#genBtn").classList.add("attn");
 }
@@ -979,7 +1006,7 @@ function syncClearUrl(){const b=$("#clearUrlBtn");if(b)b.hidden=!$("#fUrl").valu
  syncClearUrl();
 })();
 
-/* product detect — Shopee/Lazada/TikTok often block bots, so slug from the
+/* product detect. Shopee/Lazada/TikTok often block bots, so slug from the
    link itself is a first-class fallback, never thrown away */
 $("#detectBtn").onclick=async()=>{
  const msg=$("#detectMsg"),rawInput=$("#fUrl").value,url=extractUrl(rawInput);
@@ -1022,12 +1049,12 @@ $("#detectBtn").onclick=async()=>{
  if(currentUrl&&urlKey(currentUrl)!==urlKey(url)){$("#detectBtn").click();return}
  const isShort=/^https:\/\/(s\.shopee|shope\.ee|vt\.tiktok|vm\.tiktok)/i.test(url);
  if(changedLink&&!detectedName)msg.textContent=editedAfterChange.has("fName")&&$("#fName").value.trim()
-  ?"Pautan dah tukar, tapi kesan automatik tak dapat nama produk baharu. Nama yang kau isi dikekalkan, semak sebelum jana."
+  ?"Pautan dah tukar, tapi kesan automatik tak dapat nama produk baharu. Nama yang anda isi dikekalkan, semak sebelum jana."
   :"Pautan dah tukar, tapi kesan automatik tak dapat nama produk baharu. Nama lama dikosongkan, isi nama produk baharu sebelum jana.";
  else if(filled&&!partial)msg.textContent="Siap dikesan. Semak nama dan harga sebelum jana.";
  else if(share.name)msg.textContent="Nama dan harga diambil dari ayat share Shopee. Semak, tambah kelebihan produk, kemudian terus jana.";
  else if($("#fName").value.trim())msg.textContent="Shopee sekat kesan automatik, jadi nama diambil dari pautan. Semak nama, isi harga dan kelebihan sendiri, kemudian terus jana.";
- else if(isShort)msg.textContent="Shopee masih sekat pautan pendek ni. Cara paling laju: dalam Shopee tekan Share, pilih Copy, tampal ayat penuh dia di sini — nama dan harga akan diambil dari ayat tu. Atau isi nama produk manual.";
+ else if(isShort)msg.textContent="Shopee masih sekat pautan pendek ni. Cara paling laju: dalam Shopee tekan Share, pilih Copy, tampal ayat penuh dia di sini. Nama dan harga akan diambil dari ayat tu. Atau isi nama produk manual.";
  else msg.textContent="Kesan automatik tak berjaya untuk pautan ini. Isi nama produk manual, borang lain tetap boleh guna.";
 };
 
@@ -1119,7 +1146,7 @@ async function callWorker(d){
  if(!Object.keys(out).length)throw new Error("Respons AI kosong");
  return out;
 }
-function skeleton(n){$("#resultsBox").innerHTML=Array.from({length:n},()=>'<div class="skel" style="margin-bottom:14px"><div style="width:38%"></div><div></div><div></div><div style="width:64%"></div></div>').join("")}
+function skeleton(n){$("#resultsBox").innerHTML=Array.from({length:n},()=>'<div class="skel mb-14"><div class="w-38"></div><div></div><div></div><div class="w-64"></div></div>').join("")}
 
 $("#genForm").addEventListener("submit",async e=>{
  e.preventDefault();
@@ -1155,24 +1182,24 @@ $("#genForm").addEventListener("submit",async e=>{
 
 function resultCard(r){
  const p=PLATFORMS[r.platform];
- return `<article class="card" style="margin-bottom:14px" data-result="${r.id}">
+ return `<article class="card mb-14" data-result="${r.id}">
  <div class="result-head"><span class="pf-ic">${p.short}</span>
- <div style="flex:1;min-width:140px"><h3>${p.label}${r.variant>1?" · Variasi "+r.variant:""}</h3>
+ <div class="result-main"><h3>${p.label}${r.variant>1?" · Variasi "+r.variant:""}</h3>
  <span class="small muted">${p.hint}</span></div>
  <span class="tag ${r.source}">${r.source==="ai"?"AI"+(r.engine?" · "+(r.engine.startsWith("gemini")?"Gemini":r.engine.startsWith("claude")?"Claude":r.engine.startsWith("grok")?"Grok":"Llama"):""):"Tempatan"}</span></div>
  <textarea data-text aria-label="Ayat ${p.label}">${esc(r.text)}</textarea>
- <div class="row" style="margin-top:6px"><span class="counter" data-counter></span>
- <span class="small muted" style="text-align:right">Had ${p.limit.toLocaleString()} aksara</span></div>
+ <div class="row mt-6"><span class="counter" data-counter></span>
+ <span class="small muted align-right">Had ${p.limit.toLocaleString()} aksara</span></div>
  <div class="actions">
-  <button class="btn sm primary" data-act="copy" type="button"><svg class="ic"><use href="#i-copy"/></svg>Salin</button>
-  <button class="btn sm" data-act="regen" type="button"><svg class="ic"><use href="#i-refresh"/></svg>Jana semula</button>
-  <button class="btn sm" data-act="save" type="button"><svg class="ic"><use href="#i-save"/></svg>Simpan draf</button>
-  <button class="btn sm" data-act="share" type="button"><svg class="ic"><use href="#i-share"/></svg>Kongsi</button>
+  <button class="btn sm primary" data-act="copy" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-copy"/></svg>Salin</button>
+  <button class="btn sm" data-act="regen" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg>Jana semula</button>
+  <button class="btn sm" data-act="save" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-save"/></svg>Simpan draf</button>
+  <button class="btn sm" data-act="share" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-share"/></svg>Kongsi</button>
  </div></article>`;
 }
 function renderResults(){
  $("#resultsBox").innerHTML=results.length?results.map(resultCard).join(""):
- `<div class="card empty"><svg class="ic"><use href="#i-spark"/></svg><h3>Hasil akan muncul di sini</h3><p style="margin:0">Isi borang dan tekan Jana.</p></div>`;
+ `<div class="card empty"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><h3>Hasil akan muncul di sini</h3><p class="m-0">Isi borang dan tekan Jana.</p></div>`;
  $$("#resultsBox [data-result]").forEach(card=>{
   const r=results.find(x=>x.id===card.dataset.result),ta=card.querySelector("[data-text]"),ct=card.querySelector("[data-counter]");
   const upd=()=>{r.text=ta.value;saveResults();const lim=PLATFORMS[r.platform].limit;
@@ -1205,7 +1232,7 @@ function saveDraft(r,scheduleAt=""){
  drafts.unshift({id:uid(),platform:r.platform,title:r.title||formData().name||"Draf",text:r.text,
   status:scheduleAt?"scheduled":"draft",scheduleAt,createdAt:Date.now()});
  save(LS.drafts,drafts);updateBadges();logAct("Simpan draf "+PLATFORMS[r.platform].label);
- toast(scheduleAt?"Draf berjadual disimpan. AyatLaku akan ingatkan di Dashboard.":"Draf disimpan. Boleh buka di tab Draf.");
+ toast(scheduleAt?"Draf berjadual disimpan. AyatLaku akan ingatkan di Utama.":"Draf disimpan. Boleh buka di tab Draf.");
 }
 
 /* ================= tools: hook / cta / hashtag / rewrite ================= */
@@ -1248,8 +1275,8 @@ const IDEAS=[
  ["Jualan","Sebelum & selepas","Tunjuk perubahan yang pelanggan boleh bayangkan.","", "Guna format sebelum/selepas, elak dakwaan melampau."],
  ["Jualan","FAQ pelanggan","Jawab 3 soalan paling kerap ditanya dalam komen.","", "Format soal jawab ringkas."],
  ["Jualan","Unboxing & first impression","Cerita pengalaman buka parcel dan guna kali pertama.","", "Gaya first impression yang jujur."],
- ["Viral","Hook POV","POV situasi relatable yang pelanggan selalu alami.","", "Mulakan dengan POV yang sangat spesifik."],
- ["Viral","Benda yang aku menyesal tak tahu awal","Format penyesalan yang buat orang berhenti scroll.","", "Hook penyesalan, kemudian tunjuk jalan keluar."],
+ ["Viral","Ayat pembuka POV","POV situasi relatable yang pelanggan selalu alami.","", "Mulakan dengan POV yang sangat spesifik."],
+ ["Viral","Benda yang aku menyesal tak tahu awal","Format penyesalan yang buat orang berhenti scroll.","", "Ayat pembuka penyesalan, kemudian tunjuk jalan keluar."],
  ["Viral","Rating jujur /10","Nilai aspek produk satu-satu secara telus.","", "Beri rating ikut aspek, kekal jujur."],
  ["Soft-sell","Rutin harian","Selit produk dalam rutin pagi/malam secara natural.","", "Jangan hard-sell, tunjuk dalam rutin sebenar."],
  ["Soft-sell","Cerita pelanggan","Kisah ringkas pelanggan dan masalah yang selesai.","", "Storytelling orang ketiga, tanpa reka testimoni palsu."],
@@ -1262,7 +1289,7 @@ function renderIdeas(){
  $("#ideaFilter").innerHTML=ideaCats.map(c=>`<button type="button" class="chip" data-cat="${c}" aria-pressed="${c===ideaCat}">${c}</button>`).join("");
  $("#ideaGrid").innerHTML=IDEAS.filter(i=>ideaCat==="Semua"||i[0]===ideaCat).map(i=>
   `<button type="button" class="card idea" data-idea="${IDEAS.indexOf(i)}"><span class="tag">${i[0]}</span>
-   <h3 style="margin-top:10px">${i[1]}</h3><p>${i[2]}</p></button>`).join("");
+   <h3 class="mt-10">${i[1]}</h3><p>${i[2]}</p></button>`).join("");
 }
 $("#ideaFilter").onclick=e=>{const b=e.target.closest("[data-cat]");if(b){ideaCat=b.dataset.cat;renderIdeas()}};
 document.addEventListener("click",e=>{
@@ -1283,19 +1310,19 @@ function renderDrafts(){
  $("#draftGrid").innerHTML=list.length?list.map(d=>{const p=PLATFORMS[d.platform]||PLATFORMS.facebook;
   return `<article class="card" data-draft="${d.id}">
   <div class="result-head"><span class="pf-ic">${p.short}</span>
-  <div style="flex:1;min-width:130px"><h3>${esc(d.title)}</h3><span class="small muted">${p.label} · ${fmtDate(d.createdAt)}</span></div>
+  <div class="draft-main"><h3>${esc(d.title)}</h3><span class="small muted">${p.label} · ${fmtDate(d.createdAt)}</span></div>
   <span class="tag ${d.status==="scheduled"?"sched":d.status==="published"?"pub":""}">${d.status==="scheduled"?"Berjadual":d.status==="published"?"Diterbit":"Draf"}</span></div>
-  ${d.scheduleAt?`<p class="small" style="margin:0 0 8px"><b>Jadual pos sendiri:</b> ${fmtDate(d.scheduleAt)}</p>`:""}
-  <p style="white-space:pre-wrap;margin:0;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden">${esc(d.text)}</p>
+  ${d.scheduleAt?`<p class="small sched-note"><b>Jadual pos sendiri:</b> ${fmtDate(d.scheduleAt)}</p>`:""}
+  <p class="draft-text">${esc(d.text)}</p>
   <div class="actions">
    <button class="btn sm primary" data-dact="copy" type="button">Salin</button>
    <button class="btn sm" data-dact="edit" type="button">Edit</button>
    <button class="btn sm" data-dact="share" type="button">Kongsi</button>
-   <button class="btn sm" data-dact="sched" type="button"><svg class="ic"><use href="#i-clock"/></svg>Jadual</button>
+   <button class="btn sm" data-dact="sched" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Jadual</button>
    ${d.status!=="published"?'<button class="btn sm" data-dact="pub" type="button">Tanda diterbit</button>':""}
-   <button class="btn sm danger" data-dact="del" type="button"><svg class="ic"><use href="#i-trash"/></svg>Padam</button>
+   <button class="btn sm danger" data-dact="del" type="button"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-trash"/></svg>Padam</button>
   </div></article>`}).join("")
- :`<div class="card empty" style="grid-column:1/-1"><svg class="ic"><use href="#i-folder"/></svg>
+ :`<div class="card empty empty-wide"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-folder"/></svg>
    <h3>${drafts.length?"Tiada draf padan dengan tapisan":"Belum ada draf lagi"}</h3>
    <p>Jana posting, kemudian tekan “Simpan draf” pada kad hasil.</p>
    <button class="btn primary" data-go="jana" type="button">Jana posting pertama</button></div>`;
@@ -1312,10 +1339,10 @@ $("#draftGrid").addEventListener("click",async e=>{
   drafts=drafts.filter(x=>x.id!==d.id);save(LS.drafts,drafts);renderDrafts();updateBadges();toast("Draf dipadam.")}
  if(act==="sched"||act==="edit"){
   const dlg=modal(`<h2>${act==="edit"?"Edit draf":"Jadualkan draf"}</h2>
-  ${act==="edit"?`<div class="field"><label class="f">Ayat</label><textarea id="mText" rows="8">${esc(d.text)}</textarea></div>`:""}
-  <div class="field"><label class="f">Tarikh &amp; masa untuk pos sendiri</label>
+  ${act==="edit"?`<div class="field"><label class="f" for="mText">Ayat</label><textarea id="mText" rows="8">${esc(d.text)}</textarea></div>`:""}
+  <div class="field"><label class="f" for="mWhen">Tarikh &amp; masa untuk pos sendiri</label>
   <input type="datetime-local" id="mWhen" value="${d.scheduleAt?toLocalInput(d.scheduleAt):""}"></div>
-  <p class="small muted">AyatLaku tak pos secara automatik. Bila masa tiba, draf ini akan ditonjolkan di Dashboard untuk anda salin dan pos.</p>
+  <p class="small muted">AyatLaku tak pos secara automatik. Bila masa tiba, draf ini akan ditonjolkan di Utama untuk anda salin dan pos.</p>
   <div class="actions"><button class="btn" id="mCancel" type="button">Batal</button>
   <button class="btn primary" id="mSave" type="button">Simpan</button></div>`);
   dlg.querySelector("#mCancel").onclick=()=>dlg.close();
@@ -1340,35 +1367,35 @@ function renderDash(){
  $("#statSched").textContent=drafts.filter(d=>d.status==="scheduled").length;
  $("#statPub").textContent=drafts.filter(d=>d.status==="published").length;
  const due=drafts.filter(d=>d.status==="scheduled"&&d.scheduleAt&&d.scheduleAt<=Date.now());
- $("#dueBox").innerHTML=due.length?`<div class="card due" style="margin-bottom:16px">
-  <h2>Masa untuk pos</h2><p class="muted small" style="margin:4px 0 10px">${due.length} draf berjadual dah tiba masanya. Salin dan pos di platform masing-masing.</p>
-  ${due.map(d=>`<div class="list-item"><div style="flex:1"><b>${esc(d.title)}</b><p>${PLATFORMS[d.platform]?.label||d.platform} · ${fmtDate(d.scheduleAt)}</p></div>
+ $("#dueBox").innerHTML=due.length?`<div class="card due mb-16">
+  <h2>Masa untuk pos</h2><p class="muted small due-note">${due.length} draf berjadual dah tiba masanya. Salin dan pos di platform masing-masing.</p>
+  ${due.map(d=>`<div class="list-item"><div class="flex-1"><b>${esc(d.title)}</b><p>${PLATFORMS[d.platform]?.label||d.platform} · ${fmtDate(d.scheduleAt)}</p></div>
   <button class="btn sm primary" data-due-copy="${d.id}" type="button">Salin ayat</button></div>`).join("")}</div>`:"";
  $$("[data-due-copy]").forEach(b=>b.onclick=()=>{const d=drafts.find(x=>x.id===b.dataset.dueCopy);if(d)copyText(d.text)});
  const recent=drafts.slice(0,4);
  $("#recentBox").innerHTML=recent.length?recent.map(d=>
   `<div class="list-item"><span class="pf-ic">${(PLATFORMS[d.platform]||{}).short||"•"}</span>
-   <div style="flex:1"><b>${esc(d.title)}</b><p>${esc(d.text)}</p></div>
+   <div class="flex-1"><b>${esc(d.title)}</b><p>${esc(d.text)}</p></div>
    <span class="tag">${d.status==="scheduled"?"Berjadual":d.status==="published"?"Diterbit":"Draf"}</span></div>`).join("")
-  +(activity.length?`<p class="small muted" style="margin:14px 0 0"><b>Aktiviti:</b> ${esc(activity[0].text)}</p>`:"")
-  :`<div class="empty" style="padding:20px"><p style="margin:0">Belum ada apa-apa lagi. Jana posting pertama, hasil dan draf akan berkumpul di sini.</p></div>`;
+  +(activity.length?`<p class="small muted mt-14"><b>Aktiviti:</b> ${esc(activity[0].text)}</p>`:"")
+  :`<div class="empty empty-pad"><p class="m-0">Belum ada apa-apa lagi. Jana posting pertama, hasil dan draf akan berkumpul di sini.</p></div>`;
  const day=new Date().getDate();
  $("#dashIdeas").innerHTML=[0,1,2].map(i=>{const idea=IDEAS[(day+i*5)%IDEAS.length];
-  return `<button type="button" class="card idea" data-idea="${IDEAS.indexOf(idea)}" style="box-shadow:none">
-  <span class="tag">${idea[0]}</span><h3 style="margin-top:8px">${idea[1]}</h3><p>${idea[2]}</p></button>`}).join("");
+  return `<button type="button" class="card idea no-shadow" data-idea="${IDEAS.indexOf(idea)}">
+  <span class="tag">${idea[0]}</span><h3 class="mt-8">${idea[1]}</h3><p>${idea[2]}</p></button>`}).join("");
  updateBadges();
 }
 
 /* ================= library & templates ================= */
 function renderLibrary(){
- $("#libraryBox").innerHTML=products.length?`<label class="f">Pustaka Produk</label><div class="chips">`+
-  products.map(p=>`<span class="chip" style="display:inline-flex;gap:8px;align-items:center">
-   <button type="button" data-load-product="${p.id}" style="border:0;background:none;font-weight:700;padding:0">${esc(p.name)}</button>
-   <button type="button" data-del-product="${p.id}" aria-label="Padam produk" style="border:0;background:none;color:var(--danger);font-weight:800;padding:0">×</button></span>`).join("")+"</div>":"";
- $("#templateBox").innerHTML=templates.length?`<label class="f">Templat penulisan</label><div class="chips">`+
-  templates.map(t=>`<span class="chip" style="display:inline-flex;gap:8px;align-items:center">
-   <button type="button" data-load-template="${t.id}" style="border:0;background:none;font-weight:700;padding:0">${esc(t.label)}</button>
-   <button type="button" data-del-template="${t.id}" aria-label="Padam templat" style="border:0;background:none;color:var(--danger);font-weight:800;padding:0">×</button></span>`).join("")+"</div>":"";
+ $("#libraryBox").innerHTML=products.length?`<span class="f f-label">Pustaka Produk</span><div class="chips">`+
+  products.map(p=>`<span class="chip chip-inline">
+   <button class="chip-load" type="button" data-load-product="${p.id}">${esc(p.name)}</button>
+   <button class="chip-del" type="button" data-del-product="${p.id}" aria-label="Padam produk">×</button></span>`).join("")+"</div>":"";
+ $("#templateBox").innerHTML=templates.length?`<span class="f f-label">Templat penulisan</span><div class="chips">`+
+  templates.map(t=>`<span class="chip chip-inline">
+   <button class="chip-load" type="button" data-load-template="${t.id}">${esc(t.label)}</button>
+   <button class="chip-del" type="button" data-del-template="${t.id}" aria-label="Padam templat">×</button></span>`).join("")+"</div>":"";
 }
 $("#saveProductBtn").onclick=()=>{const d=formData();if(d.name.length<3){toast("Isi nama produk dulu.");return}
  products.unshift({id:uid(),...d});products=products.slice(0,30);save(LS.products,products);renderLibrary();toast("Produk disimpan dalam pustaka.")};
@@ -1391,16 +1418,17 @@ function fillBrand(){$("#bName").value=brand.name||"";$("#bStyle").value=brand.s
  $("#bEmoji").value=brand.emoji||"";$("#bCta").value=brand.cta||"";
  $("#bUse").value=brand.use||"";$("#bAvoid").value=brand.avoid||"";
  $("#brandSummary").textContent=brand.name||brand.style?
-  `Brand Voice aktif: ${[brand.name,brand.style,brand.emoji].filter(Boolean).join(" · ")}`:
+  `Suara Jenama aktif: ${[brand.name,brand.style,brand.emoji].filter(Boolean).join(" · ")}`:
   "Belum ditetapkan. Tetapkan di Tetapan supaya ayat ikut gaya kedai anda."}
 $("#brandForm").addEventListener("submit",e=>{e.preventDefault();
  brand={name:$("#bName").value.trim(),style:$("#bStyle").value,emoji:$("#bEmoji").value,
   cta:$("#bCta").value.trim(),use:$("#bUse").value.trim(),avoid:$("#bAvoid").value.trim()};
- save(LS.brand,brand);fillBrand();toast("Brand Voice disimpan. Jana seterusnya akan ikut gaya ini.")});
+ save(LS.brand,brand);fillBrand();toast("Suara Jenama disimpan. Jana seterusnya akan ikut gaya ini.")});
 
 $("#exportBtn").onclick=()=>{
  const blob=new Blob([JSON.stringify({app:"AyatLaku",version:3,drafts,products,templates,brand,stats},null,2)],{type:"application/json"});
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ayatlaku-data.json";a.click();URL.revokeObjectURL(a.href)};
+$("#importBtn").onclick=()=>$("#importFile").click();
 $("#importFile").addEventListener("change",async e=>{
  try{const j=JSON.parse(await e.target.files[0].text());
   if(Array.isArray(j.drafts)){drafts=j.drafts;save(LS.drafts,drafts)}
@@ -1410,7 +1438,7 @@ $("#importFile").addEventListener("change",async e=>{
   renderLibrary();renderDash();toast("Data berjaya diimport.");
  }catch{toast("Fail tak dapat dibaca. Pastikan fail eksport AyatLaku.")}});
 $("#clearBtn").onclick=async()=>{
- if(!await confirmBox("Padam semua data tempatan?","Draf, pustaka produk, templat dan Brand Voice dalam peranti ini akan dipadam. Tindakan ini tak boleh dibatalkan.","Ya, padam semua"))return;
+ if(!await confirmBox("Padam semua data tempatan?","Draf, pustaka produk, templat dan Suara Jenama dalam peranti ini akan dipadam. Tindakan ini tak boleh dibatalkan.","Ya, padam semua"))return;
  Object.values(LS).forEach(k=>localStorage.removeItem(k));
  drafts=[];products=[];templates=[];brand={};stats={generated:0};activity=[];
  renderLibrary();fillBrand();renderDash();toast("Semua data tempatan dipadam.")};
@@ -1428,7 +1456,7 @@ function refreshInstallUI(){
   :"Pasang AyatLaku di skrin utama untuk buka lebih laju dan guna offline untuk draf.";
  $("#installHint").innerHTML=done
   ?'Dah buang app dan nak pasang semula? <button class="linkbtn" id="installReset" type="button">Tunjuk pilihan pasang</button>'
-  :"Di iPhone: buka dalam Safari, tekan Kongsi, kemudian Add to Home Screen.";
+  :"Di iPhone: buka dalam Safari, tekan Kongsi, kemudian Tambah ke Skrin Utama.";
  const reset=$("#installReset");
  if(reset)reset.onclick=()=>{save(LS.installed,false);refreshInstallUI()};
 }
@@ -1439,7 +1467,7 @@ async function doInstall(){
   if(r.outcome==="accepted"){save(LS.installed,true);toast("AyatLaku sedang dipasang.")}
   installPrompt=null;refreshInstallUI();return}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- toast(ios?"Di iPhone: tekan butang Kongsi dalam Safari, kemudian Add to Home Screen.":
+ toast(ios?"Di iPhone: tekan butang Kongsi dalam Safari, kemudian Tambah ke Skrin Utama.":
   "Buka menu pelayar (⋮) dan pilih Install app / Add to Home screen.");
 }
 $("#installBtn").onclick=doInstall;$("#installBtnTop").onclick=doInstall;

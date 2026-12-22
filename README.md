@@ -1,45 +1,65 @@
 # AyatLaku
 
-Info produk masuk, ayat posting keluar.
+AI copywriting generator untuk seller & affiliate Malaysia. Jana posting
+Facebook, TikTok, Threads, Instagram dan X dalam Bahasa Melayu dari satu
+borang produk.
 
-Penjana posting produk untuk seller dan affiliate Malaysia. Jana versi berbeza untuk Facebook, TikTok, Threads, Instagram dan X, simpan draf, jadualkan dalam draf, dan guna idea ikut musim.
+Live: https://aminjerr.github.io/ayatlaku/ · Worker: https://ayatlaku.mynjer.workers.dev
 
-## Versi 2.6.0
+## Ciri
 
-- URL Worker AI dibenam terus dalam app: `https://ayatlaku.mynjer.workers.dev`
-- Medan URL Worker dibuang dari Tetapan.
-- Jika Worker gagal, app cuba semula sekali, lepas tu guna mod asas tempatan dan tunjuk sebab kegagalan.
-- Icon dan logo AyatLaku baharu untuk header, favicon dan PWA.
-- Editor gambar dibuang.
-- Worker ada endpoint semakan `GET /health`.
+- **Dashboard** — statistik sebenar dari peranti (posting dijana, draf,
+  berjadual, diterbit), draf terbaru, idea dicadangkan, peringatan draf
+  berjadual yang dah tiba masa.
+- **Jana Posting** — kesan produk dari pautan, 6 nada (Santai, Soft-sell,
+  Storytelling, Hard-sell, Viral, Formal), 5 platform, panjang ayat,
+  1–3 variasi, arahan khas.
+- **Kad hasil** — edit terus, kiraan aksara + had platform, salin, jana
+  semula, simpan draf, kongsi (share sheet / intent X & Threads).
+- **Idea Kandungan** — musim & kempen (gaji, Ramadan/Raya, 11.11/12.12),
+  jualan, viral, soft-sell, harian. Klik idea → masuk terus ke borang.
+- **Draf** — cari, tapis platform/status, edit, jadual (peringatan pos
+  sendiri, bukan auto-post), tanda diterbit, padam dengan pengesahan.
+- **Brand Voice** — nama brand, gaya bahasa, emoji, CTA kegemaran,
+  perkataan digalakkan/dielakkan. Dipakai setiap janaan.
+- **Alat bantu** — Hook Generator, CTA Generator, Hashtag Assistant,
+  tulis semula ayat sedia ada, Pustaka Produk, templat penulisan.
+- **Tetapan** — tema Sistem/Cerah/Gelap, status AI ringkas, pasang PWA,
+  eksport/import/padam data tempatan.
 
-## Fail dalam pakej ini
+## Arkitektur
 
-- `index.html` - app penuh, satu fail, tiada build step
-- `manifest.webmanifest` - PWA manifest
-- `sw.js` - service worker, cache app shell sahaja, tidak cache respons AI
-- `logo.svg`, `logo-horizontal.svg`, `logo-horizontal-dark.svg`, `logo-icon.svg`, `logo-monochrome.svg`, `favicon.svg` - sistem identiti logo
-- `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icons/icon-maskable-512.png` - fail pemasangan app
-- `worker/index.js` - Cloudflare Worker untuk enjin AI
-- `worker/wrangler.toml` - konfigurasi Worker
-- `AUDIT.md` - laporan audit dan redesign
+```
+GitHub Pages (index.html, PWA) ──POST /generate, /detect──▶ Cloudflare Worker
+                                                              ├─ Gemini (secret GEMINI_API_KEY)
+                                                              └─ Workers AI (binding AI) — fallback
+Kalau Worker gagal: retry sekali → mod tempatan (templat dalam app)
+```
 
-## Deploy ke GitHub Pages
+- URL Worker **embed dalam kod**, tiada tetapan URL untuk pengguna.
+- API key hanya dalam Worker secret. Jangan letak dalam repo/frontend.
+- CORS dihadkan kepada `https://aminjerr.github.io` + localhost.
+- Data pengguna (draf, produk, templat, Brand Voice) dalam `localStorage`
+  peranti. Draf versi lama dimigrasikan automatik.
 
-1. Upload semua fail kecuali folder `worker` ke root repo `ayatlaku`.
-2. GitHub repo, Settings, Pages, deploy dari branch `main`, folder `/ (root)`.
-3. Buka `https://aminjerr.github.io/ayatlaku/`.
+## Deploy
 
-## Worker AI
+**Frontend (GitHub Pages):** upload semua fail root repo ini
+(`index.html`, `manifest.webmanifest`, `sw.js`, `icon.svg`,
+`icon-192.png`, `icon-512.png`) ke branch yang serve GitHub Pages.
 
-App sudah guna Worker `https://ayatlaku.mynjer.workers.dev/generate` dan `/detect` secara automatik. Pengguna tidak perlu isi URL dalam Tetapan.
+**Worker (Cloudflare):** paste `worker/index.js` ke Worker `ayatlaku`,
+pastikan binding `AI` dan secret `GEMINI_API_KEY` kekal, kemudian Deploy.
+Semak `https://ayatlaku.mynjer.workers.dev/` — patut balas `ok:true`.
+Frontend v3 serasi dengan Worker v2.6 sedia ada; v2.7 tambah sokongan
+panjang ayat, Brand Voice, arahan khas dan rate limit.
 
-Untuk update Worker, paste `worker/index.js` ke Cloudflare Worker bernama `ayatlaku`, kemudian Deploy. Binding Workers AI bernama `AI` dan secret `GEMINI_API_KEY` kekal seperti sedia ada. Domain `https://aminjerr.github.io` dibenarkan secara asal dalam kod Worker.
+## Nota jujur
 
-Semak status Worker di `https://ayatlaku.mynjer.workers.dev/health`.
-
-Jangan sesekali letak API key dalam `index.html`.
-
-## Nota jadual post
-
-Post berjadual disimpan sebagai draf berjadual. App ini tidak auto post ke akaun sosial, kerana itu memerlukan kelulusan API platform dan kebenaran akaun. Bila sampai masa, draf ditanda "Dah sampai masa" untuk dipost secara manual.
+- Tiada integrasi rasmi penerbitan platform: "jadual" ialah peringatan
+  untuk pos sendiri, "kongsi" guna share sheet / intent. App tak pernah
+  dakwa posting diterbit automatik.
+- Kesan produk bergantung pada meta tag pautan; Shopee/TikTok Shop
+  kadangkala sekat bot — borang tetap boleh isi manual.
+- Semak harga, stok dan dakwaan sebelum pos. AI diarahkan jangan reka
+  fakta, tapi semakan akhir tanggungjawab seller.

@@ -1,26 +1,23 @@
-const CACHE = "ayatlaku-v2-6-0-dashboard";
-const ASSETS = [
-  "./", "./index.html", "./manifest.webmanifest",
-  "./favicon.svg", "./favicon.ico", "./apple-touch-icon.png",
-  "./logo.svg", "./logo-horizontal.svg", "./logo-horizontal-dark.svg",
-  "./logo-icon.svg", "./logo-monochrome.svg", "./icon.svg",
-  "./icon-192.png", "./icon-512.png",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"
-];
+const CACHE = "ayatlaku-v3.0.0";
+const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== self.location.origin) return; // never cache AI /generate or /detect
+  if (e.request.method !== "GET") return;                 // AI calls always go to network
+  if (url.origin !== location.origin) return;             // fonts / worker untouched
   e.respondWith(
     fetch(e.request).then(res => {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return res;
-    }).catch(() => caches.match(e.request).then(r => r || caches.match("./index.html")))
+    }).catch(() => caches.match(e.request).then(hit => hit || caches.match("./index.html")))
   );
 });

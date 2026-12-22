@@ -1,16 +1,1 @@
-{
-  "name": "AyatLaku | Penjana posting produk",
-  "short_name": "AyatLaku",
-  "description": "Info produk masuk, ayat posting keluar.",
-  "lang": "ms",
-  "start_url": ".",
-  "scope": ".",
-  "display": "standalone",
-  "background_color": "#0f766e",
-  "theme_color": "#0f766e",
-  "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
-  ]
-}
+{"background_color":"#FAF7F2","description":"AI copywriting untuk seller dan affiliate Malaysia: Facebook, TikTok, Threads, Instagram dan X.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"ms","name":"AyatLaku — Jana Posting Jualan","scope":"./","short_name":"AyatLaku","start_url":"./index.html","theme_color":"#0F766E"}

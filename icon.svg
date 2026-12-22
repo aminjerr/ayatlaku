@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AyatLaku icon">
-  <rect width="512" height="512" rx="140" fill="#0F766E"/>
-  <path d="M124 112h264v176c0 73-59 132-132 132H124V112Z" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linejoin="round"/>
-  <path d="M124 420l90-90" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round"/>
-  <path d="M200 268l68-68 52 52 82-82" fill="none" stroke="#FBBF24" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M337 170h65v65" fill="none" stroke="#FBBF24" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#FAF7F2"/>
+  <path d="M12 8h40a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H31L18 59V48h-6a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#0F766E"/>
+  <path d="M32 16L44.5 42h-7.1l-2.4-5.6h-6L26.6 42H19.5zm0 10.8l-1.8 4.4h3.6z" fill="#FFFDF9"/>
+  <circle cx="49" cy="15" r="5" fill="#FBBF24"/>
 </svg>

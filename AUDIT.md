@@ -54,3 +54,27 @@ SSRF guard pada `/detect`.
 - Tiada auto-publish rasmi ke mana-mana platform; jadual = peringatan.
 - Variasi ke-2/3 dijana tempatan untuk jimat kuota AI (dilabel jelas).
 - Rate limit Worker ialah in-memory per isolate, bukan global.
+
+
+## v3.1 — bugfix hasil QA browser sebenar (Chromium, klik sebenar)
+
+Dijumpai melalui test automatik, bukan andaian:
+
+| Bug | Punca | Pembaikan |
+|---|---|---|
+| Buka app (PWA) skrin kosong, cuma nav | Routing init hantar `go("")` bila tiada `#hash` | `go(location.hash.slice(1))` + validasi ID, manifest `start_url` ke `#dashboard` |
+| Butang pasang masih ada lepas install | CSS `.btn{display:inline-flex}` override atribut `hidden` | `[hidden]{display:none!important}` + status "App dah dipasang", butang disembunyi bila standalone/installed |
+| Butang tengah bottom nav tak boleh tekan | Toast tak nampak duduk atas nav, tangkap klik | Toast `pointer-events:none` + `visibility:hidden` |
+| Link Shopee gagal kesan | Shopee sekat bot; slug fallback kotor (`I.123.456`) dan dibuang bila Worker gagal | Slug bersih jadi fallback utama, Worker ikut redirect short link dan pulang `finalUrl`, cuba Shopee item API, tolak tajuk generik/captcha |
+| Tampal ayat share Shopee tak jalan | Input `type=url` + regex https sahaja | `extractUrl()` ambil pautan dari ayat share, input jadi text |
+| Jadual lari 8 jam bila buka semula | `toISOString()` tukar ke UTC | Format masa tempatan `toLocalInput()` |
+| Back button / tukar hash view tak ikut | Tiada `hashchange` listener | Listener + `pushState` |
+| Borang & hasil hilang bila refresh | Tiada autosave | Autosave borang dan hasil terakhir |
+| Label menu collapse salah lepas reload | Label tak disync masa init | Sync masa init |
+| Versi lama kekal lepas update | SW lama terus kawal page | Cache v3.1, `reg.update()`, reload sekali bila controller bertukar |
+| Ayat tempatan pelik ("tengah cari yang berbaloi tengah cari") | Target lalai bertindih dengan opener | Opener dibaiki |
+
+QA v3.1: 24 semakan automatik (navigasi klik sebenar, back button, Shopee
+pautan penuh/pendek/ayat share, jadual 20:30 round-trip, persistence,
+status installed, overflow 320px/mobile/desktop) — semua lulus selepas
+pembaikan `[hidden]`.

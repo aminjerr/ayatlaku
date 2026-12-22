@@ -23,6 +23,7 @@
 --surface2:#1E2A26;--muted:#9FB0A8;--line:#2A3833;--shadow:0 8px 28px rgba(0,0,0,.28);
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -62,6 +63,7 @@ h2{font-size:18px;letter-spacing:-.02em;margin:0 0 4px}
 h3{font-size:15px;margin:0 0 4px}
 .sub{color:var(--muted);margin:0 0 22px;max-width:640px}
 .muted{color:var(--muted)} .small{font-size:12.5px}
+.linkbtn{background:none;border:0;padding:0;color:var(--teal);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
 /* ---------- components ---------- */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
 .grid{display:grid;gap:16px}
@@ -118,9 +120,9 @@ details.adv>div{padding:4px 0 12px}
 .skel{border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);padding:20px}
 .skel div{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--surface2),var(--line),var(--surface2));background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:10px}
 @keyframes sh{to{background-position:-200% 0}}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:90;transition:transform .25s;max-width:min(92vw,480px);text-align:center;box-shadow:var(--shadow)}
-.toast.show{transform:translate(-50%,0)}
-dialog{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:24px;width:min(94vw,560px);box-shadow:var(--shadow)}
+.toast{pointer-events:none;opacity:0;visibility:hidden;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:90;transition:transform .25s;max-width:min(92vw,480px);text-align:center;box-shadow:var(--shadow)}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+dialog{max-height:calc(100dvh - 40px);overflow:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:24px;width:min(94vw,560px);box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(16,22,19,.55)}
 .seg{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px}
 .seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:10px;font-weight:700;color:var(--muted);min-height:42px}
@@ -132,12 +134,12 @@ dialog::backdrop{background:rgba(16,22,19,.55)}
 .due{border-left:6px solid var(--amber-dark)}
 @media(max-width:860px){
 .sidebar{display:none}
-main{margin-left:0;padding:76px 16px calc(96px + env(safe-area-inset-bottom))}
-.topbar{display:flex;position:fixed;inset:0 0 auto 0;z-index:40;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+.topbar{display:flex;position:fixed;inset:0 0 auto 0;z-index:40;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--surface);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .topbar .logo-mark{width:34px;height:34px}
 .topbar b{font-size:17px}.topbar b span{color:var(--teal)}
 .topbar .btn{margin-left:auto}
-.bottomnav{display:flex;position:fixed;inset:auto 0 0 0;z-index:40;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.bottomnav{display:flex;position:fixed;inset:auto 0 0 0;z-index:40;background:var(--surface);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .bottomnav button{flex:1;border:0;background:transparent;border-radius:12px;padding:7px 2px;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;position:relative}
 .bottomnav button.active{color:var(--teal-dark)}
 .bottomnav .badge{position:absolute;top:2px;right:calc(50% - 22px);background:var(--amber);color:#3A2A02;border-radius:99px;font-size:10px;padding:0 6px;font-weight:800}
@@ -227,10 +229,10 @@ main{margin-left:0;padding:76px 16px calc(96px + env(safe-area-inset-bottom))}
 <form class="card" id="genForm">
 <h2>1 · Maklumat produk</h2>
 <div class="field" style="margin-top:14px"><label class="f" for="fUrl">Pautan produk <span>(Shopee, TikTok Shop, website)</span></label>
-<div class="row"><input type="url" id="fUrl" placeholder="https://…" inputmode="url">
+<div class="row"><input type="text" id="fUrl" autocomplete="off" placeholder="https://…" inputmode="url">
 <button class="btn" id="detectBtn" type="button"><svg class="ic"><use href="#i-search"/></svg>Kesan</button></div>
 <p class="small muted" id="detectMsg" style="margin:6px 0 0"></p></div>
-<div class="field"><label class="f" for="fName">Nama produk *</label><input type="text" id="fName" placeholder="Contoh: Sambal Bilis Rangup 200g" required></div>
+<div class="field"><label class="f" for="fName">Nama produk *</label><input type="text" id="fName" placeholder="Contoh: Sambal Bilis Rangup 200g"></div>
 <div class="field"><label class="f" for="fDesc">Penerangan ringkas</label><textarea id="fDesc" rows="3" placeholder="Apa produk ini, untuk siapa, apa yang istimewa…"></textarea></div>
 <div class="row">
 <div class="field"><label class="f" for="fCat">Kategori</label>
@@ -334,8 +336,8 @@ main{margin-left:0;padding:76px 16px calc(96px + env(safe-area-inset-bottom))}
 </div>
 <p class="muted small" style="margin-bottom:0">Kalau AI tidak dapat dicapai, AyatLaku automatik guna mod tempatan supaya kerja tak terhenti.</p></div>
 
-<div class="card"><h2>Pasang sebagai app</h2>
-<p class="muted small">Pasang AyatLaku di skrin utama untuk buka lebih laju dan guna offline untuk draf.</p>
+<div class="card" id="installCard"><h2 id="installHeading">Pasang sebagai app</h2>
+<p class="muted small" id="installText">Pasang AyatLaku di skrin utama untuk buka lebih laju dan guna offline untuk draf.</p>
 <button class="btn amber" id="installBtn" type="button"><svg class="ic"><use href="#i-down"/></svg>Pasang AyatLaku</button>
 <p class="muted small" id="installHint" style="margin-bottom:0">Android Chrome: tekan butang di atas. iPhone Safari: tekan Kongsi, kemudian “Add to Home Screen”.</p></div>
 
@@ -367,7 +369,7 @@ main{margin-left:0;padding:76px 16px calc(96px + env(safe-area-inset-bottom))}
 <button class="btn primary block" type="submit">Simpan Brand Voice</button>
 </form>
 </div>
-<p class="muted small" style="margin-top:20px">AyatLaku v3.0 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
+<p class="muted small" style="margin-top:20px">AyatLaku v3.1 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </section>
 </main>
 
@@ -390,15 +392,16 @@ const PLATFORMS = {
 const TONES = ["Santai","Soft-sell","Storytelling","Hard-sell","Viral","Formal"];
 const NAV = [["dashboard","Dashboard","i-home"],["jana","Jana Posting","i-spark"],["idea","Idea Kandungan","i-bulb"],["draf","Draf","i-folder"],["tetapan","Tetapan","i-gear"]];
 const LS = {drafts:"ayatlaku.v3.drafts",products:"ayatlaku.v3.products",templates:"ayatlaku.v3.templates",
- brand:"ayatlaku.v3.brand",stats:"ayatlaku.v3.stats",activity:"ayatlaku.v3.activity",theme:"ayatlaku.v3.theme",collapsed:"ayatlaku.v3.collapsed"};
+ brand:"ayatlaku.v3.brand",stats:"ayatlaku.v3.stats",activity:"ayatlaku.v3.activity",theme:"ayatlaku.v3.theme",collapsed:"ayatlaku.v3.collapsed",form:"ayatlaku.v3.form",results:"ayatlaku.v3.results",installed:"ayatlaku.v3.installed"};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function load(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch{return f}}
-function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 
 /* migrate old draft keys (backward compatible) */
 (function migrate(){
+ for(const k of Object.keys(localStorage)) if(/worker.*url|api.*url/i.test(k)) localStorage.removeItem(k);
  if(localStorage.getItem(LS.drafts))return;
  for(const k of Object.keys(localStorage)){
   if(/draft/i.test(k)&&k!==LS.drafts){
@@ -409,8 +412,6 @@ function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
    }catch{}
   }
  }
- /* remove obsolete worker-url settings from older versions */
- for(const k of Object.keys(localStorage)) if(/worker.*url|api.*url/i.test(k)) localStorage.removeItem(k);
 })();
 
 let drafts=load(LS.drafts,[]), products=load(LS.products,[]), templates=load(LS.templates,[]);
@@ -427,8 +428,10 @@ function confirmBox(title,body,okLabel="Ya, teruskan"){return new Promise(res=>{
  const d=modal(`<h2>${esc(title)}</h2><p class="muted">${esc(body)}</p>
  <div class="actions"><button class="btn" id="mNo" type="button">Batal</button>
  <button class="btn primary" id="mYes" type="button">${esc(okLabel)}</button></div>`);
- d.querySelector("#mNo").onclick=()=>{d.close();res(false)};
- d.querySelector("#mYes").onclick=()=>{d.close();res(true)};
+ let settled=false;const done=v=>{if(!settled){settled=true;res(v)}};
+ d.querySelector("#mNo").onclick=()=>{d.close();done(false)};
+ d.querySelector("#mYes").onclick=()=>{d.close();done(true)};
+ d.addEventListener("close",()=>done(false),{once:true});
 })}
 async function copyText(t,msg="Disalin. Tinggal tampal di platform pilihan."){
  try{await navigator.clipboard.writeText(t);toast(msg)}
@@ -440,12 +443,16 @@ function logAct(text){activity.unshift({text,at:Date.now()});activity=activity.s
 function navHTML(mobile){return NAV.map(([id,label,ic])=>
  `<button type="button" class="${mobile?"":"nav-item"}" data-nav="${id}"><svg class="ic"><use href="#${ic}"/></svg><span class="lbl">${mobile?label.split(" ")[0]:label}</span>${id==="draf"?'<span class="badge" data-draft-badge hidden></span>':""}</button>`).join("")}
 $("#sideNav").innerHTML=navHTML(false); $("#bottomNav").innerHTML=navHTML(true);
-function go(id){
+const VIEW_IDS=["dashboard","jana","idea","draf","tetapan"];
+function go(id,push=true){
+ if(!VIEW_IDS.includes(id))id="dashboard";
  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+id));
  $$("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===id));
- history.replaceState(null,"","#"+id); window.scrollTo({top:0});
+ if(push&&location.hash!=="#"+id){try{history.pushState(null,"","#"+id)}catch{location.hash=id}}
+ window.scrollTo({top:0});
  if(id==="dashboard")renderDash(); if(id==="draf")renderDrafts();
 }
+window.addEventListener("hashchange",()=>go(location.hash.slice(1),false));
 document.addEventListener("click",e=>{
  const n=e.target.closest("[data-nav]"); if(n){e.preventDefault();go(n.dataset.nav);return}
  const g=e.target.closest("[data-go]"); if(g)go(g.dataset.go);
@@ -454,6 +461,7 @@ $("#collapseBtn").onclick=()=>{document.body.classList.toggle("collapsed");
  save(LS.collapsed,document.body.classList.contains("collapsed"));
  $("#collapseBtn").textContent=document.body.classList.contains("collapsed")?"Besarkan menu":"Kecilkan menu"};
 if(load(LS.collapsed,false))document.body.classList.add("collapsed");
+$("#collapseBtn").textContent=document.body.classList.contains("collapsed")?"Besarkan menu":"Kecilkan menu";
 
 /* ================= theme ================= */
 function applyTheme(pref){
@@ -495,8 +503,31 @@ $("#pfChips").onclick=e=>{const b=e.target.closest("[data-pf]");if(!b)return;con
  $$("#pfChips .chip").forEach(c=>c.setAttribute("aria-pressed",selPf.has(c.dataset.pf)))};
 $("#draftPf").innerHTML='<option value="">Semua platform</option>'+Object.entries(PLATFORMS).map(([k,p])=>`<option value="${k}">${p.label}</option>`).join("");
 
-function formData(){return{
- url:$("#fUrl").value.trim(),link:$("#fUrl").value.trim(),name:$("#fName").value.trim(),product:$("#fName").value.trim(),
+function extractUrl(raw){
+ const s=String(raw||"").trim(); if(!s)return "";
+ let m=s.match(/https?:\/\/[^\s"'<>]+/i);
+ if(!m)m=s.match(/(?:www\.)?(?:[a-z0-9-]+\.)+(?:com\.my|my|com|net|shop|store)(?:\/[^\s"'<>]*)?/i);
+ if(!m)return "";
+ let u=m[0].replace(/[)\]}>.,;!]+$/,"");
+ if(!/^https?:\/\//i.test(u))u="https://"+u;
+ return u;
+}
+function slugName(url){
+ try{
+  const u=new URL(url);
+  const segs=u.pathname.split("/").filter(Boolean).map(s=>{try{return decodeURIComponent(s)}catch{return s}});
+  let seg=segs.find(s=>/-i\.\d+\.\d+/i.test(s))||segs.filter(s=>s.includes("-")).sort((a,b)=>b.length-a.length)[0]||"";
+  seg=seg.replace(/-i\.\d+\.\d+.*$/i,"").replace(/\.(html?|php)$/i,"");
+  if(/^(product|item|shop|universal-link|share|p)$/i.test(seg))return "";
+  const words=seg.replace(/[-_+]+/g," ").replace(/\s+/g," ").trim()
+   .split(" ").filter(w=>w&&!/^\d{5,}$/.test(w)&&!/^i\.\d/i.test(w));
+  if(words.length<2)return "";
+  return words.join(" ").replace(/\b\w/g,c=>c.toUpperCase()).slice(0,100);
+ }catch{return ""}
+}
+const GENERIC_NAME=/shopee|lazada|tiktok shop|login|log in|captcha|verify|page not found|access denied|just a moment/i;
+function formData(){const link=extractUrl($("#fUrl").value);return{
+ url:link,link,name:$("#fName").value.trim(),product:$("#fName").value.trim(),
  description:$("#fDesc").value.trim(),category:$("#fCat").value,price:$("#fPrice").value.trim(),
  benefit:$("#fBenefit").value.trim(),benefits:$("#fBenefit").value.trim(),target:$("#fTarget").value.trim(),
  hook:$("#fHook").value.trim(),tone:selTone,platforms:[...selPf],length:$("#fLen").value,
@@ -505,31 +536,45 @@ function formData(){return{
 function fillForm(d={}){$("#fUrl").value=d.url||d.link||"";$("#fName").value=d.name||d.product||"";
  $("#fDesc").value=d.description||"";$("#fCat").value=d.category||"";$("#fPrice").value=d.price||"";
  $("#fBenefit").value=d.benefit||d.benefits||"";$("#fTarget").value=d.target||"";$("#fHook").value=d.hook||"";
- if(d.instruction)$("#fInstr").value=d.instruction}
+ if(d.instruction!==undefined)$("#fInstr").value=d.instruction||"";
+ if(d.tone&&TONES.includes(d.tone)){selTone=d.tone;$$("#toneChips .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.tone===selTone))}
+ if(Array.isArray(d.platforms)&&d.platforms.length){selPf=new Set(d.platforms.filter(k=>PLATFORMS[k]));
+  $$("#pfChips .chip").forEach(c=>c.setAttribute("aria-pressed",selPf.has(c.dataset.pf)))}
+ if(d.length)$("#fLen").value=d.length;
+ if(d.variations)$("#fVar").value=String(d.variations);
+}
 
-/* product detect */
+/* product detect — Shopee/Lazada/TikTok often block bots, so slug from the
+   link itself is a first-class fallback, never thrown away */
 $("#detectBtn").onclick=async()=>{
- const url=$("#fUrl").value.trim(),msg=$("#detectMsg");
- if(!/^https:\/\//i.test(url)){msg.textContent="Masukkan pautan penuh bermula https:// dulu.";return}
+ const msg=$("#detectMsg"),url=extractUrl($("#fUrl").value);
+ if(!url){msg.textContent="Tampal pautan produk dulu. Ayat share Shopee pun boleh, AyatLaku ambil pautan dalamnya.";return}
+ $("#fUrl").value=url;
+ const fromSlug=slugName(url);
+ if(fromSlug&&!$("#fName").value.trim())$("#fName").value=fromSlug;
  const btn=$("#detectBtn");btn.disabled=true;msg.textContent="Sedang kesan maklumat produk…";
+ let filled=false,partial=false;
  try{
   const c=new AbortController();setTimeout(()=>c.abort(),20000);
   const r=await fetch(WORKER+"/detect",{method:"POST",headers:{"Content-Type":"application/json"},
    body:JSON.stringify({url,link:url}),signal:c.signal});
-  const j=await r.json().catch(()=>({})); if(!r.ok||j.ok===false)throw new Error(j.error||"detect gagal");
-  const p=j.product||j.data||j;
-  if(p.name||p.title)$("#fName").value=p.name||p.title;
-  if(p.description)$("#fDesc").value=p.description;
-  if(p.price)$("#fPrice").value=String(p.price).startsWith("RM")?p.price:"RM"+p.price;
-  if(p.category)$("#fCat").value=[...$("#fCat").options].some(o=>o.value===p.category)?p.category:"";
-  msg.textContent="Siap dikesan. Semak dan betulkan mana yang perlu sebelum jana.";
- }catch{
-  /* local fallback: guess name from URL slug */
-  try{const slug=new URL(url).pathname.split("/").filter(Boolean).pop()||"";
-   const guess=decodeURIComponent(slug).replace(/[-_]+/g," ").replace(/\b\w/g,c=>c.toUpperCase()).slice(0,80);
-   if(guess&&!$("#fName").value)$("#fName").value=guess;}catch{}
-  msg.textContent="Kesan automatik tak berjaya untuk pautan ini. Nama dicadangkan dari pautan, sila lengkapkan sendiri.";
- }finally{btn.disabled=false}
+  const j=await r.json().catch(()=>({}));
+  const p=j.product||j.data||{};
+  const finalSlug=slugName(j.finalUrl||p.finalUrl||"");
+  const nm=(p.name||p.title||"").trim();
+  if(nm&&!GENERIC_NAME.test(nm)){$("#fName").value=nm;filled=true}
+  else if(finalSlug){$("#fName").value=finalSlug;partial=true}
+  if(p.description&&!GENERIC_NAME.test(p.description)){$("#fDesc").value=p.description;filled=true}
+  if(p.price){const pr=String(p.price).replace(/^RM\s*/i,"");$("#fPrice").value="RM"+pr;filled=true}
+  if(p.category&&[...$("#fCat").options].some(o=>o.value===p.category))$("#fCat").value=p.category;
+  partial=partial||j.partial===true;
+ }catch{/* network/worker down: slug fallback below still applies */}
+ btn.disabled=false;saveForm();
+ const isShort=/^https:\/\/(s\.shopee|shope\.ee|vt\.tiktok|vm\.tiktok)/i.test(url);
+ if(filled&&!partial)msg.textContent="Siap dikesan. Semak nama dan harga sebelum jana.";
+ else if($("#fName").value.trim())msg.textContent="Shopee sekat kesan automatik, jadi nama diambil dari pautan. Semak nama, isi harga dan kelebihan sendiri, kemudian terus jana.";
+ else if(isShort)msg.textContent="Pautan pendek ni tak ada nama produk dalamnya dan Shopee sekat kesan automatik. Buka pautan tu dalam browser, salin pautan penuh dari address bar, tampal semula di sini — atau isi nama produk manual.";
+ else msg.textContent="Kesan automatik tak berjaya untuk pautan ini. Isi nama produk manual, borang lain tetap boleh guna.";
 };
 
 /* ================= local fallback generator ================= */
@@ -543,13 +588,13 @@ function hashtags(d,n=6){
 function localText(d,pf,s){
  const name=d.name||"produk ini", price=d.price?` Harga ${d.price}.`:"", link=d.link?`\n${d.link}`:"",
   ben=d.benefit?d.benefit.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean):[],
-  target=d.target||"korang yang tengah cari yang berbaloi", hook=d.hook?` Sempena ${d.hook}, ini masa yang sesuai.`:"",
+  target=d.target||"korang", hook=d.hook?` Sempena ${d.hook}, ini masa yang sesuai.`:"",
   cta=brand.cta||pick(["Tekan link untuk tengok sendiri, jangan tunggu lama-lama.","Klik link di bawah, semak detail dan terus checkout kalau berkenan.","Nak cuba? Link ada di bawah, pos laju insya-Allah."],s);
  const openers={
-  "Santai":[`Korang, aku jumpa ${name} ni terus rasa nak share.`,`Ok ni serius best. ${name}.`,`Siapa tengah cari ${name.toLowerCase()}? Meh tengok ni.`],
-  "Soft-sell":[`Kalau ${target} tengah cari pilihan yang lebih senang, ${name} ni boleh dipertimbangkan.`,`Tak perlu pening-pening. ${name} dibuat untuk mudahkan hari korang.`],
+  "Santai":[`Korang, aku jumpa ${name} ni terus rasa nak share.`,`Ok ni serius best. ${name}.`,`Siapa tengah cari ${name}? Meh tengok ni.`],
+  "Soft-sell":[`Kalau tengah cari pilihan yang lebih senang, ${name} ni boleh dipertimbangkan.`,`Tak perlu pening-pening. ${name} dibuat untuk mudahkan hari korang.`],
   "Storytelling":[`Dulu aku pun skeptikal. Sampailah aku cuba ${name} sendiri.`,`Cerita dia bermula bila aku dah penat cuba macam-macam. Lepas tu jumpa ${name}.`],
-  "Hard-sell":[`Jangan scroll dulu. ${name} ni memang untuk ${target}.`,`Stop. Kalau korang perlukan ${name.toLowerCase()}, baca sampai habis.`],
+  "Hard-sell":[`Jangan scroll dulu. ${name} ni memang untuk ${target}.`,`Stop. Kalau korang perlukan ${name}, baca sampai habis.`],
   "Viral":[`POV: korang baru jumpa ${name} dan terus faham kenapa ramai share.`,`Benda ni lalu FYP aku berkali-kali, akhirnya aku faham kenapa.`],
   "Formal":[`Memperkenalkan ${name}, pilihan praktikal untuk ${target}.`,`${name} kini tersedia untuk tempahan.`]
  };
@@ -622,7 +667,7 @@ $("#genForm").addEventListener("submit",async e=>{
  stats.generated=(stats.generated||0)+results.length;save(LS.stats,stats);
  logAct(`Jana ${results.length} posting untuk ${d.name} (${source==="ai"?"AI":"mod tempatan"})`);
  if(source==="ai")$("#genMsg").textContent="Siap. Semak harga dan dakwaan sebelum pos, kemudian salin atau simpan draf.";
- renderResults();updateBadges();
+ renderResults();saveResults();updateBadges();
  btn.disabled=false;btn.querySelector("span").textContent="Jana posting sekarang";
  $("#resultsBox").scrollIntoView({behavior:"smooth",block:"start"});
 });
@@ -649,7 +694,7 @@ function renderResults(){
  `<div class="card empty"><svg class="ic"><use href="#i-spark"/></svg><h3>Hasil akan muncul di sini</h3><p style="margin:0">Isi borang dan tekan Jana.</p></div>`;
  $$("#resultsBox [data-result]").forEach(card=>{
   const r=results.find(x=>x.id===card.dataset.result),ta=card.querySelector("[data-text]"),ct=card.querySelector("[data-counter]");
-  const upd=()=>{r.text=ta.value;const lim=PLATFORMS[r.platform].limit;
+  const upd=()=>{r.text=ta.value;saveResults();const lim=PLATFORMS[r.platform].limit;
    ct.textContent=`${ta.value.length.toLocaleString()} / ${lim.toLocaleString()} aksara`;
    ct.classList.toggle("over",ta.value.length>lim)};
   ta.addEventListener("input",upd);upd();
@@ -700,8 +745,15 @@ $("#rewriteBtn").onclick=async()=>{
  let ai={},src="ai";try{ai=await callWorker(d)}catch{src="local"}
  results=d.platforms.map(pf=>({id:uid(),platform:pf,variant:1,source:ai[pf]?"ai":"local",title:d.name,
   text:ai[pf]||(txt.replace(/\s+/g," ")+"\n\n"+(brand.cta||"Tekan link untuk detail penuh.")+"\n"+hashtags(d,5)),createdAt:Date.now()}));
- renderResults();toast(src==="ai"?"Ayat siap dibaiki oleh AI.":"AI tak dapat dicapai, ayat dikemaskan secara tempatan.");
+ renderResults();saveResults();toast(src==="ai"?"Ayat siap dibaiki oleh AI.":"AI tak dapat dicapai, ayat dikemaskan secara tempatan.");
 };
+
+/* ================= autosave borang & hasil ================= */
+let saveFormT;
+function saveForm(){clearTimeout(saveFormT);saveFormT=setTimeout(()=>save(LS.form,formData()),250)}
+$("#genForm").addEventListener("input",saveForm);
+$("#genForm").addEventListener("change",saveForm);
+function saveResults(){save(LS.results,results.slice(0,15))}
 
 /* ================= ideas ================= */
 const IDEAS=[
@@ -733,11 +785,13 @@ $("#ideaFilter").onclick=e=>{const b=e.target.closest("[data-cat]");if(b){ideaCa
 document.addEventListener("click",e=>{
  const b=e.target.closest("[data-idea]");if(!b)return;const i=IDEAS[+b.dataset.idea];
  if(i[3])$("#fHook").value=i[3];
- $("#fInstr").value=i[4];go("jana");
+ $("#fInstr").value=i[4];saveForm();go("jana");
  toast(`Idea “${i[1]}” dah masuk borang. Isi produk dan tekan Jana.`);
 });
 
 /* ================= drafts ================= */
+function toLocalInput(ts){const d=new Date(ts),pad=n=>String(n).padStart(2,"0");
+ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`}
 function fmtDate(t){return t?new Date(t).toLocaleString("ms-MY",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):""}
 function renderDrafts(){
  const q=$("#draftSearch").value.toLowerCase(),pf=$("#draftPf").value,st=$("#draftStatus").value;
@@ -777,7 +831,7 @@ $("#draftGrid").addEventListener("click",async e=>{
   const dlg=modal(`<h2>${act==="edit"?"Edit draf":"Jadualkan draf"}</h2>
   ${act==="edit"?`<div class="field"><label class="f">Ayat</label><textarea id="mText" rows="8">${esc(d.text)}</textarea></div>`:""}
   <div class="field"><label class="f">Tarikh &amp; masa untuk pos sendiri</label>
-  <input type="datetime-local" id="mWhen" value="${d.scheduleAt?new Date(d.scheduleAt).toISOString().slice(0,16):""}"></div>
+  <input type="datetime-local" id="mWhen" value="${d.scheduleAt?toLocalInput(d.scheduleAt):""}"></div>
   <p class="small muted">AyatLaku tak pos secara automatik. Bila masa tiba, draf ini akan ditonjolkan di Dashboard untuk anda salin dan pos.</p>
   <div class="actions"><button class="btn" id="mCancel" type="button">Batal</button>
   <button class="btn primary" id="mSave" type="button">Simpan</button></div>`);
@@ -879,22 +933,52 @@ $("#clearBtn").onclick=async()=>{
  renderLibrary();fillBrand();renderDash();toast("Semua data tempatan dipadam.")};
 
 /* ================= PWA ================= */
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;$("#installBtnTop").hidden=false});
+const IS_STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function isInstalled(){return IS_STANDALONE||load(LS.installed,false)===true}
+function refreshInstallUI(){
+ const done=isInstalled();
+ $("#installBtnTop").hidden=done||!installPrompt;
+ $("#installBtn").hidden=done;
+ $("#installHeading").textContent=done?"App dah dipasang":"Pasang sebagai app";
+ $("#installText").textContent=done
+  ?"AyatLaku dah ada di skrin utama peranti ni. Buka dari icon AyatLaku untuk guna sebagai app."
+  :"Pasang AyatLaku di skrin utama untuk buka lebih laju dan guna offline untuk draf.";
+ $("#installHint").innerHTML=done
+  ?'Dah buang app dan nak pasang semula? <button class="linkbtn" id="installReset" type="button">Tunjuk pilihan pasang</button>'
+  :"Di iPhone: buka dalam Safari, tekan Kongsi, kemudian Add to Home Screen.";
+ const reset=$("#installReset");
+ if(reset)reset.onclick=()=>{save(LS.installed,false);refreshInstallUI()};
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;refreshInstallUI()});
+window.addEventListener("appinstalled",()=>{save(LS.installed,true);installPrompt=null;refreshInstallUI();toast("AyatLaku dah dipasang.")});
 async function doInstall(){
  if(installPrompt){installPrompt.prompt();const r=await installPrompt.userChoice;
-  if(r.outcome==="accepted"){$("#installBtnTop").hidden=true;toast("AyatLaku sedang dipasang.")}
-  installPrompt=null;return}
+  if(r.outcome==="accepted"){save(LS.installed,true);toast("AyatLaku sedang dipasang.")}
+  installPrompt=null;refreshInstallUI();return}
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  toast(ios?"Di iPhone: tekan butang Kongsi dalam Safari, kemudian Add to Home Screen.":
   "Buka menu pelayar (⋮) dan pilih Install app / Add to Home screen.");
 }
 $("#installBtn").onclick=doInstall;$("#installBtnTop").onclick=doInstall;
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))
- navigator.serviceWorker.register("sw.js").catch(()=>{});
+refreshInstallUI();
+if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps()
+ .then(apps=>{if(apps&&apps.length){save(LS.installed,true);refreshInstallUI()}}).catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+ const hadController=!!navigator.serviceWorker.controller;
+ let reloaded=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(hadController&&!reloaded){reloaded=true;location.reload()}
+ });
+ navigator.serviceWorker.register("sw.js").then(reg=>reg.update()).catch(()=>{});
+}
 
 /* ================= init ================= */
-renderIdeas();renderLibrary();fillBrand();renderDash();checkAI();
-go((location.hash||"#dashboard").slice(1) in {dashboard:1,jana:1,idea:1,draf:1,tetapan:1}?(location.hash.slice(1)):"dashboard");
+renderIdeas();renderLibrary();fillBrand();
+const savedForm=load(LS.form,null); if(savedForm)fillForm(savedForm);
+const savedResults=load(LS.results,[]);
+if(Array.isArray(savedResults)&&savedResults.length){results=savedResults;renderResults()}
+renderDash();checkAI();
+go(location.hash.slice(1),false);
 </script>
 </body>
 </html>

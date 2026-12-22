@@ -1,4 +1,4 @@
-const CACHE = "ayatlaku-v3.0.0";
+const CACHE = "ayatlaku-v3.1.0";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -15,8 +15,10 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin) return;             // fonts / worker untouched
   e.respondWith(
     fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+      }
       return res;
     }).catch(() => caches.match(e.request).then(hit => hit || caches.match("./index.html")))
   );

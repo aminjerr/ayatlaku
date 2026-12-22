@@ -1,1 +1,45 @@
-{"background_color":"#FAF7F2","description":"AI copywriting untuk seller dan affiliate Malaysia: Facebook, TikTok, Threads, Instagram dan X.","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icon-512.png","type":"image/png"},{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"ms","name":"AyatLaku — Jana Posting Jualan","scope":"./","short_name":"AyatLaku","start_url":"./index.html","theme_color":"#0F766E"}
+{
+ "background_color": "#FAF7F2",
+ "description": "AI copywriting untuk seller dan affiliate Malaysia: Facebook, TikTok, Threads, Instagram dan X.",
+ "display": "standalone",
+ "icons": [
+  {
+   "purpose": "any",
+   "sizes": "192x192",
+   "src": "icon-192.png",
+   "type": "image/png"
+  },
+  {
+   "purpose": "any",
+   "sizes": "512x512",
+   "src": "icon-512.png",
+   "type": "image/png"
+  },
+  {
+   "purpose": "maskable",
+   "sizes": "512x512",
+   "src": "icon-512.png",
+   "type": "image/png"
+  },
+  {
+   "purpose": "any",
+   "sizes": "any",
+   "src": "icon.svg",
+   "type": "image/svg+xml"
+  }
+ ],
+ "lang": "ms",
+ "name": "AyatLaku — Jana Posting Jualan",
+ "scope": "./",
+ "short_name": "AyatLaku",
+ "start_url": "./index.html#dashboard",
+ "theme_color": "#0F766E",
+ "id": "./index.html",
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://aminjerr.github.io/ayatlaku/manifest.webmanifest"
+  }
+ ],
+ "prefer_related_applications": false
+}

@@ -1,5 +1,11 @@
 # AUDIT — AyatLaku Redesign v3.0 (22 Dis 2026)
 
+## v3.10 / Worker v2.16 — Ralat Gemini jelas
+
+- Nota fallback kini papar mesej sebenar provider (cth. API key not valid), bukan kod status sahaja.
+- Gemini cuba model sandaran walaupun model diset dalam Tetapan; ralat API key terus berhenti dengan panduan semak key.
+- Placeholder key Gemini ditukar ke AQ. (key baharu Google AI Studio); key lama AIza mungkin ditolak Google.
+
 ## v3.9 / Worker v2.15 — Auto deploy Workers Builds
 
 - Worker deploy automatik dari GitHub: root directory `worker`, include paths `worker/*`, deploy command `npx wrangler deploy --keep-vars`.

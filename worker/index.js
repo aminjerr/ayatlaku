@@ -1,4 +1,4 @@
-// AyatLaku Worker v2.17 — AI gateway. Auto deploy via Cloudflare Workers Builds. Secrets stay here, never in frontend.
+// AyatLaku Worker v2.18 — AI gateway. Auto deploy via Cloudflare Workers Builds. Secrets stay here, never in frontend.
 // Bindings/secrets expected (already configured): AI (Workers AI), GEMINI_API_KEY (secret)
 // Optional var: ALLOWED_ORIGINS="https://aminjerr.github.io,http://localhost:5173"
 const PLATFORMS = ["facebook", "tiktok", "threads", "instagram", "x"];
@@ -221,7 +221,12 @@ async function providerError(name, r) {
   let msg = "";
   try { const j = await r.json(); msg = j?.error?.message || j?.message || ""; } catch {}
   msg = clean(msg, 180).replace(/(AIza|AQ\.|sk-ant-|xai-)[A-Za-z0-9._-]+/g, "$1…");
-  const e = new Error(name + " " + r.status + (msg ? ": " + msg : ""));
+  let shown = msg;
+  if (r.status === 503 && /high demand|overloaded|unavailable/i.test(msg))
+    shown = "model tengah sesak, cuba lagi sebentar";
+  else if (r.status === 429 && /quota|rate|resource.?exhausted/i.test(msg))
+    shown = "kuota atau had kadar tercapai, cuba lagi kemudian";
+  const e = new Error(name + " " + r.status + (shown ? ": " + shown : ""));
   e.status = r.status; e.providerMessage = msg; return e;
 }
 async function viaGemini(env, prompt, d = {}, ctx) {
@@ -237,14 +242,20 @@ async function viaGemini(env, prompt, d = {}, ctx) {
     if (model.startsWith("gemini-2.5")) generationConfig.thinkingConfig = { thinkingBudget: 0 };
     else if (model.startsWith("gemini-3")) generationConfig.thinkingConfig = { thinkingLevel: "low" };
     if (!prompt.plain) generationConfig.responseMimeType = "application/json";
-    const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-      { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": d.apiKey || env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: prompt.system }] },
-          contents: [{ role: "user", parts: [{ text: prompt.user }] }],
-          generationConfig
-        }) });
+    let r;
+    try {
+        r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": d.apiKey || env.GEMINI_API_KEY },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: prompt.system }] },
+            contents: [{ role: "user", parts: [{ text: prompt.user }] }],
+            generationConfig
+          }) });
+    } catch (netErr) {
+      lastErr = new Error("Gemini: sambungan gagal (" + clean(netErr?.message || netErr, 80) + ")");
+      lastErr.status = 503; continue;
+    }
     if (r.ok) {
       const j = await r.json();
       addUsage(ctx, j.usageMetadata?.promptTokenCount, j.usageMetadata?.candidatesTokenCount);
@@ -256,8 +267,9 @@ async function viaGemini(env, prompt, d = {}, ctx) {
       lastErr.message += " — semak API key dalam Tetapan, guna key baharu dari Google AI Studio";
       throw lastErr;
     }
-    // Only a bad model/request shape is worth retrying on another model.
-    if (![400, 404].includes(r.status)) throw lastErr;
+    // Bad model, quota and transient overload (503 high demand) are worth
+    // trying on the next model; auth errors are not.
+    if (![400, 404, 429, 500, 502, 503, 504].includes(r.status)) throw lastErr;
   }
   throw lastErr;
 }
@@ -376,8 +388,8 @@ async function handleGenerate(req, env, origin) {
       detail = text && String(text).trim() ? "respons tak boleh dibaca" : "respons kosong";
     } catch (e) {
       detail = String(e.message || e);
-      // Auth/quota/request errors will not heal by retrying per platform.
-      if ([400, 401, 403, 429].includes(e.status)) { errors.push(source + ": " + detail); continue; }
+      // Auth/quota/overload errors will not heal by retrying per platform.
+      if ([400, 401, 403, 429, 500, 502, 503, 504].includes(e.status)) { errors.push(source + ": " + detail); continue; }
     }
     // JSON for several platforms is the fragile part. Plain text, one
     // platform per call in parallel, almost always survives.
@@ -652,7 +664,7 @@ export default {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin, env) });
     if (url.pathname === "/" && req.method === "GET")
-      return json({ ok: true, service: "AyatLaku Worker", version: "2.17.0",
+      return json({ ok: true, service: "AyatLaku Worker", version: "2.18.0",
         aiBinding: !!env.AI, geminiKey: !!env.GEMINI_API_KEY, allowedOrigins: origins(env) }, 200, origin, env);
     if (!origins(env).includes(origin))
       return json({ ok: false, error: "Origin tidak dibenarkan." }, 403, origin, env);

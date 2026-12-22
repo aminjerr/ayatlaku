@@ -369,7 +369,7 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <button class="btn primary block" type="submit">Simpan Brand Voice</button>
 </form>
 </div>
-<p class="muted small" style="margin-top:20px">AyatLaku v3.1 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
+<p class="muted small" style="margin-top:20px">AyatLaku v3.2 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </section>
 </main>
 
@@ -544,20 +544,37 @@ function fillForm(d={}){$("#fUrl").value=d.url||d.link||"";$("#fName").value=d.n
  if(d.variations)$("#fVar").value=String(d.variations);
 }
 
+function shareInfo(raw){
+ const text=String(raw||"").replace(/https?:\/\/[^\s"'<>]+/gi," ").replace(/\s+/g," ").trim();
+ if(!text)return{name:"",price:""};
+ const price=(text.match(/RM\s?([\d,]+\.\d{2})/i)||[])[1]||"";
+ const pats=[/check out (.+?)(?: for RM| at RM| on shopee| get it|!|$)/i,
+  /lihat (.+?)(?: dengan harga| pada harga| di shopee|!|$)/i,
+  /dapatkan (.+?)(?: dengan harga| pada harga| di shopee|!|$)/i,
+  /beli (.+?)(?: dengan harga| pada harga| di shopee|!|$)/i];
+ for(const p of pats){const m=text.match(p);
+  if(m&&m[1].trim().length>=4)return{name:m[1].trim().slice(0,200),price}}
+ const leftover=text.replace(/get it on shopee now\.?/gi,"").replace(/for RM[\d,.]+/gi,"").trim();
+ if(leftover.length>=8&&leftover.length<=140&&leftover.includes(" ")&&!GENERIC_NAME.test(leftover))
+  return{name:leftover.slice(0,200),price};
+ return{name:"",price};
+}
 /* product detect — Shopee/Lazada/TikTok often block bots, so slug from the
    link itself is a first-class fallback, never thrown away */
 $("#detectBtn").onclick=async()=>{
- const msg=$("#detectMsg"),url=extractUrl($("#fUrl").value);
+ const msg=$("#detectMsg"),rawInput=$("#fUrl").value,url=extractUrl(rawInput);
  if(!url){msg.textContent="Tampal pautan produk dulu. Ayat share Shopee pun boleh, AyatLaku ambil pautan dalamnya.";return}
  $("#fUrl").value=url;
- const fromSlug=slugName(url);
+ const fromSlug=slugName(url),share=shareInfo(rawInput);
  if(fromSlug&&!$("#fName").value.trim())$("#fName").value=fromSlug;
+ if(share.name&&!$("#fName").value.trim())$("#fName").value=share.name;
+ if(share.price&&!$("#fPrice").value.trim())$("#fPrice").value="RM"+share.price;
  const btn=$("#detectBtn");btn.disabled=true;msg.textContent="Sedang kesan maklumat produk…";
  let filled=false,partial=false;
  try{
-  const c=new AbortController();setTimeout(()=>c.abort(),20000);
+  const c=new AbortController();setTimeout(()=>c.abort(),30000);
   const r=await fetch(WORKER+"/detect",{method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({url,link:url}),signal:c.signal});
+   body:JSON.stringify({url,link:url,text:rawInput}),signal:c.signal});
   const j=await r.json().catch(()=>({}));
   const p=j.product||j.data||{};
   const finalSlug=slugName(j.finalUrl||p.finalUrl||"");
@@ -572,8 +589,9 @@ $("#detectBtn").onclick=async()=>{
  btn.disabled=false;saveForm();
  const isShort=/^https:\/\/(s\.shopee|shope\.ee|vt\.tiktok|vm\.tiktok)/i.test(url);
  if(filled&&!partial)msg.textContent="Siap dikesan. Semak nama dan harga sebelum jana.";
+ else if(share.name)msg.textContent="Nama dan harga diambil dari ayat share Shopee. Semak, tambah kelebihan produk, kemudian terus jana.";
  else if($("#fName").value.trim())msg.textContent="Shopee sekat kesan automatik, jadi nama diambil dari pautan. Semak nama, isi harga dan kelebihan sendiri, kemudian terus jana.";
- else if(isShort)msg.textContent="Pautan pendek ni tak ada nama produk dalamnya dan Shopee sekat kesan automatik. Buka pautan tu dalam browser, salin pautan penuh dari address bar, tampal semula di sini — atau isi nama produk manual.";
+ else if(isShort)msg.textContent="Shopee masih sekat pautan pendek ni. Cara paling laju: dalam Shopee tekan Share, pilih Copy, tampal ayat penuh dia di sini — nama dan harga akan diambil dari ayat tu. Atau isi nama produk manual.";
  else msg.textContent="Kesan automatik tak berjaya untuk pautan ini. Isi nama produk manual, borang lain tetap boleh guna.";
 };
 

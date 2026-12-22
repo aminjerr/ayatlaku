@@ -1,4 +1,4 @@
-const CACHE = "ayatlaku-v3.1.0";
+const CACHE = "ayatlaku-v3.2.0";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

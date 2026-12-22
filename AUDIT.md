@@ -78,3 +78,25 @@ QA v3.1: 24 semakan automatik (navigasi klik sebenar, back button, Shopee
 pautan penuh/pendek/ayat share, jadual 20:30 round-trip, persistence,
 status installed, overflow 320px/mobile/desktop) — semua lulus selepas
 pembaikan `[hidden]`.
+
+
+## v3.2 / Worker v2.9 — pautan pendek Shopee
+
+Kes sebenar: `s.shopee.com.my/...` masih gagal. Pautan pendek Shopee
+redirect ke `universal-link/product/<shop>/<item>` (tiada nama produk)
+dan/atau halaman login, jadi slug dari URL akhir kosong dan Shopee API
+disekat. Pembaikan Worker v2.9:
+
+- Ikut redirect langkah demi langkah, simpan semua hop; ambil slug dan
+  shop/item id dari mana-mana hop, bukan URL akhir sahaja.
+- Cuba User-Agent crawler preview link (facebookexternalhit, WhatsApp,
+  Twitterbot) yang biasanya masih diberi og tags oleh Shopee.
+- Parse canonical link dan JSON-LD selain og tags.
+- Cuba varian halaman produk `/product/<shop>/<item>` dan `/-i.<shop>.<item>`.
+- Ambil nama dan harga dari ayat share Shopee itu sendiri
+  ("Check out ... for RM...") di frontend dan Worker, jadi tampal ayat
+  penuh Share > Copy tetap berjaya walaupun Shopee sekat semuanya.
+
+Disahkan dengan simulasi redirect Shopee (short link -> universal-link
+-> login, crawler og; slug hop -> captcha; ayat share; semua disekat)
+dan test frontend Chromium.

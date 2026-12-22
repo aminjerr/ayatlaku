@@ -51,7 +51,7 @@ Kalau Worker gagal: retry sekali → mod tempatan (templat dalam app)
 **Worker (Cloudflare):** paste `worker/index.js` ke Worker `ayatlaku`,
 pastikan binding `AI` dan secret `GEMINI_API_KEY` kekal, kemudian Deploy.
 Semak `https://ayatlaku.mynjer.workers.dev/` — patut balas `ok:true`.
-Frontend v3.1 serasi dengan Worker v2.6 sedia ada; Worker v2.8 tambah
+Frontend v3.2 serasi dengan Worker v2.6 sedia ada; Worker v2.9 tambah
 sokongan panjang ayat, Brand Voice, arahan khas, rate limit, dan kesan
 Shopee yang lebih tahan sekatan bot (ikut redirect pautan pendek, cuba
 Shopee item API, fallback nama dari slug pautan).

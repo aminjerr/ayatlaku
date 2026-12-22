@@ -340,6 +340,34 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 </div>
 <p class="muted small" style="margin-bottom:0">Kalau AI tidak dapat dicapai, AyatLaku automatik guna mod tempatan supaya kerja tak terhenti.</p></div>
 
+<div class="card"><h2>Enjin AI</h2>
+<p class="muted small">Llama ialah enjin percuma lalai. Kalau nak ayat lagi kemas, pilih Gemini, Claude atau Grok dan letak API key sendiri. Key disimpan dalam peranti ini sahaja dan hanya dihantar semasa generate, tidak disimpan di server. Kalau enjin pilihan gagal, AyatLaku automatik guna Llama.</p>
+<div class="field"><label class="f" for="aiEngine">Enjin utama</label>
+<select id="aiEngine">
+<option value="llama">Llama (percuma, lalai)</option>
+<option value="gemini">Gemini (API key sendiri)</option>
+<option value="claude">Claude (API key sendiri)</option>
+<option value="grok">Grok (API key sendiri)</option>
+</select></div>
+<div class="field"><label class="f" for="keyGemini">API key Gemini</label>
+<input type="password" id="keyGemini" placeholder="AIza…" autocomplete="off"></div>
+<div class="field"><label class="f" for="modelGemini">Model Gemini</label>
+<input type="text" id="modelGemini" placeholder="gemini-2.5-flash"></div>
+<div class="field"><label class="f" for="keyClaude">API key Claude</label>
+<input type="password" id="keyClaude" placeholder="sk-ant-…" autocomplete="off"></div>
+<div class="field"><label class="f" for="modelClaude">Model Claude</label>
+<input type="text" id="modelClaude" placeholder="claude-haiku-4-5"></div>
+<div class="field"><label class="f" for="keyGrok">API key Grok</label>
+<input type="password" id="keyGrok" placeholder="xai-…" autocomplete="off"></div>
+<div class="field"><label class="f" for="modelGrok">Model Grok</label>
+<input type="text" id="modelGrok" placeholder="grok-3-mini"></div>
+<button class="btn primary block" id="aiSaveBtn" type="button">Simpan tetapan AI</button>
+<h3 style="margin:18px 0 6px">Penggunaan token</h3>
+<p class="muted small">Baki kuota sebenar provider tak boleh disemak guna API key biasa, jadi ini token yang digunakan melalui app ini pada peranti ini. Angka Llama ialah anggaran.</p>
+<div id="tokenUsage" class="small"></div>
+<button class="btn sm" id="tokenResetBtn" type="button" style="margin-top:10px">Reset kiraan token</button>
+</div>
+
 <div class="card" id="installCard"><h2 id="installHeading">Pasang sebagai app</h2>
 <p class="muted small" id="installText">Pasang AyatLaku di skrin utama untuk buka lebih laju dan guna offline untuk draf.</p>
 <button class="btn amber" id="installBtn" type="button"><svg class="ic"><use href="#i-down"/></svg>Pasang AyatLaku</button>
@@ -373,7 +401,7 @@ main{margin-left:0;padding:calc(76px + env(safe-area-inset-top)) 16px calc(96px 
 <button class="btn primary block" type="submit">Simpan Brand Voice</button>
 </form>
 </div>
-<p class="muted small" style="margin-top:20px">AyatLaku v3.6 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
+<p class="muted small" style="margin-top:20px">AyatLaku v3.9 · Dibina untuk seller &amp; affiliate Malaysia · Semak semula harga, stok dan dakwaan produk sebelum pos.</p>
 </section>
 </main>
 
@@ -396,7 +424,7 @@ const PLATFORMS = {
 const TONES = ["Santai","Soft-sell","Storytelling","Hard-sell","Viral","Formal"];
 const NAV = [["dashboard","Dashboard","i-home"],["jana","Jana Posting","i-spark"],["idea","Idea Kandungan","i-bulb"],["draf","Draf","i-folder"],["tetapan","Tetapan","i-gear"]];
 const LS = {drafts:"ayatlaku.v3.drafts",products:"ayatlaku.v3.products",templates:"ayatlaku.v3.templates",
- brand:"ayatlaku.v3.brand",stats:"ayatlaku.v3.stats",activity:"ayatlaku.v3.activity",theme:"ayatlaku.v3.theme",collapsed:"ayatlaku.v3.collapsed",form:"ayatlaku.v3.form",results:"ayatlaku.v3.results",installed:"ayatlaku.v3.installed"};
+ brand:"ayatlaku.v3.brand",stats:"ayatlaku.v3.stats",activity:"ayatlaku.v3.activity",theme:"ayatlaku.v3.theme",collapsed:"ayatlaku.v3.collapsed",form:"ayatlaku.v3.form",results:"ayatlaku.v3.results",installed:"ayatlaku.v3.installed",ai:"ayatlaku.v3.ai",tokens:"ayatlaku.v3.tokens"};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -481,6 +509,55 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(loa
 applyTheme(load(LS.theme,"system"));
 
 /* ================= AI status (simple, no developer JSON) ================= */
+let aiSettings=load(LS.ai,null)||{engine:"llama",keys:{},models:{}};
+aiSettings.keys=aiSettings.keys||{};aiSettings.models=aiSettings.models||{};
+aiSettings.models={gemini:"gemini-2.5-flash",claude:"claude-haiku-4-5",grok:"grok-3-mini",...aiSettings.models};
+let tokenUsage=load(LS.tokens,{});
+function engineKey(source){
+ if(!source)return "";
+ if(source.startsWith("gemini"))return "gemini";
+ if(source.startsWith("claude"))return "claude";
+ if(source.startsWith("grok"))return "grok";
+ return "llama";
+}
+function recordUsage(source,usage){
+ const k=engineKey(source);
+ if(!k||!usage||!usage.total)return;
+ const cur=tokenUsage[k]||{total:0,calls:0,last:0};
+ cur.total+=usage.total;cur.calls+=1;cur.last=usage.total;
+ tokenUsage[k]=cur;save(LS.tokens,tokenUsage);renderTokenUsage();
+}
+function renderTokenUsage(){
+ const el=$("#tokenUsage");if(!el)return;
+ const names={llama:"Llama (anggaran)",gemini:"Gemini",claude:"Claude",grok:"Grok"};
+ el.innerHTML=Object.keys(names).map(k=>{
+  const u=tokenUsage[k]||{total:0,calls:0,last:0};
+  return `<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)">
+   <span><b>${names[k]}</b><br><span class="muted">${u.calls} kali generate</span></span>
+   <span style="text-align:right"><b>${u.total.toLocaleString("ms-MY")}</b> token<br>
+   <span class="muted">terakhir ${u.last.toLocaleString("ms-MY")}</span></span></div>`;
+ }).join("");
+}
+function fillAISettings(){
+ $("#aiEngine").value=aiSettings.engine;
+ $("#keyGemini").value=aiSettings.keys.gemini||"";
+ $("#keyClaude").value=aiSettings.keys.claude||"";
+ $("#keyGrok").value=aiSettings.keys.grok||"";
+ $("#modelGemini").value=aiSettings.models.gemini||"";
+ $("#modelClaude").value=aiSettings.models.claude||"";
+ $("#modelGrok").value=aiSettings.models.grok||"";
+ renderTokenUsage();
+}
+$("#aiSaveBtn").onclick=()=>{
+ aiSettings={
+  engine:$("#aiEngine").value,
+  keys:{gemini:$("#keyGemini").value.trim(),claude:$("#keyClaude").value.trim(),grok:$("#keyGrok").value.trim()},
+  models:{gemini:$("#modelGemini").value.trim(),claude:$("#modelClaude").value.trim(),grok:$("#modelGrok").value.trim()}
+ };
+ save(LS.ai,aiSettings);
+ toast("Tetapan AI disimpan. Enjin utama: "+$("#aiEngine").selectedOptions[0].textContent);
+};
+$("#tokenResetBtn").onclick=()=>{tokenUsage={};save(LS.tokens,tokenUsage);renderTokenUsage();toast("Kiraan token direset.")};
 let lastAICheck=0;
 function setAIStatus(on){
  lastAICheck=Date.now();
@@ -549,7 +626,10 @@ function formData(){const link=extractUrl($("#fUrl").value);return{
  description:$("#fDesc").value.trim(),category:$("#fCat").value,price:$("#fPrice").value.trim(),
  benefit:$("#fBenefit").value.trim(),benefits:$("#fBenefit").value.trim(),target:$("#fTarget").value.trim(),
  hook:$("#fHook").value.trim(),tone:selTone,platforms:[...selPf],length:$("#fLen").value,
- variations:+$("#fVar").value,instruction:$("#fInstr").value.trim(),brandVoice:brand
+ variations:+$("#fVar").value,instruction:$("#fInstr").value.trim(),brandVoice:brand,
+ engine:aiSettings.engine,
+ apiKey:aiSettings.engine==="llama"?"":(aiSettings.keys[aiSettings.engine]||""),
+ model:aiSettings.engine==="llama"?"":(aiSettings.models[aiSettings.engine]||"")
 }}
 function fillForm(d={}){$("#fUrl").value=d.url||d.link||"";$("#fName").value=d.name||d.product||"";
  $("#fDesc").value=d.description||"";$("#fCat").value=d.category||"";$("#fPrice").value=d.price||"";
@@ -688,14 +768,15 @@ function parseWorker(j){
  }
  return out;
 }
-let lastEngine="";
+let lastEngine="",lastNotes=[],lastUsage=null;
 async function callWorker(d){
  const c=new AbortController();setTimeout(()=>c.abort(),60000);
  const r=await fetch(WORKER+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},
   body:JSON.stringify(d),signal:c.signal});
  const j=await r.json().catch(()=>({}));
  if(!r.ok||j.ok===false)throw new Error(j.error||("AI balas "+r.status));
- lastEngine=j.source||"";
+ lastEngine=j.source||"";lastNotes=Array.isArray(j.notes)?j.notes:[];
+ lastUsage=j.usage||null;recordUsage(lastEngine,lastUsage);
  const out=parseWorker(j);
  if(!Object.keys(out).length)throw new Error("Respons AI kosong");
  return out;
@@ -726,7 +807,9 @@ $("#genForm").addEventListener("submit",async e=>{
  seed+=7;
  stats.generated=(stats.generated||0)+results.length;save(LS.stats,stats);
  logAct(`Jana ${results.length} posting untuk ${d.name} (${source==="ai"?"AI":"mod tempatan"})`);
- if(source==="ai")$("#genMsg").textContent="Siap. Semak harga dan dakwaan sebelum pos, kemudian salin atau simpan draf.";
+ if(source==="ai")$("#genMsg").textContent="Siap. Semak harga dan dakwaan sebelum pos, kemudian salin atau simpan draf."+
+  (lastUsage&&lastUsage.total?" Token guna: "+lastUsage.total.toLocaleString("ms-MY")+(lastUsage.estimated?" (anggaran)":"")+".":"")+
+  (lastNotes.length?" Nota: "+lastNotes.join("; ")+", jadi ayat ini dari enjin sandaran.":"");
  renderResults();saveResults();updateBadges();
  btn.disabled=false;btn.querySelector("span").textContent="Jana posting sekarang";
  $("#resultsBox").scrollIntoView({behavior:"smooth",block:"start"});
@@ -738,7 +821,7 @@ function resultCard(r){
  <div class="result-head"><span class="pf-ic">${p.short}</span>
  <div style="flex:1;min-width:140px"><h3>${p.label}${r.variant>1?" · Variasi "+r.variant:""}</h3>
  <span class="small muted">${p.hint}</span></div>
- <span class="tag ${r.source}">${r.source==="ai"?"AI"+(r.engine?" · "+(r.engine.startsWith("gemini")?"Gemini":"Llama"):""):"Tempatan"}</span></div>
+ <span class="tag ${r.source}">${r.source==="ai"?"AI"+(r.engine?" · "+(r.engine.startsWith("gemini")?"Gemini":r.engine.startsWith("claude")?"Claude":r.engine.startsWith("grok")?"Grok":"Llama"):""):"Tempatan"}</span></div>
  <textarea data-text aria-label="Ayat ${p.label}">${esc(r.text)}</textarea>
  <div class="row" style="margin-top:6px"><span class="counter" data-counter></span>
  <span class="small muted" style="text-align:right">Had ${p.limit.toLocaleString()} aksara</span></div>
@@ -1035,7 +1118,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
 }
 
 /* ================= init ================= */
-renderIdeas();renderLibrary();fillBrand();
+renderIdeas();renderLibrary();fillBrand();fillAISettings();
 const savedForm=load(LS.form,null); if(savedForm)fillForm(savedForm);
 const savedResults=load(LS.results,[]);
 if(Array.isArray(savedResults)&&savedResults.length){results=savedResults;renderResults()}

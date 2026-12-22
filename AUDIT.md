@@ -1,5 +1,11 @@
 # AUDIT — AyatLaku Redesign v3.0 (22 Dis 2026)
 
+## v3.9 / Worker v2.15 — Auto deploy Workers Builds
+
+- Worker deploy automatik dari GitHub: root directory `worker`, include paths `worker/*`, deploy command `npx wrangler deploy --keep-vars`.
+- `keep_vars = true` dalam `worker/wrangler.toml` supaya variable dashboard (ALLOWED_ORIGINS) tidak dipadam semasa deploy.
+- Tiada perubahan fungsi; bump versi untuk sahkan build pertama berjaya (semak `/` Worker papar `version: "2.15.0"`).
+
 ## Kaedah & had audit
 
 Repo GitHub tidak dapat dibuka terus dari persekitaran kerja ini, jadi
@@ -161,3 +167,35 @@ Pembaikan:
 - Fallback Workers AI naik ke Llama 3.3 70B, 8B jadi sandaran.
 - Pembersih perkataan Indonesia sebagai jaring keselamatan.
 - Frontend: tag kad tunjuk enjin, "AI · Gemini" atau "AI · Llama".
+
+
+## v3.7 / Worker v2.13 — Gemini gagal senyap, dakwaan rekaan
+
+Ayat sudah logik dan Bahasa Melayu, tetapi tag sentiasa AI · LLAMA:
+Gemini gagal dan sebabnya disembunyikan apabila fallback berjaya.
+Juga nama produk Shopee penuh berulang dan dakwaan rekaan
+("mesra alam", "hidung berdarah").
+
+- Worker pulangkan `notes` dengan ralat enjin terdahulu walaupun
+  fallback berjaya; frontend paparkan nota itu pada mesej hasil.
+- Gemini cuba model sandaran gemini-2.0-flash jika 2.5 balas 400/404.
+- Prompt: guna nama pendek produk, buang awalan [6 pcs], jangan
+  reka dakwaan kesihatan/mesra alam atau situasi melampau.
+
+
+## v3.8 / Worker v2.14 — Llama lalai, BYOK Gemini/Claude/Grok, paparan token
+
+Keputusan produk: Llama (Workers AI) enjin percuma lalai. Gemini,
+Claude dan Grok pilihan dalam Tetapan dengan API key pengguna
+sendiri (BYOK) dan model boleh diubah. Key disimpan dalam
+localStorage peranti sahaja, dihantar ke Worker semasa generate,
+tidak disimpan di server. Enjin pilihan gagal (kuota/key) automatik
+fallback ke Llama dengan nota sebab. Kunci Gemini server tidak lagi
+digunakan secara lalai.
+
+Paparan token: Worker pulangkan usage sebenar dari Gemini
+(usageMetadata), Claude (usage) dan Grok (usage); Llama anggaran
+aksara/4. Frontend tunjuk token setiap generate pada mesej hasil
+dan jumlah terkumpul setiap enjin dalam Tetapan, boleh reset.
+Baki kuota sebenar provider tidak boleh disemak dengan API key
+biasa, jadi paparan ialah penggunaan melalui app ini.

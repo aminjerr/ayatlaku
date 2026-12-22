@@ -215,7 +215,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
   </div>
 </section>
 
-<footer>AyatLaku v2. Semak harga, stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
+<footer>AyatLaku v2.1. Semak harga, stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
 </main>
 
 <nav class="mobile" aria-label="Navigasi mudah alih"></nav>
@@ -357,6 +357,9 @@ async function detectProduct(force){
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.detected)throw new Error(j.error||"Auto detect gagal.");
     const d=j.detected;
+    if(!d.product||/^(shopee|lazada|tiktok shop)( malaysia| singapore| indonesia| thailand| philippines| vietnam)?$/i.test(String(d.product).trim())){
+      throw new Error("Worker bagi page umum marketplace, bukan produk. Update Worker ke v2.1 atau paste link penuh yang ada nama produk dalam URL.");
+    }
     lastDetectedLink=link;
     if(d.product)$("#product").value=d.product;
     $("#price").value=d.price||"";

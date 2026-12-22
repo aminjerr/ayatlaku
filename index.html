@@ -220,7 +220,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}
   </div>
 </section>
 
-<footer>AyatLaku v2.5. Semak stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
+<footer>AyatLaku v2.5.1. Semak stok dan dakwaan produk sebelum post. App ini tidak mereka testimoni atau diskaun yang kau tidak isi.</footer>
 </main>
 
 <nav class="mobile" aria-label="Navigasi mudah alih"></nav>
@@ -476,7 +476,7 @@ async function generate(){
 }
 function intentUrl(platform,text,link){
   const t=encodeURIComponent(text);
-  if(platform==="threads")return "https://www.threads.net/intent/post?text="+t;
+  if(platform==="threads")return "https://www.threads.com/intent/post?text="+t;
   if(platform==="x")return "https://twitter.com/intent/tweet?text="+t;
   if(platform==="facebook")return "https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(link||"https://www.facebook.com")+"&quote="+t;
   return null;
@@ -499,6 +499,47 @@ function cleanChainText(text){
 function joinPostParts(parts){
   return parts.map((text,i)=>i===0?text.trim():"--- POST "+(i+1)+"/"+parts.length+" ---\n\n"+text.trim()).join("\n\n");
 }
+
+function copyTextNow(text){
+  let copied=false;
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=text;ta.setAttribute("readonly","");
+    ta.style.position="fixed";ta.style.top="0";ta.style.left="0";ta.style.opacity="0";ta.style.pointerEvents="none";
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,ta.value.length);
+    copied=document.execCommand("copy");ta.remove();
+  }catch{}
+  if(!copied&&navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).catch(()=>{});
+  }
+  return copied;
+}
+function threadsParts(parts){return parts.map(cleanPartText).filter(Boolean)}
+async function shareToThreads(parts){
+  const clean=threadsParts(parts),full=clean.join("\n\n");
+  if(!full)return;
+  copyTextNow(full);
+  if(navigator.share){
+    try{await navigator.share({text:full});return}
+    catch(e){if(e&&e.name==="AbortError")return}
+  }
+  openThreadsChain(clean);
+}
+function openThreadsChain(parts){
+  const clean=threadsParts(parts),full=clean.join("\n\n");
+  if(!full)return;
+  const android=/Android/i.test(navigator.userAgent||"");
+  if(android||clean.length===1){
+    copyTextNow(full);
+    window.open(intentUrl("threads",clean[0]),"_blank","noopener");
+    toast("Ayat dah disalin. Kalau Threads kosong, tekan Paste sekali");
+  }else{
+    const remainder=clean.slice(1).join("\n\n");
+    if(remainder)copyTextNow(remainder);
+    window.open(intentUrl("threads",clean[0]),"_blank","noopener");
+    toast(remainder?"Posting 1 auto-fill. Sambungan dah disalin, tekan Add to thread dan Paste":"Posting auto-fill dalam Threads");
+  }
+}
 function renderResults(usedAI,engineLabel){
   const box=$("#results");box.innerHTML="";
   const note=document.createElement("p");note.className="hint";
@@ -515,21 +556,18 @@ function renderResults(usedAI,engineLabel){
     const updCount=()=>{count.textContent=item.text.length+" aksara"+(isSplit?" · "+parts.length+" posting":"")};
     if(isSplit){
       if(item.platform==="threads"){
-        const chainBtn=document.createElement("button");chainBtn.type="button";chainBtn.className="btn";
-        chainBtn.style.marginTop="4px";
-        chainBtn.textContent="Post "+parts.length+" berangkai ke Threads";
-        chainBtn.onclick=async()=>{
-          const win=window.open("https://www.threads.com/intent/post","_blank","noopener");
-          try{
-            await navigator.clipboard.writeText(parts.map(cleanPartText).join("\n\n"));
-            toast("Dah salin "+parts.length+" posting. Paste dalam Threads");
-          }catch{
-            if(!win)toast("Tekan Salin semua, lepas tu paste dalam Threads");
-          }
-        };
-        card.appendChild(chainBtn);
+        const shareBtn=document.createElement("button");shareBtn.type="button";shareBtn.className="btn";
+        shareBtn.style.marginTop="4px";
+        shareBtn.textContent="Share "+parts.length+" posting ke Threads";
+        shareBtn.onclick=()=>shareToThreads(parts);
+        card.appendChild(shareBtn);
+        const openBtn=document.createElement("button");openBtn.type="button";openBtn.className="btn secondary";
+        openBtn.style.marginTop="8px";
+        openBtn.textContent="Salin & buka Threads";
+        openBtn.onclick=()=>openThreadsChain(parts);
+        card.appendChild(openBtn);
         const note=document.createElement("p");note.className="hint";note.style.marginTop="8px";
-        note.textContent="Tekan button atas, lepas tu paste sekali dalam Threads. Teks panjang akan auto pecah jadi posting berangkai.";
+        note.textContent="Tekan Share, pilih Threads. Ayat patut masuk dalam composer. Kalau Threads buka kosong atau ayat tak cukup, tekan Paste sekali, semua "+parts.length+" posting dah disalin dan teks panjang akan auto pecah jadi berangkai.";
         card.appendChild(note);
       }
       parts.forEach((partText,partIdx)=>{
@@ -563,7 +601,11 @@ function renderResults(usedAI,engineLabel){
     mk(isSplit?"Salin semua":"Salin",async()=>{await navigator.clipboard.writeText(isSplit?parts.map(cleanPartText).join("\n\n"):item.text);toast("Ayat "+label+" disalin")});
     if(!isSplit){
       const url=intentUrl(item.platform,ta.value,formData().link);
-      if(url)mk("Post ke "+label,()=>window.open(intentUrl(item.platform,ta.value,formData().link),"_blank","noopener"),"");
+      if(item.platform==="threads"){
+        mk("Share ke Threads",()=>shareToThreads([ta.value]),"");
+        mk("Salin & buka Threads",()=>openThreadsChain([ta.value]));
+      }
+      else if(url)mk("Post ke "+label,()=>window.open(intentUrl(item.platform,ta.value,formData().link),"_blank","noopener"),"");
       else mk("Kongsi",async()=>{
         if(navigator.share)await navigator.share({text:ta.value}).catch(()=>{});
         else{await navigator.clipboard.writeText(ta.value);toast("Disalin, tampal dalam "+label)}
@@ -642,11 +684,8 @@ function renderDrafts(){
     const mk=(txt,fn,cls)=>{const b=document.createElement("button");b.type="button";b.className="btn small "+(cls||"secondary");b.textContent=txt;b.onclick=fn;actions.appendChild(b)};
     mk("Salin",async()=>{await navigator.clipboard.writeText(cleanChainText(d.text));toast("Draf disalin")});
     if(d.platform==="threads"&&splitPostParts(d.text).length>1){
-      mk("Post berangkai ke Threads",async()=>{
-        window.open("https://www.threads.com/intent/post","_blank","noopener");
-        await navigator.clipboard.writeText(cleanChainText(d.text)).catch(()=>{});
-        toast("Dah salin. Paste dalam Threads");
-      },"");
+      mk("Share ke Threads",()=>shareToThreads(splitPostParts(d.text)),"");
+      mk("Salin & buka Threads",()=>openThreadsChain(splitPostParts(d.text)));
     }
     mk("Edit di Jana",()=>{
       if(d.form){["product","link","benefit","target","hook"].forEach(k=>{$("#"+k).value=d.form[k]||""});$("#price").value="";$("#category").value=d.form.category||"Umum";if(d.form.socialParts){socialParts=Math.min(4,Math.max(1,Number(d.form.socialParts)||3));buildControls()}}

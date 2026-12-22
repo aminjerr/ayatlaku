@@ -21,19 +21,24 @@
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:2px}
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header{position:sticky;top:0;z-index:20;background:#15355f;border-bottom:1px solid rgba(255,255,255,.08);padding-top:env(safe-area-inset-top);color:#fff}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;min-width:0}.logo a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
-.logo .wordmark{width:204px;height:48px;object-fit:contain;object-position:left center;display:none}.logo-light[data-theme="light"]{display:block}
-[data-theme="light"] .logo .logo-light,[data-theme="dark"] .logo .logo-dark{display:block}
+.logo .wordmark{width:204px;height:48px;object-fit:contain;object-position:left center;display:none}.logo .logo-dark{display:block}
 .logo .compact{width:42px;height:42px;display:none}
 .logo .tagline{display:none}
 nav.desktop{display:none;gap:6px}
-nav.desktop button,.iconbtn{border:1px solid transparent;background:transparent;padding:9px 13px;border-radius:999px;font-weight:700;color:var(--muted)}
-nav.desktop button.active{background:var(--surface2);color:var(--ink);border-color:var(--line)}
+nav.desktop button,.iconbtn{border:1px solid transparent;background:transparent;padding:9px 13px;border-radius:999px;font-weight:700;color:#b9c9df}
+nav.desktop button.active{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.12)}
+.iconbtn{color:#fff}
 main{padding:26px 0 10px}
-.hero{padding:18px 0 8px;max-width:760px}
+.hero{padding:18px 0 8px;max-width:1120px}
+.date-card{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(135deg,#173b70,#1d4f95);padding:26px 54px 26px 26px;color:#fff;box-shadow:0 14px 34px rgba(23,59,112,.18)}
+.date-card h1{font-size:clamp(27px,6vw,42px);margin:0 0 4px;letter-spacing:-.035em}
+.date-card .date-sub{color:#ffd166;font-size:clamp(18px,4vw,26px);font-weight:850;margin:0 0 12px}
+.date-card .location{color:#cfe0f6;font-size:15px;margin:0;max-width:620px}
+.today-pill{position:absolute;right:18px;top:18px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.08);color:#fff;font-weight:800}
 .eyebrow{color:var(--teal);font-weight:850;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
 h1{font-size:clamp(34px,7vw,58px);line-height:1.02;letter-spacing:-.045em;margin:8px 0 10px}
 h2{letter-spacing:-.03em;margin:0 0 6px}h3{margin:0 0 6px;letter-spacing:-.02em}
@@ -43,6 +48,11 @@ h2{letter-spacing:-.03em;margin:0 0 6px}h3{margin:0 0 6px;letter-spacing:-.02em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .grid{display:grid;gap:16px;margin-top:20px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.result-panel{min-height:190px;border-radius:26px;padding:22px;background:linear-gradient(145deg,#087d72,#0e9c87);color:#fff;box-shadow:0 16px 34px rgba(8,125,114,.18)}
+.result-panel .empty{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#dff6ef}
+.result-panel .empty h3{color:#fff}
+.result-panel .hint{color:#dff6ef}
+.result-panel .part,.result-panel .card{background:var(--surface);color:var(--ink)}
 label{display:block;font-weight:750;font-size:14px;margin:16px 0 7px}label:first-child{margin-top:0}
 .hint{font-weight:500;color:var(--muted);font-size:13px}
 input,select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:13px;padding:12px 13px;min-height:48px}
@@ -83,7 +93,7 @@ table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;
 nav.mobile{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 nav.mobile button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12px;padding:8px 2px;border-radius:12px;min-height:52px}
 nav.mobile button span{display:block;font-size:19px;line-height:1.1}
-nav.mobile button.active{color:var(--teal);background:var(--surface2)}
+nav.mobile button.active{color:#2a66a8;background:linear-gradient(145deg,rgba(42,102,168,.12),rgba(42,102,168,.04));box-shadow:inset 0 0 0 1px rgba(42,102,168,.08)}
 .error{color:var(--danger);font-weight:700;font-size:14px;margin-top:10px;display:none}
 .schedule{display:none;gap:8px;margin-top:10px}.schedule.open{display:grid;grid-template-columns:1fr auto}
 .detectrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
@@ -115,9 +125,12 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}.footer-brand{width:
 
 <main class="wrap">
 <section class="hero">
-  <div class="eyebrow">Untuk seller dan affiliate Malaysia</div>
-  <h1>Tukar info produk jadi ayat yang orang nak klik.</h1>
-  <p class="lead">Paste link produk untuk auto isi borang, atau isi sendiri. Pilih nada, jana versi berbeza untuk setiap platform, simpan sebagai draf atau jadualkan dulu.</p>
+  <div class="date-card">
+    <span class="today-pill">Hari ini</span>
+    <h1 id="dateTitle">Jana posting hari ini</h1>
+    <p class="date-sub" id="dateSub">Ayat yang siap untuk penonton Malaysia</p>
+    <p class="location">Jana cepat · Pilih nada · Kongsi ke semua platform</p>
+  </div>
 </section>
 
 <!-- JANA -->
@@ -159,7 +172,7 @@ footer{color:var(--muted);font-size:13px;padding:28px 0 8px}.footer-brand{width:
     <p class="hint" id="engineNote" style="margin-top:12px"></p>
   </form>
   <div>
-    <div id="results"><div class="empty"><h3>Belum ada hasil lagi</h3><p>Isi info produk di sebelah, lepas tu tekan Jana posting. Hasil setiap platform akan muncul di sini dan boleh edit terus.</p></div></div>
+    <div class="result-panel" id="results"><div class="empty"><h3>Belum ada hasil lagi</h3><p>Isi info produk di sebelah, lepas tu tekan Jana posting. Hasil setiap platform akan muncul di sini dan boleh edit terus.</p></div></div>
     <button class="btn secondary" id="regenBtn" style="display:none">Jana semula variasi lain</button>
   </div>
  </div>
@@ -785,6 +798,13 @@ $("#installBtn").onclick=async()=>{
 };
 
 /* init */
+function setDashboardDate(){
+  const now=new Date();
+  const formatted=now.toLocaleDateString("ms-MY",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("#dateTitle").textContent=formatted.charAt(0).toUpperCase()+formatted.slice(1);
+  $("#dateSub").textContent="Ayat posting untuk hari ini";
+}
+setDashboardDate();
 buildNav();buildControls();buildIdeas();buildFilters();applyTheme();show("jana");
 try{
   const saved=JSON.parse(localStorage.getItem("ayatlaku_form")||"null");

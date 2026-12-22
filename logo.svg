@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-labelledby="title desc">
+  <title id="title">AyatLaku logo</title>
+  <desc id="desc">AyatLaku speech and product growth symbol with wordmark</desc>
+  <g transform="translate(8 8)">
+    <rect width="80" height="80" rx="22" fill="#0F766E"/>
+    <path d="M20 18h40v31c0 11-9 20-20 20h-20v-51Z" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M20 69l14-14" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M31 45l10-10 8 8 13-13" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 30h10v10" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="104" y="55" fill="#17201D" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="38" font-weight="850" letter-spacing="-1.8">AyatLaku</text>
+  <text x="106" y="76" fill="#68736E" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" letter-spacing=".2">AYAT JADI HASIL</text>
+</svg>

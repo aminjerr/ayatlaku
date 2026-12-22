@@ -18,7 +18,8 @@ Penjana posting produk untuk seller dan affiliate Malaysia. Jana versi berbeza u
 - `index.html` - app penuh, satu fail, tiada build step
 - `manifest.webmanifest` - PWA manifest
 - `sw.js` - service worker, cache app shell sahaja, tidak cache respons AI
-- `icon.svg`, `icon-192.png`, `icon-512.png`, `logo-mark.png` - ikon dan logo app
+- `logo.svg`, `logo-horizontal.svg`, `logo-horizontal-dark.svg`, `logo-icon.svg`, `logo-monochrome.svg`, `favicon.svg` - sistem identiti logo
+- `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icons/icon-maskable-512.png` - fail pemasangan app
 - `worker/index.js` - Cloudflare Worker untuk enjin AI
 - `worker/wrangler.toml` - konfigurasi Worker
 - `AUDIT.md` - laporan audit dan redesign

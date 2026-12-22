@@ -1,5 +1,12 @@
-const CACHE = "ayatlaku-v2-6-0";
-const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
+const CACHE = "ayatlaku-v2-6-0-logo";
+const ASSETS = [
+  "./", "./index.html", "./manifest.webmanifest",
+  "./favicon.svg", "./favicon.ico", "./apple-touch-icon.png",
+  "./logo.svg", "./logo-horizontal.svg", "./logo-horizontal-dark.svg",
+  "./logo-icon.svg", "./logo-monochrome.svg", "./icon.svg",
+  "./icon-192.png", "./icon-512.png",
+  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"
+];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
